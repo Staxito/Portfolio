@@ -53,17 +53,13 @@ h1,h2,h3{font-family:var(--f-display);font-weight:450;margin:0;text-wrap:balance
 p{margin:0}
 .todo{color:var(--todo);background:var(--todo-bg);border-radius:4px;padding:0 .3em;font-style:normal}
 
-/* ---------- Background: slow, almost unnoticeable drift. Tone shifts between near-neutral greys; a soft light sweeps diagonally. ---------- */
+/* ---------- Background: slow, almost unnoticeable drift. Tone shifts between near-neutral greys. ---------- */
 @property --t1{syntax:"<color>";inherits:false;initial-value:transparent}
 @property --t2{syntax:"<color>";inherits:false;initial-value:transparent}
 .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(165deg, var(--t1), var(--t2));
   --t1:var(--ta); --t2:var(--tb); animation:tone 64s ease-in-out infinite}
 @keyframes tone{0%,100%{--t1:var(--ta);--t2:var(--tb)}33%{--t1:var(--tb);--t2:var(--tc)}66%{--t1:var(--tc);--t2:var(--ta)}}
-.bg::before,.bg::after{content:"";position:absolute;inset:-50% -100%;will-change:transform}
-.bg::before{background:linear-gradient(112deg, transparent 38%, var(--beam) 47%, transparent 56%);animation:sweep 52s ease-in-out infinite alternate}
-.bg::after{background:linear-gradient(112deg, transparent 52%, var(--shade) 60%, transparent 70%);animation:sweep 76s ease-in-out infinite alternate-reverse}
-@keyframes sweep{from{transform:translate3d(-18%,-4%,0) rotate(-2deg)}to{transform:translate3d(18%,4%,0) rotate(2deg)}}
 
 /* ---------- Glass surfaces ---------- */
 .case,.about div,blockquote,.covers div,.sheet,.next a,.takeaway,.shot,.btn,footer.site,nav.dock{
@@ -264,22 +260,22 @@ nav.dock .pill{position:absolute;z-index:0;top:5px;left:0;height:calc(100% - 10p
 .sheet b{font:500 16px/1.3 var(--f-display);letter-spacing:-.015em}
 @media (max-width:760px){.sheet{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-.cs-body{display:grid;grid-template-columns:200px minmax(0,1fr);gap:56px;padding:56px 40px 80px;align-items:start;border-top:1px dashed var(--dash)}
-.rail{position:sticky;top:calc(40px + env(safe-area-inset-top, 0px));display:grid;gap:12px}
+.cs-body{--pad:40px;--lead:296px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:56px;padding:56px var(--pad) 80px;align-items:start;border-top:1px dashed var(--dash)}
+.rail{position:sticky;z-index:2;top:calc(40px + env(safe-area-inset-top, 0px));display:grid;gap:12px;padding:16px 14px;margin:-16px -14px;border-radius:16px;background:var(--card);-webkit-backdrop-filter:blur(24px) saturate(125%);backdrop-filter:blur(24px) saturate(125%);box-shadow:inset 0 1px 0 var(--glass-line)}
 .rail > span{font-size:14px;color:var(--muted)}
 .rail ol{list-style:none;margin:0;padding:0;position:relative}
 .rail ol::before,.rail .fill{content:"";position:absolute;left:13px;top:22px;width:2px;background:var(--chip);bottom:22px}
 .rail .fill{background:var(--ink);bottom:auto;height:0;transition:height .2s linear}
 .rail li a{position:relative;display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:center;min-height:44px;text-decoration:none;color:var(--muted);font:500 16px/1.2 var(--f-display);letter-spacing:-.015em}
-.rail li a i{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:500 13px/1 var(--f-text);font-style:normal;background:var(--card);color:var(--muted);font-variant-numeric:tabular-nums;transition:background .2s,color .2s}
-.rail li.done a i{background:var(--chip);color:var(--ink)}
+.rail li a i{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:500 13px/1 var(--f-text);font-style:normal;position:relative;z-index:1;background:color-mix(in srgb,var(--ink) 6%,var(--bg));color:var(--muted);font-variant-numeric:tabular-nums;transition:background .2s,color .2s}
+.rail li.done a i{background:color-mix(in srgb,var(--ink) 13%,var(--bg));color:var(--ink)}
 .rail li.on a{color:var(--ink)}
 .rail li.on a i{background:var(--ink);color:var(--on-ink)}
 .rail li a:hover{color:var(--ink)}
 
 .stepbar{display:none}
 @media (max-width:900px){
-  .cs-body{grid-template-columns:minmax(0,1fr);gap:0;padding:0 20px 64px}
+  .cs-body{--pad:20px;--lead:20px;grid-template-columns:minmax(0,1fr);gap:0;padding:0 var(--pad) 64px}
   .rail{display:none}
   .stepbar{display:block;position:sticky;top:env(safe-area-inset-top, 0px);z-index:15;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-block:1px dashed var(--dash);padding:10px 20px}
   .stepbar button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;background:none;border:0;color:var(--ink);font:500 16px/1.2 var(--f-display);min-height:40px;padding:0;cursor:pointer;text-align:left}
@@ -291,8 +287,10 @@ nav.dock .pill{position:absolute;z-index:0;top:5px;left:0;height:calc(100% - 10p
   .stepbar ol a{display:flex;gap:12px;align-items:center;min-height:44px;text-decoration:none;border-top:1px dashed var(--dash);font:500 16px/1.2 var(--f-display);letter-spacing:-.015em}
   .stepbar ol a i{font:400 14px/1 var(--f-text);font-style:normal;color:var(--muted);width:20px}
 }
-.step{display:grid;gap:16px;padding-block:48px;border-top:1px dashed var(--dash);scroll-margin-top:64px}
-.step:first-child{border-top:0;padding-top:0}
+.step{position:relative;display:grid;gap:16px;padding-block:48px;scroll-margin-top:64px}
+.step::before{content:"";position:absolute;top:0;left:calc(-1 * var(--lead));right:calc(-1 * var(--pad));border-top:1px dashed var(--dash)}
+.step:first-child{padding-top:0}
+.step:first-child::before{content:none}
 @media (max-width:900px){.step:first-child{padding-top:40px}}
 .step .num{color:var(--muted);font-size:14px}
 .step h2{font-size:clamp(26px,3.2vw,32px);line-height:1.15}
