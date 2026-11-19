@@ -1,0 +1,537 @@
+<meta charset="utf-8">
+<title>Antoine Saint-Amaux</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+
+<style>
+/* FONTS_SLOT */
+/* Layout: the original site's UI. One centred column framed by dashed rules, sections split by dashed lines,
+   grey cards, centred section titles, floating pill nav. Light theme only, as on the live site. */
+:root{
+  --bg:#F8F8FA; --card:#EFEFF3; --chip:#E3E4E9; --white:#FFFFFF; --ink:#1D1D21; --muted:#6F707A; --soft:#9A9BA4;
+  --dash:#E2E3E8; --live:#33D34A; --text2:#3C3D44; --text3:#4A4B53; --nav:#E9E9EE; --on-ink:#FFFFFF; --foot:#EFEFF2;
+  --todo:#9A5A00; --todo-bg:#FFF3DC; --shadow:rgba(20,20,30,.10);
+  --il:#D6D7DE; --is:#FFFFFF; --ii:#1D1D21; --ia:#8E90A0; --ib:#C9CAD2;
+  --f-display:"PP Fraktion Sans", "Helvetica Neue", Arial, sans-serif;
+  --f-text:"Supreme", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --col:1000px; color-scheme:light;
+}
+/* Dark: follows the viewer's theme, and the pull cord (data-look) overrides it either way */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not([data-look="light"]){
+  --bg:#111114; --card:#1B1B20; --chip:#2A2B32; --white:#1F2026; --ink:#EDEDF0; --muted:#9C9DA7; --soft:#74757F;
+  --dash:#2C2D34; --live:#3BDB55; --text2:#C4C5CC; --text3:#B3B4BC; --nav:#222228; --on-ink:#111114; --foot:#16161A;
+  --todo:#F1B65E; --todo-bg:#33270F; --shadow:rgba(0,0,0,.45);
+  --il:#34353D; --is:#26272E; --ii:#EDEDF0; --ia:#6C6E80; --ib:#3A3B43; color-scheme:dark}}
+:root[data-theme="dark"]:not([data-look="light"]), :root[data-look="dark"]{
+  --bg:#111114; --card:#1B1B20; --chip:#2A2B32; --white:#1F2026; --ink:#EDEDF0; --muted:#9C9DA7; --soft:#74757F;
+  --dash:#2C2D34; --live:#3BDB55; --text2:#C4C5CC; --text3:#B3B4BC; --nav:#222228; --on-ink:#111114; --foot:#16161A;
+  --todo:#F1B65E; --todo-bg:#33270F; --shadow:rgba(0,0,0,.45);
+  --il:#34353D; --is:#26272E; --ii:#EDEDF0; --ia:#6C6E80; --ib:#3A3B43; color-scheme:dark}
+:root[data-look="light"]{color-scheme:light}
+*{box-sizing:border-box}
+[style*="--tint"]{--tint-now:var(--tint)}
+:root[data-look="dark"] [style*="--tint"],:root[data-theme="dark"]:not([data-look="light"]) [style*="--tint"]{--tint-now:var(--tintD)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not([data-look="light"]) [style*="--tint"]{--tint-now:var(--tintD)}}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-text);letter-spacing:-.005em;transition:background-color .3s;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:16;background:var(--bg)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--f-display);font-weight:450;margin:0;text-wrap:balance;letter-spacing:-.025em}
+p{margin:0}
+.todo{color:var(--todo);background:var(--todo-bg);border-radius:4px;padding:0 .3em;font-style:normal}
+
+/* Frame: the dashed column */
+.frame{max-width:var(--col);margin-inline:auto;border-inline:1px dashed var(--dash)}
+.band{padding:72px 20px;border-top:1px dashed var(--dash)}
+.band:first-child{border-top:0}
+.title{font-size:clamp(26px,3.4vw,34px);text-align:center;margin-bottom:36px}
+
+/* Hero */
+.hero{padding:clamp(120px,22vw,260px) 20px clamp(100px,16vw,200px);text-align:center;display:grid;justify-items:center;gap:6px}
+.hero .name{font-size:18px}
+.hero h1{font-size:clamp(30px,4.6vw,44px);line-height:1.12;letter-spacing:-.03em;font-weight:560}
+.rot{display:inline-block;transition:opacity .3s ease, transform .3s ease}
+.rot.out{opacity:0;transform:translateY(.25em)}
+.hero .job{font-size:17px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:15px;margin-top:44px}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--live)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:8px;background:var(--card);border:0;font:600 16px/1 var(--f-display);text-decoration:none;color:var(--ink);cursor:pointer;margin-top:36px}
+.btn:hover{background:var(--chip)}
+
+/* Figures */
+.figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;padding:40px 20px}
+.figures b{display:block;font:400 clamp(30px,3.6vw,38px)/1.1 var(--f-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.figures span{font-size:15px;color:var(--text2)}
+@media (max-width:640px){.figures{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 8px}}
+
+/* Case cards */
+.cases{display:grid;gap:44px}
+.case{display:block;background:var(--card);border-radius:12px;overflow:hidden;text-decoration:none;outline-offset:4px}
+.case .vis{aspect-ratio:1003/481;max-width:100%;background:var(--tint-now);display:grid;place-items:center;overflow:hidden}
+.case .vis img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.case:hover .vis img{transform:scale(1.02)}
+.case .vis svg{width:60%;height:auto}
+.case .body{padding:24px 28px 28px;display:grid;gap:12px}
+.ctx{color:var(--muted);font-size:15px}
+.case h3{font-size:clamp(20px,2.3vw,24px);line-height:1.25;color:var(--ink)}
+.tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{font-size:14px;padding:5px 10px;border-radius:6px;background:var(--chip)}
+.facts{display:grid;gap:8px;margin:6px 0 0;padding:0;list-style:none;font-size:15px;color:var(--text3)}
+.facts li{display:grid;grid-template-columns:20px 84px minmax(0,1fr);gap:8px;align-items:start}
+.facts svg{width:18px;height:18px;margin-top:2px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.facts b{font-weight:600;color:var(--ink)}
+@media (max-width:560px){.facts li{grid-template-columns:20px minmax(0,1fr)}.facts li span{grid-column:2}}
+.more{display:inline-flex;align-items:center;gap:10px;margin:36px auto 0;font:500 17px/1 var(--f-display);text-decoration:none;min-height:44px}
+.center{text-align:center}
+
+/* About */
+.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.about div{background:var(--card);border-radius:12px;padding:28px 36px;text-align:center;display:grid;gap:8px;align-content:start}
+.about h3{font-size:20px}
+.about p{font-size:15px;color:var(--text2)}
+@media (max-width:640px){.about{grid-template-columns:1fr}}
+
+/* Stack */
+.stack{display:flex;justify-content:center;flex-wrap:wrap;gap:24px}
+.stack img{width:88px;height:86px;border-radius:12px;display:block;transition:filter .3s}
+:root[data-look="dark"] .stack img,:root[data-theme="dark"]:not([data-look="light"]) .stack img{filter:brightness(.88)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not([data-look="light"]) .stack img{filter:brightness(.88)}}
+@media (max-width:640px){.stack{gap:12px}.stack img{width:64px;height:63px}}
+
+/* CV */
+.cv{display:grid;grid-template-columns:190px minmax(0,1fr);gap:0 16px;padding:56px 48px}
+.cv h3{font:400 17px/1.4 var(--f-text);padding-top:2px}
+.cv ol{list-style:none;margin:0 0 40px;padding:0;display:grid;gap:22px}
+.cv ol:last-child{margin-bottom:0}
+.cv li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px}
+.cv li b{font:500 17px/1.3 var(--f-display);letter-spacing:-.015em}
+.cv li small{font-size:15px;color:var(--muted)}
+.cv li time{grid-row:1;grid-column:2;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:700px){.cv{grid-template-columns:1fr;padding:48px 20px}.cv h3{margin-bottom:14px}}
+
+/* Quote */
+blockquote{margin:0;background:var(--white);border-radius:12px;padding:30px}
+blockquote p{font-size:16px;line-height:1.6;color:var(--text2)}
+blockquote footer{margin-top:22px;display:flex;align-items:center;gap:20px;font-size:15px}
+blockquote img{width:64px;height:64px;border-radius:50%}
+blockquote footer b{display:block;font-weight:600}
+blockquote footer span{color:var(--muted)}
+
+/* Music */
+.music h2{font-size:clamp(18px,2.2vw,22px);text-align:center;margin-bottom:28px}
+.music h2 a{color:var(--soft)}
+.covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.covers div{background:var(--card);border-radius:12px;padding:18px;display:grid;place-items:center}
+.covers img{width:100%;aspect-ratio:1;object-fit:cover;max-width:100%;display:block}
+
+/* Footer + nav */
+footer.site{background:var(--foot);border-top:1px solid var(--dash);margin-inline:calc(-1 * max(16px, env(safe-area-inset-left, 0px)));padding:40px max(16px, env(safe-area-inset-left, 0px)) calc(110px + env(safe-area-inset-bottom, 0px))}
+footer.site .in{max-width:1100px;margin-inline:auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--soft);font-size:17px}
+footer.site .in > span:first-child b{color:var(--muted);font-weight:400;margin-left:8px}
+footer.site .links{display:flex;gap:20px;text-transform:uppercase;letter-spacing:.02em}
+nav.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom, 0px));z-index:20;display:flex;gap:4px;padding:5px;border-radius:10px;background:var(--nav);box-shadow:0 6px 24px var(--shadow)}
+nav.dock a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:7px;text-decoration:none;font:500 17px/1 var(--f-display);letter-spacing:-.015em}
+nav.dock a.on{background:var(--ink);color:var(--on-ink)}
+
+/* ---------- Small screens: drop the side frame so content gets the width, keep dashed separators ---------- */
+@media (max-width:640px){
+  .frame{border-inline:0}
+  .band{padding:56px 0}
+  .hero{padding:104px 0 80px}
+  .figures{padding:36px 0}
+  .title{margin-bottom:28px}
+  .cases{gap:28px}
+  .case .body{padding:20px 18px 22px;gap:10px}
+  .facts li{grid-template-columns:20px minmax(0,1fr);gap:2px 8px}
+  .facts li span{grid-column:2}
+  .about div{padding:24px 20px}
+  .cv{padding:48px 0}
+  .cv li{grid-template-columns:minmax(0,1fr)}
+  .cv li time{grid-row:auto;grid-column:1}
+  blockquote{padding:22px 20px}
+  .covers{gap:8px}.covers div{padding:10px}
+  footer.site .in{flex-direction:column}
+  nav.dock a{padding:0 12px;font-size:16px}
+  .cs-head{padding:20px 0 40px}
+  .sheet div:last-child{grid-column:1/-1}
+  .next a b{font-size:16px}
+}
+@media (min-width:641px) and (max-width:1040px){ .frame{border-inline:0} .band{padding-inline:8px} }
+
+/* ---------- Pull cord: theme switch ---------- */
+.cord{position:fixed;z-index:40;top:env(safe-area-inset-top, 0px);right:max(20px, calc((100vw - var(--col)) / 2 + 28px), env(safe-area-inset-right, 0px));
+  width:44px;height:84px;padding:0;border:0;background:none;cursor:grab;display:flex;flex-direction:column;align-items:center;touch-action:none;-webkit-tap-highlight-color:transparent}
+.cord .line{width:0;flex:1;border-left:1.5px dashed var(--soft);transition:flex-basis .2s}
+.cord .knob{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);flex:none;margin-bottom:12px;transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .3s,box-shadow .3s}
+.cord .tip{position:absolute;right:38px;bottom:10px;white-space:nowrap;font:400 13px/1 var(--f-text);color:var(--muted);opacity:0;transform:translateX(4px);transition:opacity .2s,transform .2s;pointer-events:none}
+.cord:hover .tip,.cord:focus-visible .tip{opacity:1;transform:none}
+.cord:hover .knob{transform:translateY(4px)}
+.cord.pull .knob{transform:translateY(18px)}
+.cord.pull .line{border-left-style:solid}
+.cord:focus-visible{outline:none}.cord:focus-visible .knob{outline:2px solid var(--ink);outline-offset:3px}
+.cord[aria-pressed="true"] .knob{background:var(--ink);box-shadow:0 0 0 5px color-mix(in srgb,var(--ink) 10%,transparent),0 0 18px color-mix(in srgb,var(--ink) 35%,transparent)}
+@media (max-width:900px){#stepbar{padding-right:60px}.cord{height:64px}.cord .knob{margin-bottom:8px}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:reveal .6s cubic-bezier(.6,0,.2,1)}
+@keyframes reveal{from{clip-path:circle(0 at var(--cx,90%) var(--cy,60px))}to{clip-path:circle(var(--cr,150vmax) at var(--cx,90%) var(--cy,60px))}}
+
+/* ================= Case study ================= */
+.progress{position:fixed;left:0;right:0;top:env(safe-area-inset-top, 0px);height:3px;z-index:30}
+.progress i{display:block;height:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
+.cs-head{padding:40px 20px 56px;display:grid;gap:18px}
+.back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--muted);font-size:15px;min-height:44px;justify-self:start}
+.back:hover{color:var(--ink)}
+.cs-head .intro{text-align:center;display:grid;justify-items:center;gap:14px;padding-block:32px 16px}
+.cs-head h1{font-size:clamp(28px,4.4vw,44px);line-height:1.12;letter-spacing:-.03em;font-weight:560;max-width:22ch}
+.cs-head .tags{justify-content:center}
+.cs-head .vis{border-radius:12px;aspect-ratio:1003/481;max-width:100%;background:var(--tint-now);display:grid;place-items:center;overflow:hidden}
+.cs-head .vis img{width:100%;height:100%;object-fit:cover;display:block}
+.cs-head .vis svg{width:60%;height:auto}
+.sheet{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-radius:12px}
+.sheet div{padding:16px 18px;display:grid;gap:2px;min-width:0}
+.sheet span{color:var(--muted);font-size:14px}
+.sheet b{font:500 16px/1.3 var(--f-display);letter-spacing:-.015em}
+@media (max-width:760px){.sheet{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.cs-body{display:grid;grid-template-columns:200px minmax(0,1fr);gap:56px;padding:56px 40px 80px;align-items:start;border-top:1px dashed var(--dash)}
+.rail{position:sticky;top:calc(40px + env(safe-area-inset-top, 0px));display:grid;gap:12px}
+.rail > span{font-size:14px;color:var(--muted)}
+.rail ol{list-style:none;margin:0;padding:0;position:relative}
+.rail ol::before,.rail .fill{content:"";position:absolute;left:13px;top:22px;width:2px;background:var(--chip);bottom:22px}
+.rail .fill{background:var(--ink);bottom:auto;height:0;transition:height .2s linear}
+.rail li a{position:relative;display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:center;min-height:44px;text-decoration:none;color:var(--muted);font:500 16px/1.2 var(--f-display);letter-spacing:-.015em}
+.rail li a i{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:500 13px/1 var(--f-text);font-style:normal;background:var(--card);color:var(--muted);font-variant-numeric:tabular-nums;transition:background .2s,color .2s}
+.rail li.done a i{background:var(--chip);color:var(--ink)}
+.rail li.on a{color:var(--ink)}
+.rail li.on a i{background:var(--ink);color:var(--on-ink)}
+.rail li a:hover{color:var(--ink)}
+
+.stepbar{display:none}
+@media (max-width:900px){
+  .cs-body{grid-template-columns:minmax(0,1fr);gap:0;padding:0 20px 64px}
+  .rail{display:none}
+  .stepbar{display:block;position:sticky;top:env(safe-area-inset-top, 0px);z-index:15;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-block:1px dashed var(--dash);padding:10px 20px}
+  .stepbar button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;background:none;border:0;color:var(--ink);font:500 16px/1.2 var(--f-display);min-height:40px;padding:0;cursor:pointer;text-align:left}
+  .stepbar button small{color:var(--muted);font:400 14px/1 var(--f-text);font-variant-numeric:tabular-nums}
+  .stepbar .dots{display:grid;grid-auto-flow:column;gap:4px;margin-top:6px}
+  .stepbar .dots i{height:3px;border-radius:2px;background:var(--chip)}
+  .stepbar .dots i.done{background:var(--ink)}
+  .stepbar ol{list-style:none;margin:8px 0 2px;padding:0}
+  .stepbar ol a{display:flex;gap:12px;align-items:center;min-height:44px;text-decoration:none;border-top:1px dashed var(--dash);font:500 16px/1.2 var(--f-display);letter-spacing:-.015em}
+  .stepbar ol a i{font:400 14px/1 var(--f-text);font-style:normal;color:var(--muted);width:20px}
+}
+.step{display:grid;gap:16px;padding-block:48px;border-top:1px dashed var(--dash);scroll-margin-top:64px}
+.step:first-child{border-top:0;padding-top:0}
+@media (max-width:900px){.step:first-child{padding-top:40px}}
+.step .num{color:var(--muted);font-size:14px}
+.step h2{font-size:clamp(26px,3.2vw,32px);line-height:1.15}
+.lead{font:500 19px/1.45 var(--f-display);max-width:60ch}
+.step .txt{color:var(--text3);max-width:66ch}
+.shot{background:var(--card);border-radius:12px;aspect-ratio:16/9;max-width:100%;display:grid;place-items:center;color:var(--soft);font-size:14px;text-align:center;padding:16px}
+.takeaway{background:var(--white);border-radius:12px;padding:18px 20px;display:grid;gap:4px}
+.takeaway span{font-size:14px;color:var(--muted)}
+.next{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.next a{background:var(--card);border-radius:12px;padding:18px 20px;text-decoration:none;display:grid;gap:4px;min-width:0}
+.next a:hover{background:var(--chip)}
+.next a span{color:var(--muted);font-size:14px}
+.next a b{font:500 17px/1.3 var(--f-display);letter-spacing:-.015em}
+.next a:last-child{text-align:right}
+@media (max-width:600px){.next{grid-template-columns:1fr}.next a:last-child{text-align:left}}
+</style>
+
+<div class="progress" id="progress" hidden><i></i></div>
+<button class="cord" id="cord" type="button" aria-pressed="false" aria-label="Mode sombre"><span class="line" aria-hidden="true"></span><span class="knob" aria-hidden="true"></span><span class="tip" id="cord-tip" aria-hidden="true">Tirer pour éteindre</span></button>
+
+<div id="home">
+  <div class="frame">
+    <header class="hero" id="accueil">
+      <p class="name">Antoine Saint-Amaux</p>
+      <h1>Je <span class="rot" id="rot">conçois</span> des interfaces<br>pour des produits innovants</h1>
+      <p class="job">Product designer</p>
+      <p class="status"><i aria-hidden="true"></i>Disponible</p>
+      <a class="btn" href="#cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>Télécharger mon CV</a>
+    </header>
+
+    <div class="figures band">
+      <div><b>5+</b><span>Fonctionnalités shippées</span></div>
+      <div><b>+40k</b><span>Utilisateurs impactés</span></div>
+      <div><b>40k</b><span>Utilisateurs satisfaits</span></div>
+      <div><b>6+</b><span>Produits</span></div>
+    </div>
+
+    <section class="band" id="projets" aria-labelledby="t-projets">
+      <h2 class="title" id="t-projets">Lisez les études de cas</h2>
+      <div class="cases" id="cases"></div>
+      <div class="center"><a class="more" href="#projets">Voir tous les projets <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+    </section>
+
+    <section class="band" id="apropos" aria-labelledby="t-apropos">
+      <h2 class="title" id="t-apropos">À propos</h2>
+      <div class="about">
+        <div><h3>À l'écoute des besoins</h3><p>Je travaille pour répondre au mieux à ce dont les utilisateurs ont besoin.</p></div>
+        <div><h3>Collaboration</h3><p>Je travaille au plus près des équipes pour co-créer et construire efficacement des solutions qui ont du sens.</p></div>
+        <div><h3>Communication</h3><p>Je donne du sens aux projets, à court comme à long terme. Mon objectif : ne faire qu'un avec mon équipe pour défendre des choix à forte valeur pour les utilisateurs.</p></div>
+        <div><h3>Passion et curiosité</h3><p>J'explore chaque jour de nouveaux outils et de nouvelles approches pour enrichir mes workflows, et je partage ce que j'apprends pour m'adapter au mieux aux changements.</p></div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="t-stack">
+      <h2 class="title" id="t-stack">Ma stack outil</h2>
+      <div class="stack" id="stack"></div>
+    </section>
+
+    <section class="band cv" id="cv" aria-label="Parcours">
+      <h3>Expériences</h3>
+      <ol>
+        <li><b>Product designer @GroupeCF</b><time>2024–2026</time><small>Fintech, web &amp; mobile app, design system, design tokens</small></li>
+        <li><b>Co-founder @TRFCJM</b><time>2022 – aujourd'hui</time><small>Collectif créatif, direction artistique, branding, musique</small></li>
+        <li><b>Product &amp; brand designer @Consoneo</b><time>2021–2023</time><small>Cleantech, web app, mobile app, branding, design system, UX research</small></li>
+        <li><b>Web &amp; brand designer @Skezi</b><time>2020–2022</time><small>Healthcare, website, cohort research</small></li>
+      </ol>
+      <h3>Formation</h3>
+      <ol>
+        <li><b>ESD, École supérieure du digital</b><time>2021–2023</time><small>Mastère User Experience, chef de projet digital</small></li>
+        <li><b>LISAA, Institut supérieur des arts appliqués</b><time>2018–2021</time><small>Bachelor designer graphique, chef de projet digital</small></li>
+      </ol>
+    </section>
+
+    <section class="band" aria-labelledby="t-quote">
+      <h2 class="title" id="t-quote">Ils m'ont fait confiance</h2>
+      <blockquote>
+        <p>« Antoine a su s'adapter à l'environnement dynamique et complexe de notre entreprise, en gardant toujours une attitude positive. Il n'a jamais hésité à se porter volontaire et a toujours fait preuve d'une grande détermination quant à sa montée en compétences en tant que designer. Ses atouts cachés ? Ses soft skills ! Il dispose d'une très bonne capacité d'écoute, tant avec ses managers qu'avec les utilisateurs de nos produits, et d'un bon esprit analytique. Designer passionné aux multiples talents, il saura apporter à vos produits la valeur ajoutée dont ils ont besoin. »</p>
+        <footer><img id="avatar" alt=""><div><b>Marie-Agnès N.</b><span>Lead Product</span></div></footer>
+      </blockquote>
+    </section>
+
+    <section class="band music" aria-labelledby="t-music">
+      <h2 id="t-music">En dehors du produit, je suis passionné de musique, et je crée sans contraintes avec <a href="#contact">@trfcjm</a></h2>
+      <div class="covers" id="covers"></div>
+    </section>
+  </div>
+
+  <footer class="site" id="contact">
+    <div class="in">
+      <span>© 2026<b>Antoine Saint-Amaux</b></span>
+      <span class="links"><a href="#contact">E-mail</a><a href="#contact">LinkedIn</a></span>
+    </div>
+  </footer>
+</div>
+
+<div id="study" class="frame" hidden></div>
+
+<nav class="dock" aria-label="Navigation principale">
+  <a href="#accueil" data-nav="accueil" class="on">Accueil</a>
+  <a href="#projets" data-nav="projets">Projets</a>
+  <a href="#cv" data-nav="cv">CV</a>
+  <a href="#contact" data-nav="contact">Contact</a>
+</nav>
+
+<script>
+const ASSETS = /*ASSETS*/{};
+
+const STEPS = [
+  {k:"contexte",    t:"Contexte",       hint:"L'entreprise, le produit et la situation à ton arrivée. Qui fait quoi, et pourquoi ce projet maintenant."},
+  {k:"probleme",    t:"Problème",       hint:"Le problème en une phrase, puis ce qu'il coûte aux utilisateurs et à l'entreprise (temps perdu, erreurs, churn)."},
+  {k:"utilisateurs",t:"Utilisateurs",   hint:"Qui sont-ils, comment tu les as rencontrés (entretiens, tests, données) et ce que tu as appris."},
+  {k:"exploration", t:"Exploration",    hint:"Les pistes envisagées, les ateliers, les prototypes testés. Ce que tu as écarté et pourquoi."},
+  {k:"solution",    t:"Solution",       hint:"Les écrans clés, avec une légende courte sous chacun : ce qu'il permet de faire."},
+  {k:"decisions",   t:"Décisions clés", hint:"Deux ou trois arbitrages importants : l'option retenue, l'alternative, la raison."},
+  {k:"resultats",   t:"Résultats",      hint:"Les chiffres avant / après, les retours utilisateurs, et ce que tu ferais différemment."}
+];
+const TODO = '<em class="todo">à renseigner</em>';
+const PROJECTS = [
+  {id:"projet-1", tint:"#B9C9CB", tintD:"#22302F", vis:"phone", img:"p1",
+   company:"Groupe CF", sector:"Fintech", years:"2024–2026", role:"Product designer", platform:"Desktop & mobile",
+   tags:["UX research","Refonte","Desktop & mobile"],
+   title:"Réunir 7 expertises métiers dans un dashboard unique pour faciliter les échanges",
+   enjeu:"Fluidifier la circulation de l'information entre experts.",
+   demarche:"Valider la solution avec un prototype codé grâce à l'IA.",
+   livre:"Un portail unique qui centralise les 7 expertises."},
+  {id:"projet-2", tint:"#E4E4EA", tintD:"#1F1F27", vis:"system",
+   company:"Groupe CF", sector:"Fintech", years:"2024–2026", role:"Product designer", platform:"Web & mobile",
+   tags:["Design foundations","Design tokens","Dette technique"],
+   title:"Résorber une dette technique avec un design system cohérent",
+   enjeu:"Résorber une dette accumulée pendant des années.",
+   demarche:"Travailler en binôme avec 2 développeurs.",
+   livre:"Des design tokens qui gèrent les modes d'affichage."},
+  {id:"projet-3", tint:"#E9E6E2", tintD:"#25221F", vis:"laptop",
+   company:"Groupe CF", sector:"Fintech", years:"2024–2026", role:"Product designer", platform:"Web",
+   tags:["UX research","AI building","User satisfaction"],
+   title:"Automatiser l'affectation des opérations comptables",
+   enjeu:"Augmenter la productivité des clients et le taux de matching des opérations comptables.",
+   demarche:"UX research et conception d'une fonctionnalité pilotée par l'IA.",
+   livre:"Une affectation automatique homogène avec le reste du produit."},
+  {id:"projet-4", tint:"#DCEBDF", tintD:"#1B271E", vis:"backoffice",
+   company:"Consoneo", sector:"Cleantech", years:"2021–2023", role:"Product & brand designer", platform:"Web (back-office)",
+   tags:["Design foundations","UX research","Branding"],
+   title:"Améliorer l'expérience d'un back-office",
+   enjeu:"Augmenter le rendement des équipes support.",
+   demarche:"Mener des ateliers UX avec les utilisateurs.",
+   livre:"Le redesign complet d'un back-office archaïque."},
+  {id:"projet-5", tint:"#E6E7EC", tintD:"#1E2026", vis:"mobile",
+   company:"Consoneo", sector:"Cleantech", years:"2021–2023", role:"Product & brand designer", platform:"Mobile",
+   tags:["User flow","UX research","UI design"],
+   title:"Refondre l'app Pactab pour faire gagner du temps aux installateurs de pompes à chaleur",
+   enjeu:"Faire gagner du temps aux installateurs.",
+   demarche:"Repenser l'app autour des vrais moments d'usage.",
+   livre:"Devis et éligibilité aux primes créés directement sur le chantier."}
+];
+/* Still to add per project: img (screens), team, duration, and steps{k:{lead, body, takeaway, image}} */
+
+const ICON = {
+  enjeu:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg>',
+  demarche:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c3-1 5-4 6-7s3-6 8-7"/><circle cx="5" cy="19" r="1.6"/><circle cx="19" cy="5" r="1.6"/></svg>',
+  livre:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+};
+
+function visual(p){
+  if (p.img && ASSETS[p.img]) return `<img src="${ASSETS[p.img]}" alt="">`;
+  const L='var(--il)', S='var(--is)', I='var(--ii)', A='var(--ia)';
+  const bars=(x,y,w,n,g=14)=>Array.from({length:n},(_,i)=>`<rect x="${x}" y="${y+i*g}" width="${w*(1-(i%3)*.22)}" height="6" rx="3" style="fill:${L}"/>`).join("");
+  switch(p.vis){
+    case "system": return `<svg viewBox="0 0 400 260" aria-hidden="true">${[0,1,2].map(c=>[0,1].map(r=>`<rect x="${40+c*112}" y="${30+r*104}" width="96" height="88" rx="10" style="fill:${S}"/><rect x="${52+c*112}" y="${44+r*104}" width="${[48,32,60][c]}" height="16" rx="8" style="fill:${(c+r)%3==0?A:L}"/>${bars(52+c*112,72+r*104,70,3,12)}`).join("")).join("")}</svg>`;
+    case "laptop": return `<svg viewBox="0 0 400 260" aria-hidden="true"><rect x="70" y="30" width="260" height="170" rx="10" style="fill:${I}"/><rect x="78" y="38" width="244" height="154" rx="4" style="fill:${S}"/><rect x="40" y="200" width="320" height="12" rx="6" style="fill:var(--ib)"/><rect x="88" y="50" width="60" height="132" rx="4" style="fill:${L}" opacity=".6"/>${[0,1,2,3].map(i=>`<rect x="160" y="${52+i*32}" width="150" height="24" rx="5" style="fill:${i==1?A:L}" opacity=".7"/>`).join("")}</svg>`;
+    case "backoffice": return `<svg viewBox="0 0 400 260" aria-hidden="true"><rect x="40" y="20" width="320" height="220" rx="12" style="fill:${S}"/><rect x="40" y="20" width="80" height="220" rx="12" style="fill:${L}" opacity=".5"/>${bars(52,44,56,6,22)}<rect x="136" y="40" width="120" height="10" rx="5" style="fill:${I}"/>${[0,1,2,3,4,5].map(i=>`<rect x="136" y="${68+i*26}" width="208" height="20" rx="4" style="fill:${i==2?A:L}" opacity=".6"/>`).join("")}</svg>`;
+    default: return `<svg viewBox="0 0 400 260" aria-hidden="true">${[0,1,2].map(i=>`<g transform="translate(${70+i*95} ${20+(i%2)*20}) rotate(${-6+i*6} 45 100)"><rect width="90" height="190" rx="14" style="fill:${S}"/><rect x="10" y="16" width="70" height="40" rx="6" style="fill:${i==1?A:L}"/>${bars(10,70,70,6,16)}</g>`).join("")}</svg>`;
+  }
+}
+const facts = p => `<ul class="facts">
+  <li>${ICON.enjeu}<b>Enjeu</b><span>${p.enjeu}</span></li>
+  <li>${ICON.demarche}<b>Démarche</b><span>${p.demarche}</span></li>
+  <li>${ICON.livre}<b>Livré</b><span>${p.livre}</span></li></ul>`;
+const tags = p => `<ul class="tags">${p.tags.map(t=>`<li>${t}</li>`).join("")}</ul>`;
+
+function renderHome(){
+  document.getElementById("cases").innerHTML = PROJECTS.map(p=>`
+    <a class="case" href="#${p.id}" style="--tint:${p.tint};--tintD:${p.tintD}" aria-label="Lire l'étude de cas : ${p.title}">
+      <div class="vis">${visual(p)}</div>
+      <div class="body">
+        <span class="ctx">${p.company} · ${p.sector}</span>
+        <h3>${p.title}</h3>
+        ${tags(p)}
+        ${facts(p)}
+      </div>
+    </a>`).join("");
+  document.getElementById("stack").innerHTML = (ASSETS.tools||[]).map((src,i)=>`<img src="${src}" alt="${["Outil","Claude","Cursor","Figma","Notion","Slack"][i]}">`).join("");
+  if (ASSETS.avatar) document.getElementById("avatar").src = ASSETS.avatar;
+  document.getElementById("covers").innerHTML = (ASSETS.covers||[]).map(src=>`<div><img src="${src}" alt="Visuel du collectif trfcjm"></div>`).join("");
+}
+
+function renderStudy(p){
+  const i=PROJECTS.indexOf(p), prev=PROJECTS[(i-1+PROJECTS.length)%PROJECTS.length], next=PROJECTS[(i+1)%PROJECTS.length], n=STEPS.length;
+  const leads={probleme:p.enjeu, exploration:p.demarche, solution:p.livre};
+  document.getElementById("study").innerHTML = `
+    <header class="cs-head">
+      <a class="back" href="#projets">← Toutes les études de cas</a>
+      <div class="intro">
+        <span class="ctx">${p.company} · ${p.sector} · ${p.years}</span>
+        <h1>${p.title}</h1>
+        ${tags(p)}
+      </div>
+      <div class="vis" style="--tint:${p.tint};--tintD:${p.tintD}">${visual(p)}</div>
+      <div class="sheet">
+        <div><span>Entreprise</span><b>${p.company}</b></div>
+        <div><span>Mon rôle</span><b>${p.role}</b></div>
+        <div><span>Plateforme</span><b>${p.platform}</b></div>
+        <div><span>Équipe</span><b>${TODO}</b></div>
+        <div><span>Durée</span><b>${TODO}</b></div>
+      </div>
+    </header>
+    <div class="stepbar" id="stepbar">
+      <button type="button" aria-expanded="false" aria-controls="steplist"><span id="sb-name">${STEPS[0].t}</span><small id="sb-count">Étape 1 / ${n}</small></button>
+      <div class="dots" aria-hidden="true">${STEPS.map(()=>"<i></i>").join("")}</div>
+      <ol id="steplist" hidden>${STEPS.map((s,j)=>`<li><a href="#${p.id}" data-go="${s.k}"><i>${j+1}</i>${s.t}</a></li>`).join("")}</ol>
+    </div>
+    <div class="cs-body">
+      <nav class="rail" aria-label="Déroulé du projet">
+        <span>Déroulé du projet</span>
+        <ol><div class="fill" id="fill"></div>${STEPS.map((s,j)=>`<li><a href="#${p.id}" data-go="${s.k}"><i>${j+1}</i>${s.t}</a></li>`).join("")}</ol>
+      </nav>
+      <article id="steps">
+        ${STEPS.map((s,j)=>`
+          <section class="step" id="step-${s.k}" aria-labelledby="h-${s.k}">
+            <span class="num">Étape ${j+1} sur ${n}</span>
+            <h2 id="h-${s.k}">${s.t}</h2>
+            <p class="lead">${leads[s.k] || '<em class="todo">L\'essentiel de cette étape en une phrase.</em>'}</p>
+            <p class="txt">${s.hint}</p>
+            <div class="shot">Visuel : ${s.t.toLowerCase()}</div>
+            <div class="takeaway"><span>À retenir</span><p><em class="todo">Un enseignement ou une décision.</em></p></div>
+          </section>`).join("")}
+        <div class="next">
+          <a href="#${prev.id}"><span>Projet précédent</span><b>${prev.title}</b></a>
+          <a href="#${next.id}"><span>Projet suivant</span><b>${next.title}</b></a>
+        </div>
+      </article>
+    </div>`;
+  const btn=document.querySelector("#stepbar button"), list=document.getElementById("steplist");
+  btn.addEventListener("click",()=>{const o=list.hidden;list.hidden=!o;btn.setAttribute("aria-expanded",String(o));});
+  document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",e=>{
+    e.preventDefault(); list.hidden=true; btn.setAttribute("aria-expanded","false");
+    const el=document.getElementById("step-"+a.dataset.go), h=el.querySelector("h2");
+    el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+    h.setAttribute("tabindex","-1"); h.focus({preventScroll:true});
+  }));
+}
+
+let current=-1;
+function track(){
+  if(document.getElementById("study").hidden) return;
+  const secs=[...document.querySelectorAll(".step")]; if(!secs.length) return;
+  const vh=innerHeight, r=document.getElementById("steps").getBoundingClientRect();
+  const done=Math.min(Math.max((vh*.5-r.top)/((r.height-vh*.5)||1),0),1);
+  document.querySelector("#progress i").style.transform=`scaleX(${done})`;
+  let a=0; secs.forEach((s,i)=>{ if(s.getBoundingClientRect().top<vh*.45) a=i; });
+  const items=[...document.querySelectorAll(".rail li")];
+  if(items[a]) document.getElementById("fill").style.height=Math.max(0,items[a].offsetTop)+"px";
+  if(a===current) return; current=a;
+  items.forEach((li,i)=>{li.classList.toggle("on",i===a);li.classList.toggle("done",i<a);
+    const l=li.querySelector("a"); i===a?l.setAttribute("aria-current","step"):l.removeAttribute("aria-current");});
+  document.querySelectorAll(".stepbar .dots i").forEach((d,i)=>d.classList.toggle("done",i<=a));
+  document.getElementById("sb-name").textContent=STEPS[a].t;
+  document.getElementById("sb-count").textContent=`Étape ${a+1} / ${STEPS.length}`;
+}
+addEventListener("scroll",()=>requestAnimationFrame(track),{passive:true});
+addEventListener("resize",track);
+
+function route(){
+  const h=location.hash.slice(1), p=PROJECTS.find(x=>x.id===h);
+  const home=document.getElementById("home"), study=document.getElementById("study");
+  document.getElementById("progress").hidden=!p;
+  if(p){ renderStudy(p); home.hidden=true; study.hidden=false; current=-1; scrollTo(0,0); track(); document.title=p.company+" · Antoine Saint-Amaux"; }
+  else { const was=!study.hidden; study.hidden=true; home.hidden=false; document.title="Antoine Saint-Amaux";
+    if(was||!h||h==="accueil"){ const t=document.getElementById(h); t&&h!=="accueil"?t.scrollIntoView():scrollTo(0,0); } }
+  const key = p ? "projets" : (["projets","cv","contact"].includes(h) ? h : "accueil");
+  document.querySelectorAll(".dock a").forEach(a=>a.classList.toggle("on",a.dataset.nav===key));
+}
+addEventListener("hashchange",route);
+
+const WORDS=["conçois","prototype","teste","fais évoluer"], rot=document.getElementById("rot");
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  let w=0; setInterval(()=>{ rot.classList.add("out"); setTimeout(()=>{ w=(w+1)%WORDS.length; rot.textContent=WORDS[w]; rot.classList.remove("out"); },300); },2600);
+}
+/* ---------- Theme: pull cord ---------- */
+const root=document.documentElement, cord=document.getElementById("cord"), tip=document.getElementById("cord-tip");
+const darkNow=()=>{ const l=root.dataset.look; if(l) return l==="dark";
+  const t=root.dataset.theme; if(t) return t==="dark"; return matchMedia("(prefers-color-scheme: dark)").matches; };
+function syncCord(){ const d=darkNow(); cord.setAttribute("aria-pressed",String(d));
+  cord.setAttribute("aria-label", d?"Revenir au mode clair":"Passer en mode sombre");
+  tip.textContent = d?"Tirer pour rallumer":"Tirer pour éteindre"; }
+try{ const saved=localStorage.getItem("look"); if(saved==="dark"||saved==="light") root.dataset.look=saved; }catch(e){}
+syncCord();
+function flip(){
+  const next = darkNow() ? "light" : "dark";
+  const apply=()=>{ root.dataset.look=next; try{localStorage.setItem("look",next);}catch(e){} syncCord(); };
+  const k=cord.querySelector(".knob").getBoundingClientRect(), x=k.left+k.width/2, y=k.top+k.height/2;
+  root.style.setProperty("--cx",x+"px"); root.style.setProperty("--cy",y+"px");
+  root.style.setProperty("--cr",Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+"px");
+  if(document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(apply); else apply();
+}
+cord.addEventListener("click",()=>{ cord.classList.add("pull"); setTimeout(()=>{ cord.classList.remove("pull"); flip(); },160); });
+new MutationObserver(syncCord).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",syncCord);
+
+renderHome(); route();
+</script>
