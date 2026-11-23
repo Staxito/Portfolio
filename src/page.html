@@ -360,6 +360,16 @@ nav.dock .pill{position:absolute;z-index:0;top:5px;left:0;height:calc(100% - 10p
 .bav-stats span{font-size:14px;color:var(--muted)}
 .bav-stats.before b{color:color-mix(in srgb,#D0453A 75%,var(--ink))}
 .bav-stats.after b{color:color-mix(in srgb,var(--live) 55%,var(--ink))}
+.flow{margin:0;display:grid;gap:16px;padding:22px;border-radius:16px;background:var(--card);box-shadow:inset 0 1px 0 var(--glass-line)}
+.flow figcaption{font:500 16px/1.3 var(--f-display);letter-spacing:-.015em}
+.flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.flow li{display:grid;gap:8px;align-content:start;position:relative}
+.flow li b{display:block;padding:10px 12px;border-radius:8px;font:500 14px/1.25 var(--f-display);text-align:center;background:var(--chip);color:var(--ink)}
+.flow li.pain b{background:#E8492A;color:#fff}
+.flow li span{font-size:13.5px;color:var(--muted);text-align:center}
+.flow li:not(:last-child)::after{content:"";position:absolute;top:19px;right:-19px;width:16px;height:2px;background:var(--soft)}
+.flow li:not(:last-child)::before{content:"";position:absolute;top:15px;right:-19px;width:7px;height:7px;border-top:2px solid var(--soft);border-right:2px solid var(--soft);transform:rotate(45deg);transform-origin:center}
+@media (max-width:700px){.flow ol{grid-template-columns:1fr;gap:26px}.flow li:not(:last-child)::after{top:auto;bottom:-19px;right:auto;left:50%;width:2px;height:14px}.flow li:not(:last-child)::before{top:auto;bottom:-19px;right:auto;left:calc(50% - 3.5px);transform:rotate(135deg)}}
 .layers{display:grid;gap:0;position:relative}
 .layer{display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;padding-bottom:14px;position:relative}
 .layer:not(:last-child)::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;border-left:1.5px dashed var(--soft)}
@@ -507,7 +517,7 @@ const PROJECTS = [
       {compare:{
         left:{t:"Ce qui existait", items:[["HubSpot","Les données clients et métiers étaient centralisées."],["Les e-mails","Pour communiquer, mais clients et collaborateurs s'y retrouvaient difficilement."],["Les données métiers","7 expertises complémentaires : comptabilité, conseil, corporate finance, RH, gestion privée, RSE, juridique."]]},
         right:{t:"Ce que vivaient les clients", items:[["Des échanges lents","Un fil de conversation se perdait facilement dans les e-mails."],["Aucune incitation","Le groupe avait les informations, sans les mettre au profit du client."],["Des mises en relation compliquées","Pour passer d'un expert à l'autre, tout se faisait par e-mail, à la main."]]}}},
-      {shot:"Schéma : le parcours d'un client qui veut joindre une autre expertise, par exemple les RH"},
+      {flow:{t:"Le parcours d'un client pour solliciter une autre expertise, avant la refonte", steps:[["Gestion des opérations","La fonctionnalité principale de l'outil."],["Une question hors compta","Sur la gestion privée, le conseil ou une autre expertise."],["Une demande par e-mail","Des échanges dispersés avec le responsable du dossier.",1],["Un risque de perte d'informations","Un suivi des e-mails fastidieux pour le chef d'entreprise.",1]]}},
       {h:"Objectifs"},
       {items:[["Centraliser les 7 expertises","Remplacer des outils éclatés par un portail commun aux dirigeants et aux collaborateurs."],["Transformer la donnée client en accompagnement","Un moteur de conversion qui s'appuie sur le CRM (HubSpot) pour proposer la bonne expertise au bon moment."],["Ouvrir une ligne directe avec les experts","Une messagerie qui relie le dirigeant à ses experts, épaulée par un assistant IA."],["Convaincre vite les parties prenantes","Un MVP capable d'incarner la vision avant tout développement lourd."]]}
     ]},
@@ -720,6 +730,7 @@ function block(b){
   if(b.beforeAfter){ const ba=b.beforeAfter, id="ba"+Math.random().toString(36).slice(2,7);
     const pane=(k,lab,o,on)=>`<div class="bav-pane" id="${id}-${k}" role="tabpanel" aria-label="${lab}" ${on?"":"hidden"}><img src="${ASSETS[o.img]}" alt="Page des opérations, ${lab.toLowerCase()}"><div class="bav-stats ${k}">${o.stats.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("")}</div></div>`;
     return `<div class="bav"><div class="bav-tabs" role="tablist"><span class="bav-pill" aria-hidden="true"></span><button type="button" role="tab" aria-selected="true" aria-controls="${id}-before" data-k="before">Avant</button><button type="button" role="tab" aria-selected="false" aria-controls="${id}-after" data-k="after">Après</button></div>${pane("before","Avant",ba.before,true)}${pane("after","Après",ba.after,false)}</div>`; }
+  if(b.flow) return `<figure class="flow"><figcaption>${b.flow.t}</figcaption><ol>${b.flow.steps.map(([t,d,pain])=>`<li class="${pain?"pain":""}"><b>${t}</b><span>${d}</span></li>`).join("")}</ol></figure>`;
   if(b.layers) return `<div class="layers">${b.layers.map(([t,d,c],i)=>`<div class="layer"><i>${i+1}</i><div><b>${t}</b><p>${d}</p><code>${c}</code></div></div>`).join("")}${b.base?`<div class="layer base"><i>·</i><div><b>${b.base[0]}</b><p>${b.base[1]}</p><code>${b.base[2]}</code></div></div>`:""}</div>`;
   return "";
 }
