@@ -303,6 +303,7 @@ nav.dock .pill{position:absolute;z-index:0;top:5px;left:0;height:calc(100% - 10p
 .items li,.users > div,.decisions li,.kpis > div,.compare .col{background:var(--card);border-radius:16px;padding:18px 20px;display:grid;gap:6px;align-content:start;
   -webkit-backdrop-filter:blur(24px) saturate(125%);backdrop-filter:blur(24px) saturate(125%);box-shadow:inset 0 1px 0 var(--glass-line)}
 .items b,.users b,.decisions b,.compare li b{font:560 16px/1.3 var(--f-display);letter-spacing:-.015em;color:var(--ink)}
+.items li:last-child:nth-child(odd){grid-column:1/-1}
 .items span,.users p,.decisions p,.compare li span{font-size:15px;color:var(--text3)}
 .compare{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch}
 .compare .vs{align-self:center;color:var(--soft);font-size:18px}
@@ -322,6 +323,34 @@ nav.dock .pill{position:absolute;z-index:0;top:5px;left:0;height:calc(100% - 10p
 .kpis span{font-size:14px;color:var(--muted)}
 .cta{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;font:500 16px/1 var(--f-display);text-decoration:none;border-bottom:1px solid var(--line, var(--dash))}
 .cta span{transition:transform .25s}.cta:hover span{transform:translateX(4px)}
+.step code{font:500 .88em/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--chip);padding:2px 6px;border-radius:5px}
+.fig{margin:0;display:grid;gap:10px}
+.fig img,.fig video{width:100%;height:auto;max-width:100%;display:block;border-radius:14px;background:var(--card);box-shadow:inset 0 1px 0 var(--glass-line),0 16px 40px -28px var(--shadow)}
+.fig figcaption{font-size:14px;color:var(--muted)}
+.th-d{display:none!important}
+:root[data-look="dark"] .th-d,:root[data-theme="dark"]:not([data-look="light"]) .th-d{display:block!important}
+:root[data-look="dark"] .th-l:has(+ .th-d),:root[data-theme="dark"]:not([data-look="light"]) .th-l:has(+ .th-d){display:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not([data-look="light"]) .th-d{display:block!important}:root:not([data-theme="light"]):not([data-look="light"]) .th-l:has(+ .th-d){display:none}}
+.ba{position:relative;border-radius:14px;overflow:hidden;box-shadow:inset 0 1px 0 var(--glass-line),0 16px 40px -28px var(--shadow);touch-action:pan-y}
+.ba img{display:block;width:100%;height:auto;border-radius:0;box-shadow:none}
+.ba .ba-top{position:absolute;inset:0;height:100%;object-fit:cover;clip-path:inset(0 0 0 var(--x))}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.12);pointer-events:none}
+.ba-line i{position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.ba-line i::before{content:"‹ ›";position:absolute;inset:0;display:grid;place-items:center;font:600 14px/1 var(--f-text);color:#1D1D21;letter-spacing:2px}
+.ba-tag{position:absolute;top:10px;font-size:12px;padding:4px 8px;border-radius:6px;background:rgba(255,255,255,.8);color:#1D1D21;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ba-tag.l{left:10px}.ba-tag.r{right:10px;background:rgba(20,20,26,.7);color:#fff}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba:has(input:focus-visible) .ba-line i{outline:2px solid var(--ink);outline-offset:2px}
+.layers{display:grid;gap:0;position:relative}
+.layer{display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;padding-bottom:14px;position:relative}
+.layer:not(:last-child)::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;border-left:1.5px dashed var(--soft)}
+.layer > i{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:500 14px/1 var(--f-text);font-style:normal;background:var(--ink);color:var(--on-ink)}
+.layer > div{background:var(--card);border-radius:16px;padding:16px 18px;display:grid;gap:6px;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:inset 0 1px 0 var(--glass-line)}
+.layer b{font:560 16px/1.3 var(--f-display);letter-spacing:-.015em}
+.layer p{font-size:15px;color:var(--text3)}
+.layer code{justify-self:start}
+.layer.base > i{background:var(--chip);color:var(--muted)}
+.layer.base > div{background:transparent;box-shadow:none;border:1px dashed var(--dash)}
 @media (max-width:700px){.items,.users,.kpis{grid-template-columns:1fr}.compare{grid-template-columns:1fr}.compare .vs{justify-self:center;transform:rotate(90deg)}}
 .next{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .next a{background:var(--card);border-radius:12px;padding:18px 20px;text-decoration:none;display:grid;gap:4px;min-width:0}
@@ -477,28 +506,71 @@ const PROJECTS = [
       {h:"Design system et suivi du développement"},
       {p:"J'ai décliné la marque existante en un langage UI cohérent. Le design system a été construit en amont avec les développeurs front, pour garantir la cohérence graphique jusqu'en production."},
       {link:["Voir l'étude de cas du design system","#projet-2"]},
-      {shot:"Visuel : dashboard, desktop et mobile"},
-      {shot:"Visuel : messagerie, desktop et mobile"}
+      {img:"hub_dash_l", imgD:"hub_dash_d", cap:"Le dashboard : modules métiers, contacts favoris et chiffres clés de l'entreprise."},
+      {img:"hub_msg_l", imgD:"hub_msg_d", cap:"La messagerie : une ligne directe entre le dirigeant et ses experts."}
     ]},
     decisions:{lead:"Trois arbitrages ont façonné le portail.", blocks:[
       {decisions:[
         ["Le desktop pour piloter, le mobile pour joindre son expert","Chaque support porte l'usage qu'il sert le mieux : suivre ses chiffres sur ordinateur, échanger avec son expert sur téléphone."],
         ["Les dirigeants d'abord","Le MVP se concentre sur les clients dirigeants. La vision collaborateur n'est pas encore traitée."],
         ["Prototyper CF Compagnon avec Claude Code","J'ai codé une démo moi-même pour avancer sans attendre les développeurs, mobilisés sur d'autres sujets. Elle a convaincu les parties prenantes de la pertinence de la fonctionnalité et permis d'itérer plus vite."]]},
-      {shot:"Visuel : démo de CF Compagnon"}
+      {img:"hub_asst_l", imgD:"hub_asst_d", cap:"CF Compagnon répond aux questions simples et oriente vers la bonne expertise."}
     ]},
     resultats:{lead:"Un prototype validé par les experts métiers, et une couverture qui passe d'une à sept expertises.", blocks:[
       {stats:[["1 → 7","expertises couvertes par le portail"],["Validé","le prototype, par les experts métiers"],["Prêts","le design system et les parcours"]]},
       {p:"La prochaine étape est le développement, puis la mise en production. Il est trop tôt pour présenter des KPI : le résultat concret, c'est un socle prêt à construire."}
     ], takeaway:"Ce projet m'a appris à cadrer et décider sous forte incertitude, en transformant la connaissance des experts en hypothèses produit exploitables. Avec plus de marge, j'obtiendrais un accès direct aux clients pour confronter ces hypothèses au terrain, et je brancherais des métriques dès la mise en production."}
    }},
-  {id:"projet-2", tint:"#E4E4EA", tintD:"#1F1F27", vis:"system",
-   company:"Groupe CF", sector:"Fintech", years:"2024–2026", role:"Product designer", platform:"Web & mobile",
-   tags:["Design foundations","Design tokens","Dette technique"],
-   title:"Résorber une dette technique avec un design system cohérent",
-   enjeu:"Résorber une dette accumulée pendant des années.",
-   demarche:"Travailler en binôme avec 2 développeurs.",
-   livre:"Des design tokens qui gèrent les modes d'affichage."},
+  {id:"projet-2", tint:"#F3F4F7", tintD:"#1F1F27", vis:"system", img:"ds_hero", fit:"contain",
+   company:"Groupe CF", sector:"Fintech", years:"2026", role:"Founding designer", platform:"Figma & Storybook",
+   period:"Févr. – juin 2026", team:"Designer solo, 3 développeurs",
+   tags:["Design system","Design tokens","Multi-marque","Storybook"],
+   title:"Créer un design system qui a réduit de 40 % le temps de développement",
+   subtitle:"Comment j'ai construit l'architecture des tokens pour porter 7 identités de marque dans un ensemble cohérent.",
+   enjeu:"Porter les 7 marques du groupe dans un seul produit cohérent.",
+   demarche:"Une architecture de tokens à trois niveaux, documentée dans Storybook avec les développeurs.",
+   livre:"Une librairie unique, un mode sombre natif et la parité Figma ↔ code.",
+   steps:{
+    contexte:{lead:"Sept expertises, sept identités de marque, une seule plateforme à faire tenir ensemble.", blocks:[
+      {p:"Le Groupe CF réunit sept expertises au service des dirigeants d'entreprise. Fin 2025, il ouvre son outil historique, centré sur la compta, à toutes ses expertises."},
+      {link:["Voir l'étude de cas HubCF","#projet-1"]},
+      {p:"Chaque expertise a sa propre identité de marque. Elles se rejoignent sur une plateforme commune, qui doit aussi simplifier la création des futurs outils. Pour que l'ensemble reste cohérent d'une marque à l'autre, il fallait un socle visuel partagé : le design system permet à un seul produit de porter toutes les identités du groupe."}
+    ]},
+    probleme:{lead:"Chaque écran réinventait ses couleurs et ses composants : impossible de réunir les expertises dans une plateforme cohérente.", blocks:[
+      {p:"Le design system naît d'un problème rencontré sur HubCF. Au démarrage, l'interface se construisait au fil de l'eau, avec des valeurs codées en dur. À mesure que les marques s'ajoutaient, la dette technique et design explosait :"},
+      {list:["Des valeurs et des composants dupliqués.","Des écarts entre Figma et la production.","Un mode sombre impossible à déployer, malgré des demandes récurrentes et alors qu'il devient la norme dans les autres outils."]},
+      {h:"Objectifs"},
+      {items:[["Porter toutes les marques avec une seule librairie","Un kit de prototypage qui facilite le développement et garantit continuité et cohérence."],["Réduire la dette design et technique","Une base de travail saine pour l'équipe produit."],["Aligner design et développement","Des design tokens qui gèrent les modes clair / sombre et les marques."]]}
+    ]},
+    utilisateurs:{lead:"Les utilisateurs du design system, c'est l'équipe produit elle-même.", blocks:[
+      {users:[["Développeurs front","Construisent les écrans à partir des composants et des tokens documentés dans Storybook.",true],["Designers de la guild UI/UX","Conçoivent dans Figma avec la même source de vérité que le code.",true]]}
+    ]},
+    exploration:{lead:"Remplacer l'accumulation de valeurs en dur par une architecture de tokens.", blocks:[
+      {p:"J'ai pris l'initiative de proposer une architecture de tokens, documentée dans Storybook. Seul Product / Brand designer sur ce socle, je l'ai conçue et j'ai piloté son intégration au sein de la guild UI/UX, avec 2 développeurs chargés de la mise en production."},
+      {img:"ds_hero", cap:"Chaque propriété d'un composant appelle un token, jamais une valeur : typographie, couleur, espacement, bordure, rayon."}
+    ]},
+    solution:{lead:"Une structure à trois niveaux, qui sépare les valeurs brutes des intentions de design.", blocks:[
+      {layers:[
+        ["Mode Brand","La couche pivot du multi-marque. Chaque marque du groupe y est définie comme un alias qui pointe vers une palette brute.","advisory → global/greenhaze"],
+        ["Sémantiques","Des rôles d'usage qui pointent vers le mode Brand ou les primitives : un composant appelle une intention, pas une couleur.","interactive.background.primary"],
+        ["Modes clair / sombre","Ils redéfinissent la source des tokens sémantiques : changer de thème adapte les couleurs sans toucher aux composants.","light · dark"]],
+        base:["Primitives","Les palettes brutes, communes à toutes les marques.","global/green/500"]},
+      {video:"media/ds-tokens.mp4", poster:"ds_poster", cap:"Les collections de variables dans Figma : palettes brutes, marques, puis thème clair et sombre."},
+      {p:"Le pivot <code>primary</code> est le cœur du système : changer l'entité active suffit à transformer toute l'interface, sans toucher un composant."},
+      {p:"Avec la guild, nous avons industrialisé ce socle dans Storybook, qui documente chaque composant et ses tokens. Designers et développeurs y partagent une source unique de vérité, ce qui réduit les allers-retours en QA."}
+    ]},
+    decisions:{lead:"Trois choix structurants ont rendu le système évolutif.", blocks:[
+      {decisions:[
+        ["Séparer valeurs brutes, marques et intentions","Ajouter une marque ou un thème ne touche plus aux composants : seules les correspondances de tokens changent."],
+        ["Un pivot primary unique","Changer l'entité active suffit à transformer toute l'interface."],
+        ["Storybook comme source unique de vérité","Designers et développeurs partagent la même documentation, ce qui réduit les allers-retours en QA."]]}
+    ]},
+    resultats:{lead:"7 identités de marque portées par une seule librairie, sans duplication.", blocks:[
+      {stats:[["−40 %","de temps de développement"],["7","marques dans une seule librairie"],["0","valeur arbitraire en CSS"]]},
+      {slider:["hub_dash_l","hub_dash_d"], cap:"Le mode sombre, natif grâce aux tokens. Faites glisser pour comparer."},
+      {list:["Dette design réduite : plus aucune valeur arbitraire en CSS.","Mode sombre natif, géré par les tokens.","Parité Figma ↔ code via Storybook : les frictions en QA ont quasi disparu.","Time-to-market : ajouter une marque ne demande plus de développement, juste une nouvelle correspondance de tokens."]}
+    ]}
+   }},
   {id:"projet-3", tint:"#E9E6E2", tintD:"#25221F", vis:"laptop",
    company:"Groupe CF", sector:"Fintech", years:"2024–2026", role:"Product designer", platform:"Web",
    tags:["UX research","AI building","User satisfaction"],
@@ -530,7 +602,7 @@ const ICON = {
 };
 
 function visual(p){
-  if (p.img && ASSETS[p.img]) return `<img src="${ASSETS[p.img]}" alt="">`;
+  if (p.img && ASSETS[p.img]) return `<img src="${ASSETS[p.img]}" alt="" style="object-fit:${p.fit||"cover"}">`;
   const L='var(--il)', S='var(--is)', I='var(--ii)', A='var(--ia)';
   const bars=(x,y,w,n,g=14)=>Array.from({length:n},(_,i)=>`<rect x="${x}" y="${y+i*g}" width="${w*(1-(i%3)*.22)}" height="6" rx="3" style="fill:${L}"/>`).join("");
   switch(p.vis){
@@ -574,6 +646,10 @@ function block(b){
   if(b.stats) return `<div class="kpis">${b.stats.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>`;
   if(b.link) return `<a class="cta" href="${b.link[1]}">${b.link[0]} <span aria-hidden="true">→</span></a>`;
   if(b.shot) return `<div class="shot">${b.shot}</div>`;
+  if(b.img) return `<figure class="fig"><img class="th-l" src="${ASSETS[b.img]}" alt="${b.cap||""}" loading="lazy">${b.imgD?`<img class="th-d" src="${ASSETS[b.imgD]}" alt="${b.cap||""}" loading="lazy">`:""}${b.cap?`<figcaption>${b.cap}</figcaption>`:""}</figure>`;
+  if(b.video) return `<figure class="fig"><video src="${b.video}" ${b.poster?`poster="${ASSETS[b.poster]}"`:""} muted loop playsinline preload="none" controls></video>${b.cap?`<figcaption>${b.cap}</figcaption>`:""}</figure>`;
+  if(b.slider) return `<figure class="fig"><div class="ba" style="--x:50%"><img src="${ASSETS[b.slider[0]]}" alt="Écran en mode clair"><img class="ba-top" src="${ASSETS[b.slider[1]]}" alt="Le même écran en mode sombre"><span class="ba-line" aria-hidden="true"><i></i></span><span class="ba-tag l" aria-hidden="true">Clair</span><span class="ba-tag r" aria-hidden="true">Sombre</span><input type="range" min="0" max="100" value="50" aria-label="Comparer le mode clair et le mode sombre"></div>${b.cap?`<figcaption>${b.cap}</figcaption>`:""}</figure>`;
+  if(b.layers) return `<div class="layers">${b.layers.map(([t,d,c],i)=>`<div class="layer"><i>${i+1}</i><div><b>${t}</b><p>${d}</p><code>${c}</code></div></div>`).join("")}${b.base?`<div class="layer base"><i>·</i><div><b>${b.base[0]}</b><p>${b.base[1]}</p><code>${b.base[2]}</code></div></div>`:""}</div>`;
   return "";
 }
 function stepBody(p,s){
@@ -628,6 +704,12 @@ function renderStudy(p){
         </div>
       </article>
     </div>`;
+  document.querySelectorAll(".ba").forEach(ba=>{ const inp=ba.querySelector("input"); inp.addEventListener("input",()=>ba.style.setProperty("--x",inp.value+"%")); });
+  const vids=[...document.querySelectorAll(".fig video")];
+  if(vids.length && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+    const vo=new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target; if(e.isIntersecting){ v.preload="auto"; v.play().catch(()=>{}); } else v.pause(); }),{threshold:.4});
+    vids.forEach(v=>vo.observe(v));
+  }
   const btn=document.querySelector("#stepbar button"), list=document.getElementById("steplist");
   btn.addEventListener("click",()=>{const o=list.hidden;list.hidden=!o;btn.setAttribute("aria-expanded",String(o));});
   document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",e=>{
