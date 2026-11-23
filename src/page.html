@@ -341,6 +341,21 @@ nav.dock .pill{position:absolute;z-index:0;top:5px;left:0;height:calc(100% - 10p
 .ba-tag.l{left:10px}.ba-tag.r{right:10px;background:rgba(20,20,26,.7);color:#fff}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .ba:has(input:focus-visible) .ba-line i{outline:2px solid var(--ink);outline-offset:2px}
+.bav{display:grid;gap:12px}
+.bav-tabs{position:relative;justify-self:start;display:flex;padding:4px;border-radius:10px;background:var(--chip)}
+.bav-tabs button{position:relative;z-index:1;border:0;background:none;min-height:36px;padding:0 18px;border-radius:7px;font:500 15px/1 var(--f-display);color:var(--muted);cursor:pointer;transition:color .3s}
+.bav-tabs button[aria-selected="true"]{color:var(--on-ink)}
+.bav-pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:7px;background:var(--ink);transition:transform .4s cubic-bezier(.3,1.25,.5,1)}
+.bav.is-after .bav-pill{transform:translateX(100%)}
+.bav-pane{display:grid;gap:12px;animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.bav-pane img{width:100%;height:auto;display:block;border-radius:14px;background:#fff;box-shadow:inset 0 1px 0 var(--glass-line),0 16px 40px -28px var(--shadow)}
+.bav-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.bav-stats > div{border-radius:14px;padding:14px 16px;display:grid;gap:4px;background:var(--card);box-shadow:inset 0 1px 0 var(--glass-line)}
+.bav-stats b{font:500 26px/1.1 var(--f-display);letter-spacing:-.03em}
+.bav-stats span{font-size:14px;color:var(--muted)}
+.bav-stats.before b{color:color-mix(in srgb,#D0453A 75%,var(--ink))}
+.bav-stats.after b{color:color-mix(in srgb,var(--live) 55%,var(--ink))}
 .layers{display:grid;gap:0;position:relative}
 .layer{display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;padding-bottom:14px;position:relative}
 .layer:not(:last-child)::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;border-left:1.5px dashed var(--soft)}
@@ -571,13 +586,61 @@ const PROJECTS = [
       {list:["Dette design réduite : plus aucune valeur arbitraire en CSS.","Mode sombre natif, géré par les tokens.","Parité Figma ↔ code via Storybook : les frictions en QA ont quasi disparu.","Time-to-market : ajouter une marque ne demande plus de développement, juste une nouvelle correspondance de tokens."]}
     ]}
    }},
-  {id:"projet-3", tint:"#E9E6E2", tintD:"#25221F", vis:"laptop",
-   company:"Groupe CF", sector:"Fintech", years:"2024–2026", role:"Product designer", platform:"Web",
-   tags:["UX research","AI building","User satisfaction"],
-   title:"Automatiser l'affectation des opérations comptables",
-   enjeu:"Augmenter la productivité des clients et le taux de matching des opérations comptables.",
-   demarche:"UX research et conception d'une fonctionnalité pilotée par l'IA.",
-   livre:"Une affectation automatique homogène avec le reste du produit."},
+  {id:"projet-3", tint:"#F4F5F8", tintD:"#1E1F26", vis:"laptop", img:"it3_hero", fit:"contain",
+   company:"Groupe CF", sector:"Fintech", years:"2025", role:"Founding designer", platform:"Web & mobile",
+   period:"Janv. – sept. 2025", team:"Designer, 10 devs, équipe engineering, PO",
+   tags:["Product design","B2C","IA"],
+   title:"Pré-affecter automatiquement les opérations bancaires grâce à un algorithme",
+   subtitle:"Une gestion des opérations bancaires simplifiée, pour accélérer leur traitement et faire gagner du temps aux clients.",
+   enjeu:"Faire gagner du temps aux clients sur l'affectation de leurs opérations bancaires.",
+   demarche:"Analyse des sessions, entretiens, refonte de la page et algorithme de pré-affectation.",
+   livre:"80 % d'actions manuelles en moins, 5 actions pour valider un mois entier.",
+   steps:{
+    contexte:{lead:"Dans iZzy, le logiciel comptable du groupe, chaque opération bancaire s'affectait à la main.", blocks:[
+      {p:"Le Groupe CF (Compagnie Fiduciaire) est historiquement un cabinet comptable. Avec la réforme de la facturation électronique, il a délégué cette partie à Pennylane et s'est recentré sur les besoins globaux de ses clients."},
+      {p:"iZzy est le logiciel historique du groupe pour la gestion comptable de ses clients : il catégorise leurs opérations et facilite leur comptabilité. Mais les utilisateurs devaient affecter chaque opération bancaire à la main, en choisissant la catégorie, le type et le justificatif."},
+      {p:"Avec des dizaines d'opérations par mois, la charge devenait importante. Pour les indépendants et les TPE, ce temps est directement soustrait à leur activité principale."}
+    ]},
+    probleme:{lead:"Des tâches répétitives sans valeur ajoutée, sur la page la plus consultée de l'outil.", blocks:[
+      {p:"En analysant les sessions et en menant des entretiens utilisateurs, trois problèmes clés sont apparus :"},
+      {list:["Les opérations récurrentes (abonnements, fournisseurs réguliers) étaient retraitées de zéro chaque mois.","Le taux d'abandon pendant l'affectation était élevé.","Certains utilisateurs laissaient volontairement des opérations non affectées, ce qui bloquait leur clôture comptable."]},
+      {h:"Objectifs"},
+      {items:[["Faire gagner du temps aux clients","Faciliter la catégorisation des opérations bancaires, jusque-là entièrement manuelle."],["Faire gagner du temps aux équipes métiers","Permettre aux experts comptables de se concentrer sur le contrôle."]]}
+    ]},
+    utilisateurs:{lead:"Deux publics gagnent du temps : les clients et les experts comptables du groupe.", blocks:[
+      {users:[["Chefs d'entreprise, indépendants et TPE","Ils affectent leurs opérations chaque mois et veulent y passer le moins de temps possible.",true],["Experts comptables du groupe","Ils veulent se concentrer sur le contrôle plutôt que sur la saisie.",true]]}
+    ]},
+    exploration:{lead:"Remettre à plat une page éparpillée avant d'y ajouter la fonctionnalité phare de 2025.", blocks:[
+      {p:"Cette page centrale était peu ergonomique : des filtres dispersés à plusieurs endroits, et un tableau qui laissait peu de place aux opérations. J'ai revu les deux, pour gagner en lisibilité tout en préparant la place de la pré-affectation automatique."},
+      {p:"Avant, le client devait ouvrir chaque opération et lui attribuer une catégorie, issue pour l'essentiel du plan comptable général. Or un chef d'entreprise veut passer le moins de temps possible sur ces tâches chronophages."},
+      {beforeAfter:{
+        before:{img:"it3_before", stats:[["86 %","des utilisateurs ne consultent que cette page lors de leur visite"],["−60 %","de temps passé sur iZzy à catégoriser ses opérations"],["3","actions par opération bancaire"]]},
+        after:{img:"it3_after", stats:[["80 %","des actions manuelles disparaissent"],["5","actions en moyenne pour valider un mois entier"]]}}},
+      {p:"L'objectif portait sur le temps passé à catégoriser à la main. Nous avons donc opté pour une affectation automatique : le client ne se concentre plus que sur les opérations mal catégorisées, et le modèle apprend de ce contrôle."}
+    ]},
+    solution:{lead:"Un algorithme propose l'affectation, l'utilisateur valide en un clic.", blocks:[
+      {layers:[
+        ["Analyse de l'historique","L'algorithme étudie les affectations passées de chaque utilisateur.","libellé · montant · émetteur"],
+        ["Suggestion « Pré-affecté »","Quand une opération ressemble à une opération déjà catégorisée, le système propose automatiquement une affectation.","statut : pré-affecté"],
+        ["Validation ou correction","L'utilisateur valide en un clic, ou corrige si nécessaire.","1 clic"],
+        ["Apprentissage","Chaque correction est réinjectée dans le modèle pour les cycles suivants.","précision ↑"]]},
+      {img:"it3_hero", cap:"Les opérations pré-affectées se sélectionnent en groupe et se valident d'un coup."},
+      {h:"Valider une période entière"},
+      {p:"Les utilisateurs qui consultent souvent leurs opérations peuvent valider une période d'un coup, ce qui réduit fortement leur temps de traitement. La validation reste manuelle : la réglementation impose que l'utilisateur garantisse lui-même l'exactitude des données."},
+      {img:"it3_modal", cap:"La validation d'une période récapitule ce qui reste à vérifier avant de confirmer."},
+      {p:"Ce fonctionnement évite les erreurs et les frictions liées à la longueur du traitement comptable."}
+    ]},
+    decisions:{lead:"Trois choix ont fait accepter l'automatisation.", blocks:[
+      {decisions:[
+        ["Ne jamais valider à la place de l'utilisateur","Le mode « Pré-affecté » propose, l'utilisateur décide, et la suggestion reste modifiable. Ce choix a été décisif pour l'acceptation."],
+        ["Montrer le niveau de confiance","Un indicateur visuel de confiance a réduit les hésitations : les utilisateurs validaient plus vite quand l'interface signalait une forte certitude."],
+        ["Une barre « Tout valider » contextuelle","Elle apparaît dès qu'on sélectionne des opérations. Simple, visible et contextuelle, elle a été le vrai multiplicateur d'usage."]]}
+    ]},
+    resultats:{lead:"L'algorithme s'améliore avec l'usage : sa précision est passée de 86 % à 97 % en 3 mois.", blocks:[
+      {stats:[["86 → 97 %","de précision des suggestions en 3 mois"],["−80 %","d'actions manuelles"],["5","actions pour valider un mois entier"]]},
+      {p:"La précision progresse grâce aux corrections des utilisateurs, réinjectées dans le modèle."}
+    ], takeaway:"La confiance précède l'adoption. Montrer le niveau de certitude et laisser le dernier mot à l'utilisateur ont davantage compté que la performance brute de l'algorithme."}
+   }},
   {id:"projet-4", tint:"#DCEBDF", tintD:"#1B271E", vis:"backoffice",
    company:"Consoneo", sector:"Cleantech", years:"2021–2023", role:"Product & brand designer", platform:"Web (back-office)",
    tags:["Design foundations","UX research","Branding"],
@@ -649,6 +712,9 @@ function block(b){
   if(b.img) return `<figure class="fig"><img class="th-l" src="${ASSETS[b.img]}" alt="${b.cap||""}" loading="lazy">${b.imgD?`<img class="th-d" src="${ASSETS[b.imgD]}" alt="${b.cap||""}" loading="lazy">`:""}${b.cap?`<figcaption>${b.cap}</figcaption>`:""}</figure>`;
   if(b.video) return `<figure class="fig"><video src="${b.video}" ${b.poster?`poster="${ASSETS[b.poster]}"`:""} muted loop playsinline preload="none" controls></video>${b.cap?`<figcaption>${b.cap}</figcaption>`:""}</figure>`;
   if(b.slider) return `<figure class="fig"><div class="ba" style="--x:50%"><img src="${ASSETS[b.slider[0]]}" alt="Écran en mode clair"><img class="ba-top" src="${ASSETS[b.slider[1]]}" alt="Le même écran en mode sombre"><span class="ba-line" aria-hidden="true"><i></i></span><span class="ba-tag l" aria-hidden="true">Clair</span><span class="ba-tag r" aria-hidden="true">Sombre</span><input type="range" min="0" max="100" value="50" aria-label="Comparer le mode clair et le mode sombre"></div>${b.cap?`<figcaption>${b.cap}</figcaption>`:""}</figure>`;
+  if(b.beforeAfter){ const ba=b.beforeAfter, id="ba"+Math.random().toString(36).slice(2,7);
+    const pane=(k,lab,o,on)=>`<div class="bav-pane" id="${id}-${k}" role="tabpanel" aria-label="${lab}" ${on?"":"hidden"}><img src="${ASSETS[o.img]}" alt="Page des opérations, ${lab.toLowerCase()}"><div class="bav-stats ${k}">${o.stats.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("")}</div></div>`;
+    return `<div class="bav"><div class="bav-tabs" role="tablist"><span class="bav-pill" aria-hidden="true"></span><button type="button" role="tab" aria-selected="true" aria-controls="${id}-before" data-k="before">Avant</button><button type="button" role="tab" aria-selected="false" aria-controls="${id}-after" data-k="after">Après</button></div>${pane("before","Avant",ba.before,true)}${pane("after","Après",ba.after,false)}</div>`; }
   if(b.layers) return `<div class="layers">${b.layers.map(([t,d,c],i)=>`<div class="layer"><i>${i+1}</i><div><b>${t}</b><p>${d}</p><code>${c}</code></div></div>`).join("")}${b.base?`<div class="layer base"><i>·</i><div><b>${b.base[0]}</b><p>${b.base[1]}</p><code>${b.base[2]}</code></div></div>`:""}</div>`;
   return "";
 }
@@ -704,6 +770,8 @@ function renderStudy(p){
         </div>
       </article>
     </div>`;
+  document.querySelectorAll(".bav").forEach(w=>{ const tabs=[...w.querySelectorAll("[role=tab]")];
+    tabs.forEach(t=>t.addEventListener("click",()=>{ tabs.forEach(x=>{ const on=x===t; x.setAttribute("aria-selected",on); document.getElementById(x.getAttribute("aria-controls")).hidden=!on; }); w.classList.toggle("is-after",t.dataset.k==="after"); })); });
   document.querySelectorAll(".ba").forEach(ba=>{ const inp=ba.querySelector("input"); inp.addEventListener("input",()=>ba.style.setProperty("--x",inp.value+"%")); });
   const vids=[...document.querySelectorAll(".fig video")];
   if(vids.length && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
