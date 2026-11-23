@@ -327,6 +327,10 @@ nav.dock .pill{position:absolute;z-index:0;top:5px;left:0;height:calc(100% - 10p
 .fig{margin:0;display:grid;gap:10px}
 .fig img,.fig video{width:100%;height:auto;max-width:100%;display:block;border-radius:14px;background:var(--card);box-shadow:inset 0 1px 0 var(--glass-line),0 16px 40px -28px var(--shadow)}
 .fig figcaption{font-size:14px;color:var(--muted)}
+.fig.narrow{max-width:420px;width:100%;justify-self:center}
+.fig.narrow figcaption{text-align:center}
+.cs-head .vis.free{aspect-ratio:auto;margin:0;display:block;background:none}
+.cs-head .vis.free img{width:100%;height:auto;display:block}
 .th-d{display:none!important}
 :root[data-look="dark"] .th-d,:root[data-theme="dark"]:not([data-look="light"]) .th-d{display:block!important}
 :root[data-look="dark"] .th-l:has(+ .th-d),:root[data-theme="dark"]:not([data-look="light"]) .th-l:has(+ .th-d){display:none}
@@ -480,7 +484,7 @@ const STEPS = [
 ];
 const TODO = '<em class="todo">à renseigner</em>';
 const PROJECTS = [
-  {id:"projet-1", tint:"#B9C9CB", tintD:"#22302F", vis:"phone", img:"p1",
+  {id:"projet-1", tint:"#B9C9CB", tintD:"#22302F", vis:"phone", img:"p1", heroImg:"hub_hero",
    company:"Groupe CF", sector:"Fintech", years:"2026", role:"Founding designer", platform:"Desktop & mobile",
    period:"Févr. – juin 2026", team:"Designer, 10 devs, équipe engineering, experts métiers",
    tags:["Product design","B2C","IA","Design system"],
@@ -513,7 +517,7 @@ const PROJECTS = [
     exploration:{lead:"Comprendre l'avenir des métiers avant de dessiner, puis construire l'architecture du portail.", blocks:[
       {p:"Faute d'accès direct aux clients, j'ai interviewé les experts métiers avec ma PO, pour comprendre comment ils voyaient l'avenir de leur travail et de leur apport aux clients."},
       {p:"La navigation du portail s'articule autour des deux besoins communs à toutes les expertises : piloter ses chiffres et joindre son expert."},
-      {shot:"Visuel : ateliers avec les experts et architecture du portail"}
+      {img:"hub_board", cap:"Les attentes exprimées par chaque expertise, regroupées pour construire l'architecture du portail."}
     ]},
     solution:{lead:"Un socle d'interface unique pour sept métiers, décliné de la marque existante.", blocks:[
       {items:[["Walkthrough d'accueil","Rassure l'utilisateur et l'accompagne jusqu'à sa première connexion."],["Dashboard","Relié à ses outils, avec ses chiffres clés pour voir l'état de santé de son entreprise."],["CF Compagnon","L'assistant IA du groupe répond aux questions simples sans mobiliser les experts."],["Messagerie","Une ligne directe entre le dirigeant et ses experts."]]},
@@ -521,15 +525,16 @@ const PROJECTS = [
       {h:"Design system et suivi du développement"},
       {p:"J'ai décliné la marque existante en un langage UI cohérent. Le design system a été construit en amont avec les développeurs front, pour garantir la cohérence graphique jusqu'en production."},
       {link:["Voir l'étude de cas du design system","#projet-2"]},
-      {img:"hub_dash_l", imgD:"hub_dash_d", cap:"Le dashboard : modules métiers, contacts favoris et chiffres clés de l'entreprise."},
-      {img:"hub_msg_l", imgD:"hub_msg_d", cap:"La messagerie : une ligne directe entre le dirigeant et ses experts."}
+      {img:"hub_dash2", cap:"Le dashboard sur desktop et mobile : modules métiers, contacts favoris et chiffres clés."},
+      {img:"hub_msg2", cap:"La messagerie sur desktop et mobile : une ligne directe entre le dirigeant et ses experts."}
     ]},
     decisions:{lead:"Trois arbitrages ont façonné le portail.", blocks:[
       {decisions:[
         ["Le desktop pour piloter, le mobile pour joindre son expert","Chaque support porte l'usage qu'il sert le mieux : suivre ses chiffres sur ordinateur, échanger avec son expert sur téléphone."],
         ["Les dirigeants d'abord","Le MVP se concentre sur les clients dirigeants. La vision collaborateur n'est pas encore traitée."],
         ["Prototyper CF Compagnon avec Claude Code","J'ai codé une démo moi-même pour avancer sans attendre les développeurs, mobilisés sur d'autres sujets. Elle a convaincu les parties prenantes de la pertinence de la fonctionnalité et permis d'itérer plus vite."]]},
-      {img:"hub_asst_l", imgD:"hub_asst_d", cap:"CF Compagnon répond aux questions simples et oriente vers la bonne expertise."}
+      {img:"hub_cfc", cap:"CF Compagnon s'ouvre depuis le dashboard et oriente vers la bonne expertise."},
+      {video:"media/cf-compagnon.mp4", poster:"cfc_poster", narrow:true, cap:"La démo codée avec Claude Code : questions suggérées, conseil pratique et mise en relation avec un expert."}
     ]},
     resultats:{lead:"Un prototype validé par les experts métiers, et une couverture qui passe d'une à sept expertises.", blocks:[
       {stats:[["1 → 7","expertises couvertes par le portail"],["Validé","le prototype, par les experts métiers"],["Prêts","le design system et les parcours"]]},
@@ -710,7 +715,7 @@ function block(b){
   if(b.link) return `<a class="cta" href="${b.link[1]}">${b.link[0]} <span aria-hidden="true">→</span></a>`;
   if(b.shot) return `<div class="shot">${b.shot}</div>`;
   if(b.img) return `<figure class="fig"><img class="th-l" src="${ASSETS[b.img]}" alt="${b.cap||""}" loading="lazy">${b.imgD?`<img class="th-d" src="${ASSETS[b.imgD]}" alt="${b.cap||""}" loading="lazy">`:""}${b.cap?`<figcaption>${b.cap}</figcaption>`:""}</figure>`;
-  if(b.video) return `<figure class="fig"><video src="${b.video}" ${b.poster?`poster="${ASSETS[b.poster]}"`:""} muted loop playsinline preload="none" controls></video>${b.cap?`<figcaption>${b.cap}</figcaption>`:""}</figure>`;
+  if(b.video) return `<figure class="fig${b.narrow?" narrow":""}"><video src="${b.video}" ${b.poster?`poster="${ASSETS[b.poster]}"`:""} muted loop playsinline preload="none" controls></video>${b.cap?`<figcaption>${b.cap}</figcaption>`:""}</figure>`;
   if(b.slider) return `<figure class="fig"><div class="ba" style="--x:50%"><img src="${ASSETS[b.slider[0]]}" alt="Écran en mode clair"><img class="ba-top" src="${ASSETS[b.slider[1]]}" alt="Le même écran en mode sombre"><span class="ba-line" aria-hidden="true"><i></i></span><span class="ba-tag l" aria-hidden="true">Clair</span><span class="ba-tag r" aria-hidden="true">Sombre</span><input type="range" min="0" max="100" value="50" aria-label="Comparer le mode clair et le mode sombre"></div>${b.cap?`<figcaption>${b.cap}</figcaption>`:""}</figure>`;
   if(b.beforeAfter){ const ba=b.beforeAfter, id="ba"+Math.random().toString(36).slice(2,7);
     const pane=(k,lab,o,on)=>`<div class="bav-pane" id="${id}-${k}" role="tabpanel" aria-label="${lab}" ${on?"":"hidden"}><img src="${ASSETS[o.img]}" alt="Page des opérations, ${lab.toLowerCase()}"><div class="bav-stats ${k}">${o.stats.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("")}</div></div>`;
@@ -738,7 +743,7 @@ function renderStudy(p){
         ${p.subtitle?`<p class="cs-sub">${p.subtitle}</p>`:""}
         ${tags(p)}
       </div>
-      <div class="vis" style="--tint:${p.tint};--tintD:${p.tintD}">${visual(p)}</div>
+      ${p.heroImg?`<figure class="vis free"><img src="${ASSETS[p.heroImg]}" alt=""></figure>`:`<div class="vis" style="--tint:${p.tint};--tintD:${p.tintD}">${visual(p)}</div>`}
       <div class="sheet">
         <div><span>Entreprise</span><b>${p.company}</b></div>
         <div><span>Mon rôle</span><b>${p.role}</b></div>
