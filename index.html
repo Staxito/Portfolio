@@ -299,6 +299,34 @@ nav.dock .pill{position:absolute;z-index:0;top:5px;left:0;height:calc(100% - 10p
 .shot{background:var(--card);border-radius:12px;aspect-ratio:16/9;max-width:100%;display:grid;place-items:center;color:var(--soft);font-size:14px;text-align:center;padding:16px}
 .takeaway{background:var(--white);border-radius:12px;padding:18px 20px;display:grid;gap:4px}
 .takeaway span{font-size:14px;color:var(--muted)}
+.cs-sub{color:var(--muted);font-size:17px;max-width:58ch}
+.step .sub{font-size:20px;font-weight:560;letter-spacing:-.02em;margin-top:12px}
+.bullets{margin:0;padding-left:1.1em;color:var(--text3);display:grid;gap:6px;max-width:66ch}
+.bullets li::marker{color:var(--soft)}
+.items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.items li,.users > div,.decisions li,.kpis > div,.compare .col{background:var(--card);border-radius:16px;padding:18px 20px;display:grid;gap:6px;align-content:start;
+  -webkit-backdrop-filter:blur(24px) saturate(125%);backdrop-filter:blur(24px) saturate(125%);box-shadow:inset 0 1px 0 var(--glass-line)}
+.items b,.users b,.decisions b,.compare li b{font:560 16px/1.3 var(--f-display);letter-spacing:-.015em;color:var(--ink)}
+.items span,.users p,.decisions p,.compare li span{font-size:15px;color:var(--text3)}
+.compare{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch}
+.compare .vs{align-self:center;color:var(--soft);font-size:18px}
+.compare .col-t{font-size:14px;color:var(--muted)}
+.compare ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:14px}
+.compare li{display:grid;gap:2px}
+.compare .pain{background:color-mix(in srgb,var(--ink) 6%,var(--card))}
+.users{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.state{justify-self:start;margin-top:6px;font-size:13px;padding:4px 10px;border-radius:6px;background:var(--chip);color:var(--muted)}
+.state.ok{color:var(--ink)}
+.state.ok::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--live);margin-right:7px;vertical-align:1px}
+.decisions{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:d}
+.decisions li{grid-template-columns:auto minmax(0,1fr);column-gap:14px}
+.decisions li::before{counter-increment:d;content:counter(d);grid-row:span 2;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font:500 13px/1 var(--f-text);background:var(--ink);color:var(--on-ink)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kpis b{font:500 30px/1.1 var(--f-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpis span{font-size:14px;color:var(--muted)}
+.cta{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;font:500 16px/1 var(--f-display);text-decoration:none;border-bottom:1px solid var(--line, var(--dash))}
+.cta span{transition:transform .25s}.cta:hover span{transform:translateX(4px)}
+@media (max-width:700px){.items,.users,.kpis{grid-template-columns:1fr}.compare{grid-template-columns:1fr}.compare .vs{justify-self:center;transform:rotate(90deg)}}
 .next{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .next a{background:var(--card);border-radius:12px;padding:18px 20px;text-decoration:none;display:grid;gap:4px;min-width:0}
 .next a:hover{background:var(--chip)}
@@ -413,12 +441,61 @@ const STEPS = [
 const TODO = '<em class="todo">à renseigner</em>';
 const PROJECTS = [
   {id:"projet-1", tint:"#B9C9CB", tintD:"#22302F", vis:"phone", img:"p1",
-   company:"Groupe CF", sector:"Fintech", years:"2024–2026", role:"Product designer", platform:"Desktop & mobile",
-   tags:["UX research","Refonte","Desktop & mobile"],
-   title:"Réunir 7 expertises métiers dans un dashboard unique pour faciliter les échanges",
-   enjeu:"Fluidifier la circulation de l'information entre experts.",
-   demarche:"Valider la solution avec un prototype codé grâce à l'IA.",
-   livre:"Un portail unique qui centralise les 7 expertises."},
+   company:"Groupe CF", sector:"Fintech", years:"2026", role:"Founding designer", platform:"Desktop & mobile",
+   period:"Févr. – juin 2026", team:"Designer, 10 devs, équipe engineering, experts métiers",
+   tags:["Product design","B2C","IA","Design system"],
+   title:"Réunir 7 expertises métiers dans un portail unique, pour faciliter les échanges et maximiser l'adoption",
+   subtitle:"Plateforme de pilotage pour dirigeants, qui réunit les 7 expertises du Groupe CF dans une seule interface.",
+   enjeu:"Rendre les 7 expertises du groupe accessibles aux dirigeants depuis un seul portail.",
+   demarche:"Entretiens avec les experts métiers, puis prototype codé avec Claude Code.",
+   livre:"Des parcours et un design system validés, un prototype approuvé par les experts.",
+   steps:{
+    contexte:{lead:"Le Groupe CF ouvre son outil historique, pensé pour la compta, à ses sept expertises.", blocks:[
+      {h:"L'entreprise"},
+      {p:"Le Groupe CF réunit sept expertises de conseil au service de dirigeants d'entreprise : comptabilité, gestion privée, RSE, RH, juridique, conseil et corporate finance."},
+      {p:"Son outil historique était purement comptable. Avec la réforme de la facture électronique, le groupe a délégué cette partie à Pennylane et s'est recentré sur les besoins globaux de ses clients. Fin 2025, il a décidé d'ouvrir son outil à toutes ses expertises."},
+      {h:"L'état initial"},
+      {p:"Pour un client, accéder à une autre expertise que la compta relevait du parcours du combattant. Seule la compta avait un outil dédié, les six autres expertises n'avaient aucun espace. L'IA et HubSpot étaient en place côté technique, mais rien n'unifiait l'expérience côté client."}
+    ]},
+    probleme:{lead:"Moins de segmentation, plus d'accessibilité : faire cohabiter sept métiers très différents dans un seul produit.", blocks:[
+      {p:"Le projet répond à une volonté de restructurer l'offre du groupe. Trois contraintes cadraient le travail :"},
+      {list:["Un accès restreint aux clients.","Pas de recherche utilisateur classique possible.","Sept métiers très hétérogènes : la compta et le juridique n'ont ni les mêmes données ni les mêmes usages que la RSE ou les RH."]},
+      {compare:{
+        left:{t:"Ce qui existait", items:[["HubSpot","Les données clients et métiers étaient centralisées."],["Les e-mails","Pour communiquer, mais clients et collaborateurs s'y retrouvaient difficilement."],["Les données métiers","7 expertises complémentaires : comptabilité, conseil, corporate finance, RH, gestion privée, RSE, juridique."]]},
+        right:{t:"Ce que vivaient les clients", items:[["Des échanges lents","Un fil de conversation se perdait facilement dans les e-mails."],["Aucune incitation","Le groupe avait les informations, sans les mettre au profit du client."],["Des mises en relation compliquées","Pour passer d'un expert à l'autre, tout se faisait par e-mail, à la main."]]}}},
+      {shot:"Schéma : le parcours d'un client qui veut joindre une autre expertise, par exemple les RH"},
+      {h:"Objectifs"},
+      {items:[["Centraliser les 7 expertises","Remplacer des outils éclatés par un portail commun aux dirigeants et aux collaborateurs."],["Transformer la donnée client en accompagnement","Un moteur de conversion qui s'appuie sur le CRM (HubSpot) pour proposer la bonne expertise au bon moment."],["Ouvrir une ligne directe avec les experts","Une messagerie qui relie le dirigeant à ses experts, épaulée par un assistant IA."],["Convaincre vite les parties prenantes","Un MVP capable d'incarner la vision avant tout développement lourd."]]}
+    ]},
+    utilisateurs:{lead:"Deux cibles : les clients dirigeants, traités en priorité, et les collaborateurs CF.", blocks:[
+      {users:[["Clients dirigeants","Besoin de voir leurs chiffres et d'échanger avec leurs experts.",true],["Collaborateurs CF","Besoin de visibilité sur leurs clients et leurs échanges.",false]]}
+    ]},
+    exploration:{lead:"Comprendre l'avenir des métiers avant de dessiner, puis construire l'architecture du portail.", blocks:[
+      {p:"Faute d'accès direct aux clients, j'ai interviewé les experts métiers avec ma PO, pour comprendre comment ils voyaient l'avenir de leur travail et de leur apport aux clients."},
+      {p:"La navigation du portail s'articule autour des deux besoins communs à toutes les expertises : piloter ses chiffres et joindre son expert."},
+      {shot:"Visuel : ateliers avec les experts et architecture du portail"}
+    ]},
+    solution:{lead:"Un socle d'interface unique pour sept métiers, décliné de la marque existante.", blocks:[
+      {items:[["Walkthrough d'accueil","Rassure l'utilisateur et l'accompagne jusqu'à sa première connexion."],["Dashboard","Relié à ses outils, avec ses chiffres clés pour voir l'état de santé de son entreprise."],["CF Compagnon","L'assistant IA du groupe répond aux questions simples sans mobiliser les experts."],["Messagerie","Une ligne directe entre le dirigeant et ses experts."]]},
+      {shot:"Visuel : walkthrough mobile, 3 écrans"},
+      {h:"Design system et suivi du développement"},
+      {p:"J'ai décliné la marque existante en un langage UI cohérent. Le design system a été construit en amont avec les développeurs front, pour garantir la cohérence graphique jusqu'en production."},
+      {link:["Voir l'étude de cas du design system","#projet-2"]},
+      {shot:"Visuel : dashboard, desktop et mobile"},
+      {shot:"Visuel : messagerie, desktop et mobile"}
+    ]},
+    decisions:{lead:"Trois arbitrages ont façonné le portail.", blocks:[
+      {decisions:[
+        ["Le desktop pour piloter, le mobile pour joindre son expert","Chaque support porte l'usage qu'il sert le mieux : suivre ses chiffres sur ordinateur, échanger avec son expert sur téléphone."],
+        ["Les dirigeants d'abord","Le MVP se concentre sur les clients dirigeants. La vision collaborateur n'est pas encore traitée."],
+        ["Prototyper CF Compagnon avec Claude Code","J'ai codé une démo moi-même pour avancer sans attendre les développeurs, mobilisés sur d'autres sujets. Elle a convaincu les parties prenantes de la pertinence de la fonctionnalité et permis d'itérer plus vite."]]},
+      {shot:"Visuel : démo de CF Compagnon"}
+    ]},
+    resultats:{lead:"Un prototype validé par les experts métiers, et une couverture qui passe d'une à sept expertises.", blocks:[
+      {stats:[["1 → 7","expertises couvertes par le portail"],["Validé","le prototype, par les experts métiers"],["Prêts","le design system et les parcours"]]},
+      {p:"La prochaine étape est le développement, puis la mise en production. Il est trop tôt pour présenter des KPI : le résultat concret, c'est un socle prêt à construire."}
+    ], takeaway:"Ce projet m'a appris à cadrer et décider sous forte incertitude, en transformant la connaissance des experts en hypothèses produit exploitables. Avec plus de marge, j'obtiendrais un accès direct aux clients pour confronter ces hypothèses au terrain, et je brancherais des métriques dès la mise en production."}
+   }},
   {id:"projet-2", tint:"#E4E4EA", tintD:"#1F1F27", vis:"system",
    company:"Groupe CF", sector:"Fintech", years:"2024–2026", role:"Product designer", platform:"Web & mobile",
    tags:["Design foundations","Design tokens","Dette technique"],
@@ -489,15 +566,38 @@ function renderHome(){
   document.getElementById("covers").innerHTML = (ASSETS.covers||[]).map(src=>`<div><img src="${src}" alt="Visuel du collectif trfcjm"></div>`).join("");
 }
 
+function block(b){
+  if(b.h) return `<h3 class="sub">${b.h}</h3>`;
+  if(b.p) return `<p class="txt">${b.p}</p>`;
+  if(b.list) return `<ul class="bullets">${b.list.map(t=>`<li>${t}</li>`).join("")}</ul>`;
+  if(b.items) return `<ul class="items">${b.items.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join("")}</ul>`;
+  if(b.compare){ const col=(c,cls)=>`<div class="col ${cls}"><span class="col-t">${c.t}</span><ul>${c.items.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join("")}</ul></div>`;
+    return `<div class="compare">${col(b.compare.left,"before")}<span class="vs" aria-hidden="true">→</span>${col(b.compare.right,"pain")}</div>`; }
+  if(b.users) return `<div class="users">${b.users.map(([t,d,done])=>`<div><b>${t}</b><p>${d}</p><span class="state ${done?"ok":""}">${done?"Traité dans ce projet":"Pas encore traité"}</span></div>`).join("")}</div>`;
+  if(b.decisions) return `<ol class="decisions">${b.decisions.map(([t,d])=>`<li><b>${t}</b><p>${d}</p></li>`).join("")}</ol>`;
+  if(b.stats) return `<div class="kpis">${b.stats.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>`;
+  if(b.link) return `<a class="cta" href="${b.link[1]}">${b.link[0]} <span aria-hidden="true">→</span></a>`;
+  if(b.shot) return `<div class="shot">${b.shot}</div>`;
+  return "";
+}
+function stepBody(p,s){
+  const c=p.steps?.[s.k];
+  if(c) return `<p class="lead">${c.lead}</p>${c.blocks.map(block).join("")}${c.takeaway?`<div class="takeaway"><span>À retenir</span><p>${c.takeaway}</p></div>`:""}`;
+  const leads={probleme:p.enjeu, exploration:p.demarche, solution:p.livre};
+  return `<p class="lead">${leads[s.k] || '<em class="todo">L\'essentiel de cette étape en une phrase.</em>'}</p>
+            <p class="txt">${s.hint}</p>
+            <div class="shot">Visuel : ${s.t.toLowerCase()}</div>
+            <div class="takeaway"><span>À retenir</span><p><em class="todo">Un enseignement ou une décision.</em></p></div>`;
+}
 function renderStudy(p){
   const i=PROJECTS.indexOf(p), prev=PROJECTS[(i-1+PROJECTS.length)%PROJECTS.length], next=PROJECTS[(i+1)%PROJECTS.length], n=STEPS.length;
-  const leads={probleme:p.enjeu, exploration:p.demarche, solution:p.livre};
   document.getElementById("study").innerHTML = `
     <header class="cs-head">
       <a class="back" href="#projets"><span>←</span> Toutes les études de cas</a>
       <div class="intro">
         <span class="ctx">${p.company} · ${p.sector} · ${p.years}</span>
         <h1>${p.title}</h1>
+        ${p.subtitle?`<p class="cs-sub">${p.subtitle}</p>`:""}
         ${tags(p)}
       </div>
       <div class="vis" style="--tint:${p.tint};--tintD:${p.tintD}">${visual(p)}</div>
@@ -505,8 +605,8 @@ function renderStudy(p){
         <div><span>Entreprise</span><b>${p.company}</b></div>
         <div><span>Mon rôle</span><b>${p.role}</b></div>
         <div><span>Plateforme</span><b>${p.platform}</b></div>
-        <div><span>Équipe</span><b>${TODO}</b></div>
-        <div><span>Durée</span><b>${TODO}</b></div>
+        <div><span>Équipe</span><b>${p.team||TODO}</b></div>
+        <div><span>Période</span><b>${p.period||TODO}</b></div>
       </div>
     </header>
     <div class="stepbar" id="stepbar">
@@ -524,10 +624,7 @@ function renderStudy(p){
           <section class="step" id="step-${s.k}" aria-labelledby="h-${s.k}">
             <span class="num">Étape ${j+1} sur ${n}</span>
             <h2 id="h-${s.k}">${s.t}</h2>
-            <p class="lead">${leads[s.k] || '<em class="todo">L\'essentiel de cette étape en une phrase.</em>'}</p>
-            <p class="txt">${s.hint}</p>
-            <div class="shot">Visuel : ${s.t.toLowerCase()}</div>
-            <div class="takeaway"><span>À retenir</span><p><em class="todo">Un enseignement ou une décision.</em></p></div>
+            ${stepBody(p,s)}
           </section>`).join("")}
         <div class="next">
           <a href="#${prev.id}"><span>Projet précédent</span><b>${prev.title}</b></a>
