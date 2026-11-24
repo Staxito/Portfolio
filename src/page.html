@@ -38,6 +38,8 @@
 :root[data-look="dark"] [style*="--tint"],:root[data-theme="dark"]:not([data-look="light"]) [style*="--tint"]{--tint-now:var(--tintD)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not([data-look="light"]) [style*="--tint"]{--tint-now:var(--tintD)}}
 [hidden]{display:none!important}
+/* One typographic rhythm for every text size: tracking -0.04em, leading 1.4 */
+*,*::before,*::after{letter-spacing:-.04em!important;line-height:1.4!important}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-text);letter-spacing:-.005em;transition:background-color .3s;
@@ -134,7 +136,7 @@ p{margin:0}
 .case .ctx{margin-bottom:22px}
 .case h3{margin-bottom:22px}
 .case .tags{margin-bottom:18px}
-.case h3{font-size:clamp(21px,2.3vw,24px);line-height:1.25;font-weight:620;letter-spacing:-.03em;color:var(--ink)}
+.case h3{font-size:22px;line-height:1.4;font-weight:620;letter-spacing:-.03em;color:var(--ink)}
 .tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .tags li{font-size:15px;line-height:1.2;padding:7px 11px;border-radius:7px;background:var(--chip)}
 .facts{display:grid;gap:6px;margin:0;padding:0;list-style:none;font:400 14px/1.4 var(--f-text);letter-spacing:-.04em;color:var(--muted)}
