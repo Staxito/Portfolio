@@ -469,23 +469,22 @@ nav.dock .pill{position:absolute;z-index:0;top:5px;left:0;height:calc(100% - 10p
     </section>
 
     <section class="band" id="projets" aria-labelledby="t-projets">
-      <h2 class="title" id="t-projets">Lisez les études de cas</h2>
+      <h2 class="title" id="t-projets">Études de cas</h2>
       <div class="cases" id="cases"></div>
-      <div class="center"><a class="more" href="#projets">Voir tous les projets <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
     </section>
 
     <section class="band" id="apropos" aria-labelledby="t-apropos">
       <h2 class="title" id="t-apropos">À propos</h2>
       <div class="about">
-        <div><h3>À l'écoute des besoins</h3><p>Je travaille pour répondre au mieux à ce dont les utilisateurs ont besoin.</p></div>
-        <div><h3>Collaboration</h3><p>Je travaille au plus près des équipes pour co-créer et construire efficacement des solutions qui ont du sens.</p></div>
-        <div><h3>Communication</h3><p>Je donne du sens aux projets, à court comme à long terme. Mon objectif : ne faire qu'un avec mon équipe pour défendre des choix à forte valeur pour les utilisateurs.</p></div>
-        <div><h3>Passion et curiosité</h3><p>J'explore chaque jour de nouveaux outils et de nouvelles approches pour enrichir mes workflows, et je partage ce que j'apprends pour m'adapter au mieux aux changements.</p></div>
+        <div><h3>À l'écoute des besoins</h3><p>Je conçois à partir des besoins réels des utilisateurs, pas de suppositions.</p></div>
+        <div><h3>Collaboration</h3><p>Je travaille au plus près des équipes pour construire ensemble des solutions utiles.</p></div>
+        <div><h3>Communication</h3><p>J'explique le pourquoi de chaque choix. Avec l'équipe, je défends ce qui apporte le plus aux utilisateurs.</p></div>
+        <div><h3>Passion et curiosité</h3><p>Je teste chaque jour de nouveaux outils et méthodes, et je partage ce que j'apprends avec l'équipe.</p></div>
       </div>
     </section>
 
     <section class="band" aria-labelledby="t-stack">
-      <h2 class="title" id="t-stack">Ma stack outil</h2>
+      <h2 class="title" id="t-stack">Mes outils</h2>
       <div class="stack" id="stack"></div>
     </section>
 
@@ -513,7 +512,7 @@ nav.dock .pill{position:absolute;z-index:0;top:5px;left:0;height:calc(100% - 10p
     </section>
 
     <section class="band music" aria-labelledby="t-music">
-      <h2 id="t-music">En dehors du produit, je suis passionné de musique, et je crée sans contraintes avec <a href="#contact">@trfcjm</a></h2>
+      <h2 id="t-music">En dehors du produit, je crée de la musique en toute liberté avec <a href="#contact">@trfcjm</a></h2>
       <div class="covers" id="covers"></div>
     </section>
   </div>
@@ -534,7 +533,7 @@ nav.dock .pill{position:absolute;z-index:0;top:5px;left:0;height:calc(100% - 10p
     <a class="cv-thumb" href="media/CV_Antoine_Saint-Amaux.pdf" target="_blank" rel="noopener" aria-label="Ouvrir le CV en PDF dans un nouvel onglet"><img id="cv-preview" alt="Aperçu du CV d'Antoine Saint-Amaux"><span>Ouvrir le CV</span></a>
     <div class="modal-body">
       <h2 id="contact-title">Travaillons ensemble</h2>
-      <p>Je suis disponible pour un nouveau poste de product designer. Mon CV, mon e-mail et mon LinkedIn sont réunis ici.</p>
+      <p>Je cherche un nouveau poste de product designer. Retrouvez ici mon CV, mon e-mail et mon LinkedIn.</p>
       <div class="mail"><span>antoine.stax@gmail.com</span><button type="button" id="copy-mail">Copier</button></div>
       <div class="modal-actions">
         <a class="btn primary" href="mailto:antoine.stax@gmail.com">M'écrire un e-mail</a>
@@ -578,33 +577,33 @@ const PROJECTS = [
    demarche:"Entretiens avec les experts métiers, puis prototype codé avec Claude Code.",
    livre:"Des parcours et un design system validés, un prototype approuvé par les experts.",
    steps:{
-    contexte:{lead:"Le Groupe CF ouvre son outil historique, pensé pour la compta, à ses sept expertises.", blocks:[
+    contexte:{lead:"Le Groupe CF ouvre son outil historique, pensé pour la comptabilité, à ses sept expertises.", blocks:[
       {h:"L'entreprise"},
       {p:"Le Groupe CF réunit sept expertises de conseil au service de dirigeants d'entreprise : comptabilité, gestion privée, RSE, RH, juridique, conseil et corporate finance."},
       {p:"Son outil historique était purement comptable. Avec la réforme de la facture électronique, le groupe a délégué cette partie à Pennylane et s'est recentré sur les besoins globaux de ses clients. Fin 2025, il a décidé d'ouvrir son outil à toutes ses expertises."},
       {h:"L'état initial"},
-      {p:"Pour un client, accéder à une autre expertise que la compta relevait du parcours du combattant. Seule la compta avait un outil dédié, les six autres expertises n'avaient aucun espace. L'IA et HubSpot étaient en place côté technique, mais rien n'unifiait l'expérience côté client."}
+      {p:"Pour un client, joindre une autre expertise que la comptabilité était compliqué. Seule la comptabilité avait un outil dédié : les six autres expertises n'avaient aucun espace. L'IA et HubSpot étaient en place côté technique, mais rien n'unifiait l'expérience côté client."}
     ]},
-    probleme:{lead:"Moins de segmentation, plus d'accessibilité : faire cohabiter sept métiers très différents dans un seul produit.", blocks:[
-      {p:"Le projet répond à une volonté de restructurer l'offre du groupe. Trois contraintes cadraient le travail :"},
-      {list:["Un accès restreint aux clients.","Pas de recherche utilisateur classique possible.","Sept métiers très hétérogènes : la compta et le juridique n'ont ni les mêmes données ni les mêmes usages que la RSE ou les RH."]},
+    probleme:{lead:"Faire cohabiter sept métiers très différents dans un seul produit, simple pour chaque client.", blocks:[
+      {p:"Le groupe voulait restructurer son offre. Trois contraintes cadraient le travail :"},
+      {list:["Un accès restreint aux clients.","Pas de recherche utilisateur classique possible.","Sept métiers très différents : la comptabilité et le juridique n'ont ni les mêmes données ni les mêmes usages que la RSE ou les RH."]},
       {compare:{
         left:{t:"Ce qui existait", items:[["HubSpot","Les données clients et métiers étaient centralisées."],["Les e-mails","Pour communiquer, mais clients et collaborateurs s'y retrouvaient difficilement."],["Les données métiers","7 expertises complémentaires : comptabilité, conseil, corporate finance, RH, gestion privée, RSE, juridique."]]},
-        right:{t:"Ce que vivaient les clients", items:[["Des échanges lents","Un fil de conversation se perdait facilement dans les e-mails."],["Aucune incitation","Le groupe avait les informations, sans les mettre au profit du client."],["Des mises en relation compliquées","Pour passer d'un expert à l'autre, tout se faisait par e-mail, à la main."]]}}},
+        right:{t:"Ce que vivaient les clients", items:[["Des échanges lents","Un fil de conversation se perdait facilement dans les e-mails."],["Aucune orientation","Le groupe avait les données, sans s'en servir pour orienter le client."],["Des mises en relation compliquées","Pour passer d'un expert à l'autre, tout se faisait par e-mail, à la main."]]}}},
       {flow:{t:"Le parcours d'un client pour solliciter une autre expertise, avant la refonte", steps:[["Gestion des opérations","La fonctionnalité principale de l'outil."],["Une question hors compta","Sur la gestion privée, le conseil ou une autre expertise."],["Une demande par e-mail","Des échanges dispersés avec le responsable du dossier.",1],["Un risque de perte d'informations","Un suivi des e-mails fastidieux pour le chef d'entreprise.",1]]}},
       {h:"Objectifs"},
       {items:[["Centraliser les 7 expertises","Remplacer des outils éclatés par un portail commun aux dirigeants et aux collaborateurs."],["Transformer la donnée client en accompagnement","Un moteur de conversion qui s'appuie sur le CRM (HubSpot) pour proposer la bonne expertise au bon moment."],["Ouvrir une ligne directe avec les experts","Une messagerie qui relie le dirigeant à ses experts, épaulée par un assistant IA."],["Convaincre vite les parties prenantes","Un MVP capable d'incarner la vision avant tout développement lourd."]]}
     ]},
     utilisateurs:{lead:"Deux cibles : les clients dirigeants, traités en priorité, et les collaborateurs CF.", blocks:[
-      {users:[["Clients dirigeants","Besoin de voir leurs chiffres et d'échanger avec leurs experts.",true],["Collaborateurs CF","Besoin de visibilité sur leurs clients et leurs échanges.",false]]}
+      {users:[["Clients dirigeants","Ils veulent suivre leurs chiffres et échanger avec leurs experts.",true],["Collaborateurs CF","Ils veulent voir leurs clients et leurs échanges en un coup d'œil.",false]]}
     ]},
     exploration:{lead:"Comprendre l'avenir des métiers avant de dessiner, puis construire l'architecture du portail.", blocks:[
-      {p:"Faute d'accès direct aux clients, j'ai interviewé les experts métiers avec ma PO, pour comprendre comment ils voyaient l'avenir de leur travail et de leur apport aux clients."},
+      {p:"Faute d'accès direct aux clients, j'ai interviewé les experts métiers avec ma PO. Objectif : comprendre comment ils voient l'avenir de leur métier et de leur rôle auprès des clients."},
       {p:"La navigation du portail s'articule autour des deux besoins communs à toutes les expertises : piloter ses chiffres et joindre son expert."},
       {img:"hub_board", cap:"Les attentes exprimées par chaque expertise, regroupées pour construire l'architecture du portail."}
     ]},
     solution:{lead:"Un socle d'interface unique pour sept métiers, décliné de la marque existante.", blocks:[
-      {items:[["Walkthrough d'accueil","Rassure l'utilisateur et l'accompagne jusqu'à sa première connexion."],["Dashboard","Relié à ses outils, avec ses chiffres clés pour voir l'état de santé de son entreprise."],["CF Compagnon","L'assistant IA du groupe répond aux questions simples sans mobiliser les experts."],["Messagerie","Une ligne directe entre le dirigeant et ses experts."]]},
+      {items:[["Walkthrough d'accueil","Rassure l'utilisateur et l'accompagne jusqu'à sa première connexion."],["Dashboard","Il réunit ses outils et ses chiffres clés pour suivre la santé de son entreprise."],["CF Compagnon","L'assistant IA du groupe répond aux questions simples sans mobiliser les experts."],["Messagerie","Une ligne directe entre le dirigeant et ses experts."]]},
       {img:"hub_walk", cap:"Le walkthrough d'accueil sur mobile : un portail multi-expertises, la collaboration avec ses experts, le pilotage de son activité."},
       {h:"Design system et suivi du développement"},
       {p:"J'ai décliné la marque existante en un langage UI cohérent. Le design system a été construit en amont avec les développeurs front, pour garantir la cohérence graphique jusqu'en production."},
@@ -623,7 +622,7 @@ const PROJECTS = [
     resultats:{lead:"Un prototype validé par les experts métiers, et une couverture qui passe d'une à sept expertises.", blocks:[
       {stats:[["1 → 7","expertises couvertes par le portail"],["Validé","le prototype, par les experts métiers"],["Prêts","le design system et les parcours"]]},
       {p:"La prochaine étape est le développement, puis la mise en production. Il est trop tôt pour présenter des KPI : le résultat concret, c'est un socle prêt à construire."}
-    ], takeaway:"Ce projet m'a appris à cadrer et décider sous forte incertitude, en transformant la connaissance des experts en hypothèses produit exploitables. Avec plus de marge, j'obtiendrais un accès direct aux clients pour confronter ces hypothèses au terrain, et je brancherais des métriques dès la mise en production."}
+    ], takeaway:"Ce projet m'a appris à décider sous forte incertitude, en transformant la connaissance des experts en hypothèses produit. Avec plus de temps, je confronterais ces hypothèses aux clients eux-mêmes. Et je suivrais des métriques dès la mise en production."}
    }},
   {id:"projet-2", tint:"#F3F4F7", tintD:"#1F1F27", vis:"system", img:"ds_hero", fit:"contain",
    company:"Groupe CF", sector:"Fintech", years:"2026", role:"Founding designer", platform:"Figma & Storybook",
@@ -636,18 +635,18 @@ const PROJECTS = [
    livre:"Une librairie unique, un mode sombre natif et la parité Figma ↔ code.",
    steps:{
     contexte:{lead:"Sept expertises, sept identités de marque, une seule plateforme à faire tenir ensemble.", blocks:[
-      {p:"Le Groupe CF réunit sept expertises au service des dirigeants d'entreprise. Fin 2025, il ouvre son outil historique, centré sur la compta, à toutes ses expertises."},
+      {p:"Le Groupe CF réunit sept expertises au service des dirigeants d'entreprise. Fin 2025, il ouvre son outil historique, centré sur la comptabilité, à toutes ses expertises."},
       {link:["Voir l'étude de cas HubCF","#projet-1"]},
-      {p:"Chaque expertise a sa propre identité de marque. Elles se rejoignent sur une plateforme commune, qui doit aussi simplifier la création des futurs outils. Pour que l'ensemble reste cohérent d'une marque à l'autre, il fallait un socle visuel partagé : le design system permet à un seul produit de porter toutes les identités du groupe."}
+      {p:"Chaque expertise a sa propre identité de marque, et toutes se retrouvent sur une même plateforme. Pour rester cohérente d'une marque à l'autre, cette plateforme avait besoin d'un socle visuel partagé. C'est le rôle du design system : porter toutes les identités du groupe dans un seul produit."}
     ]},
     probleme:{lead:"Chaque écran réinventait ses couleurs et ses composants : impossible de réunir les expertises dans une plateforme cohérente.", blocks:[
       {p:"Le design system naît d'un problème rencontré sur HubCF. Au démarrage, l'interface se construisait au fil de l'eau, avec des valeurs codées en dur. À mesure que les marques s'ajoutaient, la dette technique et design explosait :"},
-      {list:["Des valeurs et des composants dupliqués.","Des écarts entre Figma et la production.","Un mode sombre impossible à déployer, malgré des demandes récurrentes et alors qu'il devient la norme dans les autres outils."]},
+      {list:["Des valeurs et des composants dupliqués.","Des écarts entre Figma et la production.","Un mode sombre impossible à déployer, malgré des demandes répétées."]},
       {h:"Objectifs"},
       {items:[["Porter toutes les marques avec une seule librairie","Un kit de prototypage qui facilite le développement et garantit continuité et cohérence."],["Réduire la dette design et technique","Une base de travail saine pour l'équipe produit."],["Aligner design et développement","Des design tokens qui gèrent les modes clair / sombre et les marques."]]}
     ]},
     utilisateurs:{lead:"Les utilisateurs du design system, c'est l'équipe produit elle-même.", blocks:[
-      {users:[["Développeurs front","Construisent les écrans à partir des composants et des tokens documentés dans Storybook.",true],["Designers de la guild UI/UX","Conçoivent dans Figma avec la même source de vérité que le code.",true]]}
+      {users:[["Développeurs front","Ils construisent les écrans à partir des composants et des tokens documentés dans Storybook.",true],["Designers de la guild UI/UX","Ils conçoivent dans Figma avec la même source de vérité que le code.",true]]}
     ]},
     exploration:{lead:"Remplacer l'accumulation de valeurs en dur par une architecture de tokens.", blocks:[
       {p:"J'ai pris l'initiative de proposer une architecture de tokens, documentée dans Storybook. Seul Product / Brand designer sur ce socle, je l'ai conçue et j'ai piloté son intégration au sein de la guild UI/UX, avec 2 développeurs chargés de la mise en production."},
@@ -666,13 +665,13 @@ const PROJECTS = [
     decisions:{lead:"Trois choix structurants ont rendu le système évolutif.", blocks:[
       {decisions:[
         ["Séparer valeurs brutes, marques et intentions","Ajouter une marque ou un thème ne touche plus aux composants : seules les correspondances de tokens changent."],
-        ["Un pivot primary unique","Changer l'entité active suffit à transformer toute l'interface."],
-        ["Storybook comme source unique de vérité","Designers et développeurs partagent la même documentation, ce qui réduit les allers-retours en QA."]]}
+        ["Un pivot primary unique","Une seule variable change d'une marque à l'autre. Ajouter une marque devient presque gratuit."],
+        ["Storybook comme source unique de vérité","Chaque composant est documenté une seule fois, au même endroit, pour toute l'équipe."]]}
     ]},
     resultats:{lead:"7 identités de marque portées par une seule librairie, sans duplication.", blocks:[
       {stats:[["−40 %","de temps de développement"],["7","marques dans une seule librairie"],["0","valeur arbitraire en CSS"]]},
       {slider:["hub_dash_l","hub_dash_d"], cap:"Le mode sombre, natif grâce aux tokens. Faites glisser pour comparer."},
-      {list:["Dette design réduite : plus aucune valeur arbitraire en CSS.","Mode sombre natif, géré par les tokens.","Parité Figma ↔ code via Storybook : les frictions en QA ont quasi disparu.","Time-to-market : ajouter une marque ne demande plus de développement, juste une nouvelle correspondance de tokens."]}
+      {list:["Un mode sombre natif, géré par les tokens.","La parité Figma ↔ code via Storybook : les allers-retours en QA ont presque disparu.","Une mise sur le marché plus rapide : ajouter une marque ne demande plus de développement, juste de nouvelles correspondances de tokens."]}
     ]}
    }},
   {id:"projet-3", tint:"#D9CBBB", tintD:"#2A251F", vis:"laptop", img:"it3_card", heroImg:"it3_hero",
@@ -680,7 +679,7 @@ const PROJECTS = [
    period:"Janv. – sept. 2025", team:"Designer, 10 devs, équipe engineering, PO",
    tags:["Product design","B2C","IA"],
    title:"Pré-affecter automatiquement les opérations bancaires grâce à un algorithme",
-   subtitle:"Une gestion des opérations bancaires simplifiée, pour accélérer leur traitement et faire gagner du temps aux clients.",
+   subtitle:"Un algorithme propose l'affectation des opérations bancaires : les clients valident au lieu de tout saisir.",
    enjeu:"Faire gagner du temps aux clients sur l'affectation de leurs opérations bancaires.",
    demarche:"Analyse des sessions, entretiens, refonte de la page et algorithme de pré-affectation.",
    livre:"80 % d'actions manuelles en moins, 5 actions pour valider un mois entier.",
@@ -691,7 +690,7 @@ const PROJECTS = [
       {p:"Avec des dizaines d'opérations par mois, la charge devenait importante. Pour les indépendants et les TPE, ce temps est directement soustrait à leur activité principale."}
     ]},
     probleme:{lead:"Des tâches répétitives sans valeur ajoutée, sur la page la plus consultée de l'outil.", blocks:[
-      {p:"En analysant les sessions et en menant des entretiens utilisateurs, trois problèmes clés sont apparus :"},
+      {p:"L'analyse des sessions et les entretiens utilisateurs ont révélé trois problèmes :"},
       {list:["Les opérations récurrentes (abonnements, fournisseurs réguliers) étaient retraitées de zéro chaque mois.","Le taux d'abandon pendant l'affectation était élevé.","Certains utilisateurs laissaient volontairement des opérations non affectées, ce qui bloquait leur clôture comptable."]},
       {h:"Objectifs"},
       {items:[["Faire gagner du temps aux clients","Faciliter la catégorisation des opérations bancaires, jusque-là entièrement manuelle."],["Faire gagner du temps aux équipes métiers","Permettre aux experts comptables de se concentrer sur le contrôle."]]}
@@ -715,7 +714,7 @@ const PROJECTS = [
         ["Apprentissage","Chaque correction est réinjectée dans le modèle pour les cycles suivants.","précision ↑"]]},
       {img:"it3_hero", cap:"Les opérations pré-affectées se sélectionnent en groupe et se valident d'un coup."},
       {h:"Valider une période entière"},
-      {p:"Les utilisateurs qui consultent souvent leurs opérations peuvent valider une période d'un coup, ce qui réduit fortement leur temps de traitement. La validation reste manuelle : la réglementation impose que l'utilisateur garantisse lui-même l'exactitude des données."},
+      {p:"Les utilisateurs réguliers peuvent valider une période entière d'un coup, ce qui réduit fortement leur temps de traitement. La validation reste manuelle : la réglementation impose que l'utilisateur garantisse lui-même l'exactitude des données."},
       {img:"it3_modal", cap:"La validation d'une période récapitule ce qui reste à vérifier avant de confirmer."},
       {p:"Ce fonctionnement évite les erreurs et les frictions liées à la longueur du traitement comptable."}
     ]},
@@ -723,7 +722,7 @@ const PROJECTS = [
       {decisions:[
         ["Ne jamais valider à la place de l'utilisateur","Le mode « Pré-affecté » propose, l'utilisateur décide, et la suggestion reste modifiable. Ce choix a été décisif pour l'acceptation."],
         ["Montrer le niveau de confiance","Un indicateur visuel de confiance a réduit les hésitations : les utilisateurs validaient plus vite quand l'interface signalait une forte certitude."],
-        ["Une barre « Tout valider » contextuelle","Elle apparaît dès qu'on sélectionne des opérations. Simple, visible et contextuelle, elle a été le vrai multiplicateur d'usage."]]}
+        ["Une barre « Tout valider » contextuelle","Elle apparaît dès qu'on sélectionne des opérations. Simple et visible, c'est elle qui a le plus fait progresser l'usage."]]}
     ]},
     resultats:{lead:"L'algorithme s'améliore avec l'usage : sa précision est passée de 86 % à 97 % en 3 mois.", blocks:[
       {stats:[["86 → 97 %","de précision des suggestions en 3 mois"],["−80 %","d'actions manuelles"],["5","actions pour valider un mois entier"]]},
