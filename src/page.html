@@ -7,31 +7,31 @@
 /* Layout: the original site's UI. One centred column framed by dashed rules, sections split by dashed lines,
    grey cards, centred section titles, floating pill nav. Light theme only, as on the live site. */
 :root{
-  --bg:#F8F8FA; --card:rgba(234,234,242,.6); --chip:rgba(220,221,231,.72); --white:rgba(255,255,255,.62); --ink:#1D1D21; --muted:#6F707A; --soft:#9A9BA4;
-  --dash:#E2E3E8; --live:#33D34A; --text2:#3C3D44; --text3:#4A4B53; --nav:rgba(236,236,243,.58); --on-ink:#FFFFFF; --foot:rgba(238,238,244,.5);
+  --bg:#F7F7F9; --card:rgba(232,233,239,.6); --chip:rgba(218,220,228,.72); --white:rgba(255,255,255,.62); --ink:#1E1F24; --muted:#6B6D7B; --soft:#9A9CA7;
+  --dash:#E1E2E7; --live:#33D34A; --text2:#3A3C45; --text3:#4B4D58; --nav:rgba(234,235,241,.58); --on-ink:#FFFFFF; --foot:rgba(236,237,242,.5);
   --glass-line:rgba(255,255,255,.8);
-  --beam:rgba(255,255,255,.85); --shade:rgba(150,156,176,.10); --ta:#F8F8FA; --tb:#F4F6FA; --tc:#F9F8F6;
-  --todo:#9A5A00; --todo-bg:#FFF3DC; --shadow:rgba(20,20,30,.10);
-  --il:#D6D7DE; --is:#FFFFFF; --ii:#1D1D21; --ia:#8E90A0; --ib:#C9CAD2;
+  --beam:rgba(255,255,255,.85); --shade:rgba(150,156,176,.10); --ta:#F7F7F9; --tb:#F3F4F7; --tc:#F8F8F9;
+  --todo:#9A5A00; --todo-bg:#FFF3DC; --shadow:rgba(30,31,36,.12);
+  --il:#D5D6DD; --is:#FFFFFF; --ii:#1E1F24; --ia:#8A8D9E; --ib:#C7C9D1;
   --f-display:"PP Fraktion Sans", "Helvetica Neue", Arial, sans-serif;
   --f-text:"Supreme", system-ui, -apple-system, "Segoe UI", sans-serif;
   --col:1000px; color-scheme:light;
 }
 /* Dark: follows the viewer's theme, and the pull cord (data-look) overrides it either way */
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not([data-look="light"]){
-  --bg:#111114; --card:rgba(34,34,43,.55); --chip:rgba(54,55,66,.62); --white:rgba(40,41,51,.5); --ink:#EDEDF0; --muted:#9C9DA7; --soft:#74757F;
-  --dash:#2C2D34; --live:#3BDB55; --text2:#C4C5CC; --text3:#B3B4BC; --nav:rgba(34,34,43,.58); --on-ink:#111114; --foot:rgba(22,22,28,.55);
+  --bg:#101113; --card:rgba(33,34,41,.55); --chip:rgba(52,54,63,.62); --white:rgba(39,41,49,.5); --ink:#EDEDF0; --muted:#9B9DA6; --soft:#72747E;
+  --dash:#2B2D33; --live:#3BDB55; --text2:#C5C7CE; --text3:#B5B7BF; --nav:rgba(33,34,41,.58); --on-ink:#1E1F24; --foot:rgba(21,22,26,.55);
   --glass-line:rgba(255,255,255,.06);
-  --beam:rgba(255,255,255,.035); --shade:rgba(0,0,0,.4); --ta:#111114; --tb:#101219; --tc:#141314;
+  --beam:rgba(255,255,255,.035); --shade:rgba(0,0,0,.4); --ta:#101113; --tb:#101115; --tc:#131315;
   --todo:#F1B65E; --todo-bg:#33270F; --shadow:rgba(0,0,0,.45);
-  --il:#34353D; --is:#26272E; --ii:#EDEDF0; --ia:#6C6E80; --ib:#3A3B43; color-scheme:dark}}
+  --il:#34353D; --is:#28292F; --ii:#EDEDF0; --ia:#6B6E80; --ib:#3B3D44; color-scheme:dark}}
 :root[data-theme="dark"]:not([data-look="light"]), :root[data-look="dark"]{
-  --bg:#111114; --card:rgba(34,34,43,.55); --chip:rgba(54,55,66,.62); --white:rgba(40,41,51,.5); --ink:#EDEDF0; --muted:#9C9DA7; --soft:#74757F;
-  --dash:#2C2D34; --live:#3BDB55; --text2:#C4C5CC; --text3:#B3B4BC; --nav:rgba(34,34,43,.58); --on-ink:#111114; --foot:rgba(22,22,28,.55);
+  --bg:#101113; --card:rgba(33,34,41,.55); --chip:rgba(52,54,63,.62); --white:rgba(39,41,49,.5); --ink:#EDEDF0; --muted:#9B9DA6; --soft:#72747E;
+  --dash:#2B2D33; --live:#3BDB55; --text2:#C5C7CE; --text3:#B5B7BF; --nav:rgba(33,34,41,.58); --on-ink:#1E1F24; --foot:rgba(21,22,26,.55);
   --glass-line:rgba(255,255,255,.06);
-  --beam:rgba(255,255,255,.035); --shade:rgba(0,0,0,.4); --ta:#111114; --tb:#101219; --tc:#141314;
+  --beam:rgba(255,255,255,.035); --shade:rgba(0,0,0,.4); --ta:#101113; --tb:#101115; --tc:#131315;
   --todo:#F1B65E; --todo-bg:#33270F; --shadow:rgba(0,0,0,.45);
-  --il:#34353D; --is:#26272E; --ii:#EDEDF0; --ia:#6C6E80; --ib:#3A3B43; color-scheme:dark}
+  --il:#34353D; --is:#28292F; --ii:#EDEDF0; --ia:#6B6E80; --ib:#3B3D44; color-scheme:dark}
 :root[data-look="light"]{color-scheme:light}
 *{box-sizing:border-box}
 [style*="--tint"]{--tint-now:var(--tint)}
@@ -98,12 +98,12 @@ p{margin:0}
 /* Key figures: a slow marquee moving left to right, paused on hover, static when motion is reduced */
 .figures{padding:36px 0}
 .marquee{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.track{list-style:none;margin:0;padding:0;display:flex;flex:none;align-items:baseline;animation:marquee 34s linear infinite}
+.track{list-style:none;margin:0;padding:0;display:flex;flex:none;align-items:center;animation:marquee 34s linear infinite}
 .marquee:hover .track{animation-play-state:paused}
 @keyframes marquee{from{transform:translate3d(-100%,0,0)}to{transform:translate3d(0,0,0)}}
-.track li{display:flex;align-items:baseline;gap:12px;padding:0 40px;white-space:nowrap;position:relative}
-.track li::after{content:"";position:absolute;right:0;top:50%;width:5px;height:5px;margin-top:-2px;border-radius:50%;background:var(--soft)}
-.track b{font:400 clamp(30px,3.6vw,40px)/1.1 var(--f-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.track li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:0 48px;white-space:nowrap;position:relative}
+.track li::after{content:"";position:absolute;right:-2px;top:calc(.55em + 4px);width:5px;height:5px;margin-top:0;font-size:clamp(32px,3.8vw,42px);border-radius:50%;background:var(--soft)}
+.track b{font:400 clamp(32px,3.8vw,42px)/1.05 var(--f-display);color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .track span{font-size:15px;color:var(--text2)}
 @media (prefers-reduced-motion:reduce){
   .marquee{-webkit-mask-image:none;mask-image:none;justify-content:center}
@@ -351,8 +351,8 @@ nav.dock .pill{position:absolute;z-index:0;top:5px;left:0;height:calc(100% - 10p
 .ba .ba-top{position:absolute;inset:0;height:100%;object-fit:cover;clip-path:inset(0 0 0 var(--x))}
 .ba-line{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.12);pointer-events:none}
 .ba-line i{position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.2)}
-.ba-line i::before{content:"‹ ›";position:absolute;inset:0;display:grid;place-items:center;font:600 14px/1 var(--f-text);color:#1D1D21;letter-spacing:2px}
-.ba-tag{position:absolute;top:10px;font-size:12px;padding:4px 8px;border-radius:6px;background:rgba(255,255,255,.8);color:#1D1D21;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ba-line i::before{content:"‹ ›";position:absolute;inset:0;display:grid;place-items:center;font:600 14px/1 var(--f-text);color:#1E1F24;letter-spacing:2px}
+.ba-tag{position:absolute;top:10px;font-size:12px;padding:4px 8px;border-radius:6px;background:rgba(255,255,255,.8);color:#1E1F24;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .ba-tag.l{left:10px}.ba-tag.r{right:10px;background:rgba(20,20,26,.7);color:#fff}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .ba:has(input:focus-visible) .ba-line i{outline:2px solid var(--ink);outline-offset:2px}
