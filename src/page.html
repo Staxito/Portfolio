@@ -57,10 +57,10 @@ p{margin:0}
 .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(165deg, var(--t1), var(--t2));
   --t1:var(--ta); --t2:var(--tb); animation:tone 64s ease-in-out infinite}
-/* Chromatic band: centred on the page's vertical axis, fading out toward the left and right edges */
+/* Chromatic band: strongest at the left and right edges, fading out toward the centre */
 .bg::after{content:"";position:absolute;inset:0;opacity:var(--chroma-o);
   background:linear-gradient(180deg,var(--c1),var(--c2) 35%,var(--c3) 65%,var(--c1)) 0 0/100% 200%;
-  -webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 50%,transparent 96%);mask-image:linear-gradient(90deg,transparent 4%,#000 50%,transparent 96%);
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 42%,transparent 58%,#000 100%);mask-image:linear-gradient(90deg,#000 0%,transparent 42%,transparent 58%,#000 100%);
   animation:chroma 48s ease-in-out infinite alternate}
 @keyframes chroma{from{background-position:0 0}to{background-position:0 100%}}
 @keyframes tone{0%,100%{--t1:var(--ta);--t2:var(--tb)}33%{--t1:var(--tb);--t2:var(--tc)}66%{--t1:var(--tc);--t2:var(--ta)}}
