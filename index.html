@@ -220,6 +220,7 @@ nav.dock a:not(.on):hover{background:var(--chip)}
 .modal{width:min(860px,calc(100% - 24px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--card-border);border-radius:20px;color:var(--ink);
   background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(28px) saturate(140%);backdrop-filter:blur(28px) saturate(140%);
   box-shadow:inset 0 1px 0 var(--glass-line),0 30px 80px -20px rgba(0,0,0,.35);overflow:auto}
+html:has(dialog[open]){overflow:hidden}
 .modal::backdrop{background:rgba(20,21,24,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .modal[open]{animation:modal-in .35s cubic-bezier(.2,.8,.2,1)}
 .modal[open]::backdrop{animation:fadein .3s ease}
@@ -1080,6 +1081,29 @@ document.getElementById("copy-mail").addEventListener("click",async e=>{
   catch{ getSelection().selectAllChildren(mail); btn.textContent="Sélectionnée"; }
   setTimeout(()=>btn.textContent="Copier",1800);
 });
+
+/* Smooth wheel scrolling with a little inertia (mouse and trackpad only; touch keeps native scrolling) */
+if(matchMedia("(hover:hover) and (pointer:fine)").matches && !reduce){
+  let target=scrollY, cur=scrollY, raf=0, mine=false;
+  const maxY=()=>document.documentElement.scrollHeight-innerHeight;
+  const stop=()=>{ cancelAnimationFrame(raf); raf=0; target=cur=scrollY; };
+  const step=()=>{
+    cur+=(target-cur)*0.11;
+    if(Math.abs(target-cur)<0.5) cur=target;
+    mine=true; scrollTo({top:cur,behavior:"instant"});
+    raf = cur!==target ? requestAnimationFrame(step) : 0;
+  };
+  addEventListener("wheel",e=>{
+    if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||document.querySelector("dialog[open]")) return;
+    e.preventDefault();
+    const d=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);
+    if(!raf) target=cur=scrollY;
+    target=Math.max(0,Math.min(maxY(),target+d));
+    if(!raf) raf=requestAnimationFrame(step);
+  },{passive:false});
+  addEventListener("scroll",()=>{ if(mine){ mine=false; return; } if(!raf) target=cur=scrollY; },{passive:true});
+  ["keydown","mousedown","hashchange"].forEach(t=>addEventListener(t,()=>{ if(raf) stop(); }));
+}
 
 renderHome(); route();
 </script>
