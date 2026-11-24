@@ -9,7 +9,7 @@
 :root{
   --bg:#F9F9FB; --card:rgba(233,234,238,.6); --chip:rgba(218,219,226,.72); --white:rgba(255,255,255,.62); --ink:#1E1F24; --muted:#707078; --soft:#9698A2;
   --dash:#E3E4E8; --live:#33D34A; --text2:#55565E; --text3:#55565E; --nav:rgba(233,234,238,.58); --on-ink:#FFFFFF; --foot:rgba(240,241,244,.55);
-  --glass-line:rgba(255,255,255,.8); --card-border:#E3E4E8; --c1:#E1E5EE; --c2:#DADEE8; --c3:#E0E6E3; --chroma-o:.7; --badge-bg:rgba(255,255,255,.74); --badge-fg:#1E1F24; --badge-line:rgba(255,255,255,.7);
+  --glass-line:rgba(255,255,255,.8); --card-border:#E3E4E8; --study-bg:#FFFFFF; --c1:#E1E5EE; --c2:#DADEE8; --c3:#E0E6E3; --chroma-o:.7; --badge-bg:rgba(255,255,255,.74); --badge-fg:#1E1F24; --badge-line:rgba(255,255,255,.7);
   --beam:rgba(255,255,255,.85); --shade:rgba(150,156,176,.10); --ta:#F9F9FB; --tb:#F4F5F7; --tc:#F9F9FB;
   --todo:#9A5A00; --todo-bg:#FFF3DC; --shadow:rgba(30,31,36,.12);
   --il:#DADBE2; --is:#FFFFFF; --ii:#1E1F24; --ia:#9698A2; --ib:#C0C2CC;
@@ -21,14 +21,14 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not([data-look="light"]){
   --bg:#161718; --card:rgba(52,53,57,.5); --chip:rgba(52,53,57,.85); --white:rgba(52,53,57,.42); --ink:#F0F1F4; --muted:#9698A2; --soft:#707078;
   --dash:#343539; --live:#3BDB55; --text2:#E3E4E8; --text3:#D0D1DA; --nav:rgba(32,33,34,.62); --on-ink:#1E1F24; --foot:rgba(32,33,34,.55);
-  --glass-line:rgba(255,255,255,.06); --card-border:#343539; --c1:#252A33; --c2:#20242E; --c3:#232A27; --chroma-o:.55; --badge-bg:rgba(22,23,24,.62); --badge-fg:#F0F1F4; --badge-line:rgba(255,255,255,.08);
+  --glass-line:rgba(255,255,255,.06); --card-border:#343539; --study-bg:#161718; --c1:#252A33; --c2:#20242E; --c3:#232A27; --chroma-o:.55; --badge-bg:rgba(22,23,24,.62); --badge-fg:#F0F1F4; --badge-line:rgba(255,255,255,.08);
   --beam:rgba(255,255,255,.035); --shade:rgba(0,0,0,.4); --ta:#161718; --tb:#1A1B1C; --tc:#161718;
   --todo:#F1B65E; --todo-bg:#33270F; --shadow:rgba(0,0,0,.45);
   --il:#343539; --is:#202122; --ii:#F0F1F4; --ia:#707078; --ib:#343539; color-scheme:dark}}
 :root[data-theme="dark"]:not([data-look="light"]), :root[data-look="dark"]{
   --bg:#161718; --card:rgba(52,53,57,.5); --chip:rgba(52,53,57,.85); --white:rgba(52,53,57,.42); --ink:#F0F1F4; --muted:#9698A2; --soft:#707078;
   --dash:#343539; --live:#3BDB55; --text2:#E3E4E8; --text3:#D0D1DA; --nav:rgba(32,33,34,.62); --on-ink:#1E1F24; --foot:rgba(32,33,34,.55);
-  --glass-line:rgba(255,255,255,.06); --card-border:#343539; --c1:#252A33; --c2:#20242E; --c3:#232A27; --chroma-o:.55; --badge-bg:rgba(22,23,24,.62); --badge-fg:#F0F1F4; --badge-line:rgba(255,255,255,.08);
+  --glass-line:rgba(255,255,255,.06); --card-border:#343539; --study-bg:#161718; --c1:#252A33; --c2:#20242E; --c3:#232A27; --chroma-o:.55; --badge-bg:rgba(22,23,24,.62); --badge-fg:#F0F1F4; --badge-line:rgba(255,255,255,.08);
   --beam:rgba(255,255,255,.035); --shade:rgba(0,0,0,.4); --ta:#161718; --tb:#1A1B1C; --tc:#161718;
   --todo:#F1B65E; --todo-bg:#33270F; --shadow:rgba(0,0,0,.45);
   --il:#343539; --is:#202122; --ii:#F0F1F4; --ia:#707078; --ib:#343539; color-scheme:dark}
@@ -38,6 +38,9 @@
 :root[data-look="dark"] [style*="--tint"],:root[data-theme="dark"]:not([data-look="light"]) [style*="--tint"]{--tint-now:var(--tintD)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not([data-look="light"]) [style*="--tint"]{--tint-now:var(--tintD)}}
 [hidden]{display:none!important}
+/* Case studies sit on a plain neutral page so visuals and cards stand out */
+:root.in-study body{background:var(--study-bg)}
+:root.in-study .bg{display:none}
 /* One typographic rhythm for every text size: tracking -0.04em, leading 1.4 */
 *,*::before,*::after{letter-spacing:-.04em!important;line-height:1.4!important}
 html{scroll-behavior:smooth}
@@ -978,6 +981,7 @@ function route(){
   const h=location.hash.slice(1), p=PROJECTS.find(x=>x.id===h);
   const home=document.getElementById("home"), study=document.getElementById("study");
   document.getElementById("progress").hidden=!p;
+  document.documentElement.classList.toggle("in-study",!!p);
   if(p){
     if(!home.hidden) homeY=scrollY; // remember where the visitor was on the home page
     renderStudy(p); home.hidden=true; study.hidden=false; current=-1; jump(0);
