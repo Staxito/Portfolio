@@ -328,7 +328,7 @@ nav.dock .pill{position:absolute;z-index:0;top:5px;left:0;height:calc(100% - 10p
 @media (max-width:900px){
   .cs-body{--pad:20px;--lead:20px;grid-template-columns:minmax(0,1fr);gap:0;padding:0 var(--pad) 64px}
   .rail{display:none}
-  .stepbar{display:block;position:sticky;top:env(safe-area-inset-top, 0px);z-index:15;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-block:1px dashed var(--dash);padding:10px 20px}
+  .stepbar{display:block;position:sticky;top:calc(8px + env(safe-area-inset-top, 0px));z-index:15;margin-inline:12px;background:color-mix(in srgb,var(--bg) 97%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--card-border);border-radius:14px;box-shadow:0 8px 24px -16px var(--shadow);padding:10px 16px}
   .stepbar button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;background:none;border:0;color:var(--ink);font:500 16px/1.2 var(--f-display);min-height:40px;padding:0;cursor:pointer;text-align:left}
   .stepbar button small{color:var(--muted);font:400 14px/1 var(--f-text);font-variant-numeric:tabular-nums}
   .stepbar .dots{display:grid;grid-auto-flow:column;gap:4px;margin-top:6px}
