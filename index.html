@@ -730,45 +730,45 @@ const PROJECTS = [
    }},
   {id:"projet-4", tint:"#DDEDE8", tintD:"#1C2A26", vis:"backoffice", img:"bo_hero", fit:"contain", heroImg:"bo_hero",
    company:"Consoneo", sector:"Cleantech", years:"2023–2024", role:"Product designer", platform:"Web (back-office)",
-   period:"Juin 2023 – janv. 2024", team:"Designer, 10 devs, équipe engineering, PO",
+   period:"Juin 2023 – janv. 2024", team:"3 designers, 10 devs, équipe engineering, PO",
    tags:["Product design","B2C","User research"],
    title:"Refondre un back-office pour faciliter la gestion des dossiers d'économies d'énergie",
-   subtitle:"Faciliter et accélérer le traitement des dossiers CEE par les équipes support de Consoneo.",
-   enjeu:"Rendre les données des dossiers CEE plus accessibles aux équipes support.",
-   demarche:"Entretiens, tri par cartes, puis une refonte menée par lots.",
+   subtitle:"Aider les équipes support de Consoneo à traiter les dossiers CEE plus vite et plus sereinement.",
+   enjeu:"Rendre les données des dossiers CEE lisibles pour les équipes support.",
+   demarche:"Entretiens et tri par cartes avec le support, puis une refonte par lots.",
    livre:"+23 % de dossiers traités, 88 % d'utilisateurs du support satisfaits.",
    steps:{
-    contexte:{lead:"L'admin CEE, l'outil du service client pour gérer les dossiers d'aides énergétiques, s'était construit sans cohérence.", blocks:[
-      {p:"L'admin CEE est le dashboard des équipes du service client de Consoneo. Elles y gèrent l'intégralité des dossiers d'aides énergétiques : toutes les informations des bénéficiaires, puis le contrôle et la validation des dossiers avant la validation finale par l'ANAH."},
-      {p:"Le logiciel était très archaïque. Les développeurs l'avaient construit au fil des nouvelles fonctionnalités, si bien que l'expérience était souvent incohérente."}
+    contexte:{lead:"L'admin CEE est l'outil quotidien du support. Il s'était construit sans vision d'ensemble.", blocks:[
+      {p:"Les équipes support de Consoneo gèrent les dossiers d'aides aux économies d'énergie (CEE) dans l'admin CEE. Elles y consultent les informations des bénéficiaires, puis contrôlent chaque dossier avant sa validation finale par l'ANAH."},
+      {p:"Les développeurs avaient construit l'outil au fil des besoins, une fonctionnalité après l'autre. Résultat : une interface datée et une expérience incohérente d'un écran à l'autre."}
     ]},
-    probleme:{lead:"Des données peu lisibles dans le listing, et des modales qui s'empilaient à chaque action.", blocks:[
-      {p:"La problématique globale : mieux voir les données dans le listing des dossiers. Les interviews utilisateurs ont fait ressortir trois freins :"},
-      {list:["Une expérience incohérente, héritée de fonctionnalités ajoutées les unes après les autres.","Une hiérarchie de l'information qui noyait les données utiles.","Des modales qui s'empilaient à chaque action."]},
+    probleme:{lead:"Les équipes support voyaient mal les données des dossiers et perdaient du temps à chaque action.", blocks:[
+      {p:"Les interviews utilisateurs ont fait ressortir trois freins :"},
+      {list:["Le listing des dossiers noyait les informations utiles.","Chaque écran suivait sa propre logique, héritée des ajouts successifs.","Les modales s'empilaient à chaque action, jusqu'à masquer le dossier en cours."]},
       {h:"Objectifs"},
-      {items:[["Rendre la donnée plus accessible","Une refonte des détails des clients et de leurs dossiers, plus simples à consulter."],["Accélérer la prise de décision","Augmenter le rendement et la réactivité du support."],["Faciliter l'accès aux outils du quotidien","Partir des besoins des collaborateurs pour améliorer leur productivité."]]}
+      {items:[["Rendre la donnée accessible","Voir les détails d'un client et de son dossier en un coup d'œil."],["Accélérer la prise de décision","Traiter plus de dossiers et répondre plus vite aux bénéficiaires."],["Simplifier les outils du quotidien","Partir des besoins du support pour gagner en productivité."]]}
     ]},
-    utilisateurs:{lead:"Les équipes du service client, qui traitent les dossiers toute la journée.", blocks:[
-      {users:[["Équipes support Consoneo","Elles gèrent, contrôlent et valident les dossiers d'aides énergétiques, au bureau comme en télétravail.",true]]}
+    utilisateurs:{lead:"Les équipes support, qui traitent des dossiers toute la journée.", blocks:[
+      {users:[["Équipes support Consoneo","Elles gèrent, contrôlent et valident les dossiers CEE, au bureau comme en télétravail.",true]]}
     ]},
     exploration:{lead:"Partir du terrain : entretiens et tri par cartes avec le support.", blocks:[
-      {p:"Seul product designer sur le sujet, j'ai mené l'ensemble du cycle de conception, en commençant par l'analyse et la recherche métier."},
-      {p:"Des entretiens semi-directifs avec les collaborateurs du support et des ateliers de tri par cartes m'ont permis de hiérarchiser les onglets et de corriger les erreurs liées à l'accumulation de fonctionnalités."},
-      {p:"J'ai ensuite retravaillé les parcours et l'architecture, avec une nouvelle navigation pensée pour le desktop, adaptée au contexte réel d'utilisation : au bureau et en télétravail."}
+      {p:"Nous étions trois designers sur ce projet. J'ai pris part à tout le cycle de conception, de la recherche aux écrans finaux."},
+      {p:"Nous avons d'abord mené des entretiens semi-directifs avec les équipes support. Des ateliers de tri par cartes ont ensuite permis de réordonner les onglets et de corriger les incohérences accumulées."},
+      {p:"Sur cette base, nous avons revu les parcours et l'architecture. La nouvelle navigation est pensée pour le desktop, l'outil de travail du support au bureau comme en télétravail."}
     ]},
-    solution:{lead:"Une hiérarchie de l'information revue, et un side panel à la place des modales.", blocks:[
-      {items:[["Un accueil réagencé","Les contrôles et validations en attente sont regroupés par thème, avec leur nombre."],["Un listing des dossiers repensé","Une meilleure visibilité des données et une nouvelle pagination."],["Un side panel pour les détails","Les actions et les informations d'un dossier s'affichent sans quitter le listing."],["Des espaces dédiés","Les fonctionnalités clés sont regroupées pour raccourcir les parcours."]]},
+    solution:{lead:"Une information mieux hiérarchisée, et un side panel à la place des modales.", blocks:[
+      {items:[["Un accueil réorganisé","Les contrôles et validations en attente sont regroupés par thème, avec leur nombre."],["Un listing des dossiers repensé","Les données clés ressortent, avec une nouvelle pagination."],["Un side panel pour les détails","Le support agit sur un dossier sans quitter le listing."],["Des espaces dédiés","Les fonctionnalités clés sont regroupées pour raccourcir les parcours."]]},
       {img:"bo_screens", cap:"Le listing des dossiers, ses filtres et le side panel de détail."},
       {h:"Un design system en parallèle"},
-      {p:"J'ai construit le design system en parallèle de la refonte de Consoneo, avec les développeurs front et l'équipe design."}
+      {p:"Le design system s'est construit en même temps que la refonte de Consoneo, avec les développeurs front et l'équipe design."}
     ]},
     decisions:{lead:"Trois choix ont structuré la refonte.", blocks:[
       {decisions:[
-        ["Un side panel plutôt que des modales","Les actions se font dans un panneau latéral qui garde le dossier sous les yeux, au lieu d'empiler des fenêtres."],
-        ["Une refonte par lots","Avancer fonctionnalité par fonctionnalité a permis de mieux répartir la charge de l'équipe dans le temps."],
-        ["Une navigation pensée pour le desktop","Le support travaille sur ordinateur, au bureau comme en télétravail : l'interface est optimisée pour cet usage."]]}
+        ["Un side panel plutôt que des modales","Le dossier reste visible pendant chaque action. Plus de fenêtres empilées."],
+        ["Une refonte par lots","Avancer fonctionnalité par fonctionnalité a lissé la charge de l'équipe dans le temps."],
+        ["Une navigation pensée pour le desktop","Le support travaille sur ordinateur : l'interface est optimisée pour cet usage."]]}
     ]},
-    resultats:{lead:"Le support traite davantage de dossiers, et il le fait avec un outil qu'il apprécie.", blocks:[
+    resultats:{lead:"Le support traite plus de dossiers, avec un outil qu'il apprécie.", blocks:[
       {stats:[["+23 %","de dossiers traités"],["88 %","d'utilisateurs du support satisfaits"]]}
     ]}
    }},
