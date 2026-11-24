@@ -129,16 +129,18 @@ p{margin:0}
 .peek.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 @media (hover:hover) and (pointer:fine){.case .vis{cursor:none}}
 .case .vis svg{width:60%;height:auto}
-.case .body{padding:24px 28px 28px;display:grid;gap:12px}
-.ctx{color:var(--muted);font-size:15px}
-.case h3{font-size:clamp(20px,2.3vw,24px);line-height:1.22;font-weight:620;letter-spacing:-.03em;color:var(--ink)}
+.case .body{padding:30px 32px 30px;display:flex;flex-direction:column;align-items:flex-start}
+.ctx{color:var(--muted);font-size:16px;line-height:1.3}
+.case .ctx{margin-bottom:22px}
+.case h3{margin-bottom:22px}
+.case .tags{margin-bottom:18px}
+.case h3{font-size:clamp(21px,2.3vw,24px);line-height:1.25;font-weight:620;letter-spacing:-.03em;color:var(--ink)}
 .tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.tags li{font-size:14px;padding:5px 10px;border-radius:6px;background:var(--chip)}
-.facts{display:grid;gap:8px;margin:6px 0 0;padding:0;list-style:none;font-size:15px;color:var(--text3)}
-.facts li{display:grid;grid-template-columns:20px 84px minmax(0,1fr);gap:8px;align-items:start}
-.facts svg{width:18px;height:18px;margin-top:2px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.facts b{font-weight:600;color:var(--ink)}
-@media (max-width:560px){.facts li{grid-template-columns:20px minmax(0,1fr)}.facts li span{grid-column:2}}
+.tags li{font-size:15px;line-height:1.2;padding:7px 11px;border-radius:7px;background:var(--chip)}
+.facts{display:grid;gap:10px;margin:0;padding:0;list-style:none;font-size:16.5px;line-height:1.45;color:var(--muted)}
+.facts li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;align-items:start}
+.facts svg{width:19px;height:19px;margin-top:2px;stroke:var(--muted);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .more{display:inline-flex;align-items:center;gap:10px;margin:36px auto 0;font:500 17px/1 var(--f-display);text-decoration:none;min-height:44px}
 .center{text-align:center}
 
@@ -206,9 +208,9 @@ nav.dock .pill{position:absolute;z-index:0;top:5px;left:0;height:calc(100% - 10p
   .hero{padding:104px 0 80px}
   .title{margin-bottom:28px}
   .cases{gap:28px}
-  .case .body{padding:20px 18px 22px;gap:10px}
-  .facts li{grid-template-columns:20px minmax(0,1fr);gap:2px 8px}
-  .facts li span{grid-column:2}
+  .case .body{padding:22px 20px 24px}
+  .case .ctx{margin-bottom:14px}.case h3{margin-bottom:16px}.case .tags{margin-bottom:14px}
+  .facts{font-size:15.5px}
   .about div{padding:24px 20px}
   .cv{padding:48px 0}
   .cv li{grid-template-columns:minmax(0,1fr)}
@@ -704,9 +706,9 @@ function visual(p){
   }
 }
 const facts = p => `<ul class="facts">
-  <li>${ICON.enjeu}<b>Enjeu</b><span>${p.enjeu}</span></li>
-  <li>${ICON.demarche}<b>Démarche</b><span>${p.demarche}</span></li>
-  <li>${ICON.livre}<b>Livré</b><span>${p.livre}</span></li></ul>`;
+  <li>${ICON.enjeu}<span><i class="sr">Enjeu : </i>${p.enjeu}</span></li>
+  <li>${ICON.demarche}<span><i class="sr">Démarche : </i>${p.demarche}</span></li>
+  <li>${ICON.livre}<span><i class="sr">Livré : </i>${p.livre}</span></li></ul>`;
 const tags = p => `<ul class="tags">${p.tags.map(t=>`<li>${t}</li>`).join("")}</ul>`;
 
 function renderHome(){
