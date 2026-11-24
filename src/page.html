@@ -770,13 +770,55 @@ const PROJECTS = [
       {stats:[["+23 %","de dossiers traités"],["88 %","d'utilisateurs du support satisfaits"]]}
     ]}
    }},
-  {id:"projet-5", tint:"#E6E7EC", tintD:"#1E2026", vis:"mobile",
-   company:"Consoneo", sector:"Cleantech", years:"2022–2024", role:"Product & brand designer", platform:"Mobile",
-   tags:["User flow","UX research","UI design"],
-   title:"Refondre l'app Pactab pour faire gagner du temps aux installateurs de pompes à chaleur",
-   enjeu:"Faire gagner du temps aux installateurs.",
-   demarche:"Repenser l'app autour des vrais moments d'usage.",
-   livre:"Devis et éligibilité aux primes créés directement sur le chantier."}
+  {id:"projet-5", tint:"#A4B4B8", tintD:"#1E2628", vis:"mobile", img:"pac_hero", heroImg:"pac_hero",
+   company:"Consoneo", sector:"Cleantech", years:"2023–2024", role:"Product designer (équipe design)", platform:"Mobile",
+   period:"Sept. 2023 – janv. 2024", team:"Designer, 4 devs, Product Manager",
+   tags:["Product design","B2B","User research","Mobile"],
+   title:"Faire du dossier CEE une démarche de chantier : devis et primes créés sur place, depuis un téléphone",
+   subtitle:"Pactab, l'app de Consoneo pour les installateurs de pompes à chaleur, était pensée pour la tablette. Nous l'avons repensée pour le téléphone, l'outil qu'ils ont déjà en poche.",
+   enjeu:"Permettre aux installateurs d'avancer un dossier depuis le chantier.",
+   demarche:"Entretiens terrain, puis adaptation du parcours de la tablette au téléphone.",
+   livre:"Une app mobile en production, vendue aux installateurs de Consoneo.",
+   steps:{
+    contexte:{lead:"Pactab accompagnait déjà les installateurs, mais sur tablette, un appareil qu'on ne sort pas sur un chantier.", blocks:[
+      {p:"Consoneo est une plateforme SaaS de financement et de gestion des aides à la rénovation énergétique. Basée à Bordeaux, elle est experte des Certificats d'Économies d'Énergie (CEE) depuis 2012."},
+      {stats:[["12 000","installateurs partenaires"],["320 000","dossiers initiés"],["300 M€","de primes versées"]]},
+      {p:"Pactab est son application pour les installateurs de pompes à chaleur, de la prévisite au suivi de chantier. Elle couvrait déjà le dimensionnement, le devis, l'offre de prime et le suivi, mais uniquement sur tablette."},
+      {img:"pac_field", cap:"Sur un chantier, l'installateur a son téléphone en poche, pas une tablette."},
+      {p:"Sur le terrain, la gestion des dossiers, administrative et réglementée, poussait donc à repasser par le bureau."}
+    ]},
+    probleme:{lead:"Comment créer un devis, vérifier l'éligibilité aux primes et faire avancer un dossier, seul sur un chantier, avec son seul téléphone ?", blocks:[
+      {p:"Les dossiers CEE et l'éligibilité aux primes, dont MaPrimeRénov', suivent des règles strictes. L'outil doit sécuriser les démarches, pas seulement les afficher."},
+      {p:"Les contraintes venaient du terrain :"},
+      {list:["Un seul appareil : le téléphone.","Un usage debout, parfois à une main.","Un client présent, qui attend.","Un parcours tablette existant à repenser pour un petit écran."]},
+      {h:"Objectifs"},
+      {items:[["Fluidifier la création des dossiers","Simuler l'éligibilité aux primes plus vite, directement avec le client."],["Gagner du temps sur les visites","Avancer le dossier sur place pour rendre chaque visite plus efficace."]]}
+    ]},
+    utilisateurs:{lead:"Les installateurs de pompes à chaleur, sur le chantier, face à leur client.", blocks:[
+      {users:[["Installateurs de pompes à chaleur","Ils traitent leurs dossiers entre deux tâches, debout, souvent une main occupée.",true],["Clients du chantier","Ils découvrent l'offre de prime et décident du devis pendant la visite.",true]]}
+    ]},
+    exploration:{lead:"Un installateur traite rarement un dossier d'un bloc : il avance par fenêtres disponibles.", blocks:[
+      {p:"Les entretiens avec les installateurs l'ont montré : un dossier se traite par morceaux, au fil de la journée et de l'avancement du chantier."},
+      {p:"Au sein de l'équipe design, j'ai pris en charge le user flow, l'adaptation de la tablette au téléphone et une large part de l'UI. Le parcours Pactab a été repris pour un écran de téléphone, un usage à une main et l'extérieur."}
+    ]},
+    solution:{lead:"Un parcours calé sur le chantier, qui se reprend étape par étape.", blocks:[
+      {items:[["Des photos rattachées au dossier","Prises sur place, elles s'ajoutent directement au bon dossier."],["Le devis créé avec le client","Il se construit pendant la visite, sans repasser par le bureau."],["L'éligibilité aux primes vérifiée","Le montant de la prime s'affiche avant de présenter l'offre."],["Un dossier qui se reprend","Chaque étape se complète au fil de l'avancement du chantier."]]},
+      {img:"pac_screens", cap:"Le parcours mobile, de la prévisite technique au dossier complet."},
+      {h:"Des choix d'interface pour l'extérieur"},
+      {p:"Texte lisible en plein jour, cibles tactiles larges et saisies réduites : chaque écran se remplit vite, debout, d'une main."}
+    ]},
+    decisions:{lead:"Quatre décisions ont façonné l'app mobile.", blocks:[
+      {decisions:[
+        ["Passer de la tablette au téléphone","L'outil de terrain, c'est le téléphone déjà en poche, pas un appareil qu'on ne sort pas sur un chantier."],
+        ["Découper le dossier en étapes à reprendre","Le parcours suit les moments disponibles de l'installateur au lieu d'imposer un traitement d'un bloc."],
+        ["Créer le devis avec le client, sur place","La visite devient un moment de décision, au lieu d'un aller-retour par le bureau."],
+        ["Concevoir pour un usage debout, une main libre","Un formulaire se met en brouillon pour laisser la place à l'échange. Les points d'éligibilité MaPrimeRénov' sont accessibles en un geste, et le client voit tout en toute transparence."]]}
+    ]},
+    resultats:{lead:"Pactab mobile est en production et vendu aux sociétés d'installateurs de Consoneo.", blocks:[
+      {p:"Le déploiement est récent : il est trop tôt pour mesurer l'usage de la version mobile. Les indicateurs à suivre sont le temps gagné par visite, les dossiers bouclés sur place et l'adoption."},
+      {p:"L'outil est vendu et intégré à l'écosystème de Consoneo, ce qui valide la solution côté marché. Prochaine étape : mesurer l'usage réel une fois le déploiement installé."}
+    ], takeaway:"Concevoir pour le terrain m'a appris à partir du moment d'usage réel, pas de l'écran. La meilleure interface ne sert à rien si l'installateur n'a pas les mains libres pour s'en servir."}
+   }}
 ];
 /* Still to add per project: img (screens), team, duration, and steps{k:{lead, body, takeaway, image}} */
 
