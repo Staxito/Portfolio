@@ -278,6 +278,8 @@ nav.dock .pill{position:absolute;z-index:0;top:5px;left:0;height:calc(100% - 10p
 @keyframes reveal{from{clip-path:circle(0 at var(--cx,90%) var(--cy,60px))}to{clip-path:circle(var(--cr,150vmax) at var(--cx,90%) var(--cy,60px))}}
 
 /* ================= Case study ================= */
+#study.enter{animation:study-in .35s ease both}
+@keyframes study-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .progress{position:fixed;left:0;right:0;top:env(safe-area-inset-top, 0px);height:3px;z-index:30}
 .progress i{display:block;height:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
 .cs-head{padding:40px 20px 56px;display:grid;gap:18px}
@@ -928,13 +930,21 @@ function track(){
 addEventListener("scroll",()=>requestAnimationFrame(track),{passive:true});
 addEventListener("resize",track);
 
+/* Jump without the page-wide smooth scrolling, so view changes never animate the scroll */
+function jump(y){ scrollTo({top:y,left:0,behavior:"instant"}); }
+let homeY=null;
 function route(){
   const h=location.hash.slice(1), p=PROJECTS.find(x=>x.id===h);
   const home=document.getElementById("home"), study=document.getElementById("study");
   document.getElementById("progress").hidden=!p;
-  if(p){ renderStudy(p); home.hidden=true; study.hidden=false; current=-1; scrollTo(0,0); track(); document.title=p.company+" · Antoine Saint-Amaux"; }
+  if(p){
+    if(!home.hidden) homeY=scrollY; // remember where the visitor was on the home page
+    renderStudy(p); home.hidden=true; study.hidden=false; current=-1; jump(0);
+    study.classList.remove("enter"); void study.offsetWidth; study.classList.add("enter");
+    track(); document.title=p.company+" · Antoine Saint-Amaux"; }
   else { const was=!study.hidden; study.hidden=true; home.hidden=false; document.title="Antoine Saint-Amaux";
-    if(was||!h||h==="accueil"){ const t=document.getElementById(h); t&&h!=="accueil"?t.scrollIntoView():scrollTo(0,0); } }
+    if(was && homeY!==null && (h==="projets"||!h)) jump(homeY);
+    else if(was||!h||h==="accueil"){ const t=document.getElementById(h); jump(t&&h!=="accueil" ? t.getBoundingClientRect().top+scrollY : 0); } }
   setNav(p ? "projets" : (["projets","cv","contact"].includes(h) ? h : "accueil"));
   if(!p) requestAnimationFrame(onScroll);
 }
