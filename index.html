@@ -1015,7 +1015,12 @@ try{ const saved=localStorage.getItem("look"); if(saved==="dark"||saved==="light
 syncCord();
 function flip(){
   const next = darkNow() ? "light" : "dark";
-  const apply=()=>{ root.dataset.look=next; try{localStorage.setItem("look",next);}catch(e){} syncCord(); };
+  const apply=()=>{
+    // Matching the device theme again means "follow the device": forget the override.
+    const device=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+    if(next===device){ delete root.dataset.look; try{localStorage.removeItem("look");}catch(e){} }
+    else { root.dataset.look=next; try{localStorage.setItem("look",next);}catch(e){} }
+    syncCord(); };
   const k=cord.getBoundingClientRect(), x=k.left+k.width/2, y=k.top+k.height/2;
   root.style.setProperty("--cx",x+"px"); root.style.setProperty("--cy",y+"px");
   root.style.setProperty("--cr",Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+"px");
