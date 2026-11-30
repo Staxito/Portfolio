@@ -233,13 +233,22 @@ nav.dock a{white-space:nowrap;position:relative;z-index:1;min-height:40px;displa
 nav.dock a.on{color:var(--on-ink)}
 nav.dock a:not(.on):hover{background:var(--chip)}
 @media (max-width:700px){
-  :root{--header-h:0px}
-  .topbar{position:relative;-webkit-backdrop-filter:none;backdrop-filter:none;background:transparent}
-  .topbar-in{grid-template-columns:1fr auto;height:60px}
+  /* Phones: the nav sits in a sticky top bar (4 links + theme). In a case study the bar scrolls away for the step bar */
+  :root{--header-h:61px}
+  :root.in-study{--header-h:0px}
+  .topbar-in{display:flex;justify-content:space-between;height:60px;gap:8px}
+  .brand{display:none}
+  :root.in-study .brand{display:block}
+  :root.in-study .topbar{position:relative}
   .actions .cta{display:none}
-  nav.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom, 0px));z-index:20;padding:5px;border-radius:12px;box-shadow:0 10px 30px -8px var(--shadow);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
-  nav.dock .pill{top:5px;height:calc(100% - 10px)}
-  nav.dock a{min-height:44px}
+  nav.dock{flex:1;max-width:320px;justify-content:space-between}
+  nav.dock a{min-height:40px;padding:0 9px;font-size:15px}
+  footer.site{padding-bottom:40px}
+}
+@media (max-width:380px){
+  nav.dock{min-width:0}
+  nav.dock a{padding:0 6px;font-size:14px}
+  .topbar .theme{width:40px;height:40px}
 }
 section[id],header[id]{scroll-margin-top:calc(var(--header-h) + 8px)}
 .more-btn{margin-top:36px}
@@ -303,7 +312,6 @@ nav.dock .pill{position:absolute;z-index:0;top:4px;left:0;height:calc(100% - 8px
   blockquote{padding:22px 20px}
   .covers{gap:8px}.covers div{padding:10px}
   footer.site .in{flex-direction:column}
-  nav.dock a{padding:0 12px;font-size:16px}
   .cs-head{padding:20px 0 40px}
   .sheet div:last-child{grid-column:1/-1}
   .next a b{font-size:16px}
@@ -985,7 +993,7 @@ function renderStudy(p){
     <div class="stepbar" id="stepbar">
       <button type="button" aria-expanded="false" aria-controls="steplist"><span id="sb-name">${STEPS[0].t}</span><small id="sb-count">Étape 1 / ${n}</small></button>
       <div class="dots" aria-hidden="true">${STEPS.map(()=>"<i></i>").join("")}</div>
-      <ol id="steplist" hidden>${STEPS.map((s,j)=>`<li><a href="#${p.id}" data-go="${s.k}"><i>${j+1}</i>${s.t}</a></li>`).join("")}</ol>
+      <ol id="steplist" hidden><li><a class="sb-back" href="${lastList==="all"?"#tous-les-projets":"#projets"}"><i>←</i>${lastList==="all"?"Toutes les études de cas":"Retour à l'accueil"}</a></li>${STEPS.map((s,j)=>`<li><a href="#${p.id}" data-go="${s.k}"><i>${j+1}</i>${s.t}</a></li>`).join("")}</ol>
     </div>
     <div class="cs-body">
       <nav class="rail" aria-label="Déroulé du projet">
