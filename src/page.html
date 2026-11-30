@@ -47,6 +47,8 @@
 /* Case studies sit on a plain neutral page so visuals and cards stand out */
 :root.in-study body{background:var(--study-bg)}
 :root.in-study .bg{display:none}
+/* In a case study, the step rail / step bar is the navigation: hide the global nav */
+:root.in-study nav.dock{display:none}
 /* One typographic rhythm for every text size: tracking -0.04em, leading 1.4 */
 *,*::before,*::after{letter-spacing:-.04em!important;line-height:1.4!important}
 html{scroll-behavior:smooth}
