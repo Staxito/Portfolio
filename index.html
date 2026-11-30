@@ -181,10 +181,27 @@ p{margin:0}
 .center{text-align:center}
 
 /* About */
-.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.about div{background:var(--card);border-radius:12px;padding:28px 36px;text-align:center;display:grid;gap:8px;align-content:start}
-.about h3{font-size:20px}
-.about p{font-size:15px;color:var(--text2)}
+/* About: asymmetric bento (wide / narrow alternating), line icon per value, a soft halo follows the pointer */
+.about{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.trait{grid-column:span 2;position:relative;overflow:hidden;display:grid;gap:10px;align-content:start;padding:26px 28px 28px;border-radius:16px;background:var(--card);border:1px solid var(--card-border);
+  box-shadow:inset 0 1px 0 var(--glass-line);transition:border-color .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.trait.wide{grid-column:span 3}
+.trait::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(260px circle at var(--hx,50%) var(--hy,50%),color-mix(in srgb,var(--ink) 7%,transparent),transparent 70%)}
+.trait:hover{border-color:color-mix(in srgb,var(--ink) 18%,var(--card-border));transform:translateY(-2px)}
+.trait:hover::before{opacity:1}
+.trait > *{position:relative}
+.trait-ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--card-border);margin-bottom:6px}
+.trait-ic svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.trait-ic svg *{transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .3s;transform-box:fill-box;transform-origin:center}
+.trait:hover .wave{transform:translateX(1.5px) scale(1.15)}
+.trait:hover .b{transform:translateX(-1.5px)}
+.trait:hover .dots{transform:translateY(-1px)}
+.trait:hover .star{transform:rotate(18deg) scale(1.08)}
+.trait:hover .spark{transform:scale(1.4)}
+.trait h3{font-size:20px;font-weight:560}
+.trait p{font-size:15px;color:var(--text2);max-width:52ch}
+@media (max-width:760px){.about{grid-template-columns:1fr}.trait,.trait.wide{grid-column:auto}}
 @media (max-width:640px){.about{grid-template-columns:1fr}}
 
 /* Stack */
@@ -319,7 +336,7 @@ nav.dock .pill{position:absolute;z-index:0;top:4px;left:0;height:calc(100% - 8px
   .case .body{padding:20px 16px 22px}
   .case .ctx{margin-bottom:14px}.case h3{margin-bottom:16px}
   .case .vis .tags{top:12px;left:12px;right:12px}
-  .about div{padding:22px 16px}
+  .trait{padding:22px 18px 24px}
   .cv{padding:48px 0}
   .cv li{grid-template-columns:minmax(0,1fr)}
   .cv li time{grid-row:auto;grid-column:1}
@@ -545,10 +562,26 @@ nav.dock .pill{position:absolute;z-index:0;top:4px;left:0;height:calc(100% - 8px
     <section class="band" id="apropos" aria-labelledby="t-apropos">
       <h2 class="title" id="t-apropos">À propos</h2>
       <div class="about">
-        <div><h3>À l'écoute des besoins</h3><p>Je conçois à partir des besoins réels des utilisateurs, pas de suppositions.</p></div>
-        <div><h3>Collaboration</h3><p>Je travaille au plus près des équipes pour construire ensemble des solutions utiles.</p></div>
-        <div><h3>Communication</h3><p>J'explique le pourquoi de chaque choix. Avec l'équipe, je défends ce qui apporte le plus aux utilisateurs.</p></div>
-        <div><h3>Passion et curiosité</h3><p>Je teste chaque jour de nouveaux outils et méthodes, et je partage ce que j'apprends avec l'équipe.</p></div>
+        <article class="trait wide">
+          <span class="trait-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/><path class="wave" d="M21 6.5c.6 1.2.9 2.5.9 3.9"/></svg></span>
+          <h3>À l'écoute des besoins</h3>
+          <p>Je conçois à partir des besoins réels des utilisateurs, pas de suppositions.</p>
+        </article>
+        <article class="trait">
+          <span class="trait-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle class="b" cx="16.5" cy="9.5" r="2.5"/><path d="M3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/><path class="b" d="M15 14.2c2.6-.3 4.7 1.4 5.3 4.3"/></svg></span>
+          <h3>Collaboration</h3>
+          <p>Je travaille au plus près des équipes pour construire ensemble des solutions utiles.</p>
+        </article>
+        <article class="trait">
+          <span class="trait-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/><path class="dots" d="M8.5 10h.01M12 10h.01M15.5 10h.01"/></svg></span>
+          <h3>Communication</h3>
+          <p>J'explique le pourquoi de chaque choix. Avec l'équipe, je défends ce qui apporte le plus aux utilisateurs.</p>
+        </article>
+        <article class="trait wide">
+          <span class="trait-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="star" d="M12 3.5l1.9 5 5.1 1.9-5.1 1.9-1.9 5-1.9-5L5 10.4l5.1-1.9z"/><path class="spark" d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></span>
+          <h3>Passion et curiosité</h3>
+          <p>Je teste chaque jour de nouveaux outils et méthodes, et je partage ce que j'apprends avec l'équipe.</p>
+        </article>
       </div>
     </section>
 
@@ -1210,6 +1243,9 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches && !reduce){
   addEventListener("scroll",()=>{ if(mine){ mine=false; return; } if(!raf) target=cur=scrollY; },{passive:true});
   ["keydown","mousedown","hashchange"].forEach(t=>addEventListener(t,()=>{ if(raf) stop(); }));
 }
+
+/* About cards: halo follows the pointer */
+document.querySelectorAll(".trait").forEach(c=>c.addEventListener("pointermove",e=>{ const r=c.getBoundingClientRect(); c.style.setProperty("--hx",(e.clientX-r.left)+"px"); c.style.setProperty("--hy",(e.clientY-r.top)+"px"); }));
 
 renderHome(); route();
 </script>
