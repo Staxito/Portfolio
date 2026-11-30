@@ -644,7 +644,7 @@ const PROJECTS = [
       {h:"Côté administration"},
       {p:"J'ai traduit l'epic, 9 tickets de l'authentification au simulateur, en brief design : rôles, arborescence, écrans par ticket et questions ouvertes."},
       {p:"J'ai ensuite confronté chaque maquette aux écrans déjà développés, pour rester au plus près de la réalité technique."},
-      {shot:"Visuel à ajouter : l'arborescence de l'administration par rôle (Admin, Marketing, Support)."}
+      {img:"adm_roles", cap:"La navigation de l'administration selon le rôle : Admin, Marketing, Support."}
     ]},
     solution:{lead:"Deux vues, un même design system : le portail pour les dirigeants, l'administration pour l'équipe interne.", blocks:[
       {h:"Côté client : le portail"},
@@ -655,11 +655,11 @@ const PROJECTS = [
       {img:"hub_msg2", cap:"La messagerie du prototype : une ligne directe entre le dirigeant et ses experts."},
       {h:"Côté administration : le back-office"},
       {items:[["Une navigation par rôle","Chaque rôle ne voit que ses rubriques : les contenus pour le Marketing, les comptes clients pour le Support."],["Publier et programmer","À la Une, actualités, parcours, expertises et médias, avec une date de publication et le choix de notifier ou non."],["Suivre un compte client","Une recherche par nom, entreprise, e-mail ou identifiant HubSpot, la fiche du compte et les alertes à traiter."],["Faire des démos sans données réelles","Un simulateur reproduit les événements HubSpot sur des données fictives. Une prévisualisation montre le portail à une date future."]]},
-      {shot:"Visuel à ajouter : la liste À la Une ou Actualités, avec la programmation et le choix de notifier."},
-      {shot:"Visuel à ajouter : les comptes clients, recherche et alertes à traiter."},
-      {shot:"Visuel à ajouter : le simulateur et la prévisualisation à une date future."},
+      {img:"adm_alaune", cap:"À la Une : l'ordre d'affichage, la période de publication, le statut et la notification de chaque contenu."},
+      {img:"adm_comptes", cap:"Comptes clients : une recherche par nom, entreprise, e-mail ou identifiant HubSpot, et les alertes à traiter dans un onglet à part."},
+      {img:"adm_simu", cap:"Le simulateur : chaque carte reproduit un événement HubSpot sur un contact fictif de la démonstration."},
       {p:"Chaque action sensible ouvre une confirmation qui annonce ses effets : dépublier une actualité, suspendre un compte, demander aux clients d'accepter à nouveau les CGU."},
-      {shot:"Visuel à ajouter : une modale de confirmation, par exemple la nouvelle version des CGU avec réacceptation."},
+      {img:"adm_cgu", cap:"Nouvelle version des CGU : quand la réacceptation est demandée, l'alerte explique ce que les clients vont voir."},
       {h:"Design system et suivi du développement"},
       {p:"J'ai décliné la marque existante en un langage UI cohérent. Le design system a été construit en amont avec les développeurs front : le portail et l'administration partagent les mêmes composants et les mêmes tokens."},
       {link:["Voir l'étude de cas du design system","#projet-2"]}
@@ -671,7 +671,7 @@ const PROJECTS = [
         ["Séparer la vision de la V1","Le prototype portait la messagerie et l'assistant IA. La V1 se concentre sur l'essentiel : les accès aux outils, les interlocuteurs et les rendez-vous. Le prototype reste la référence pour la suite."],
         ["Annoncer les conséquences avant d'agir","Dans l'administration, une erreur touche tous les clients. Chaque confirmation dit qui sera notifié, qui perdra l'accès et ce qui reste en vigueur."]]},
       {img:"hub_cfc", cap:"CF Compagnon s'ouvre depuis le dashboard et oriente vers la bonne expertise."},
-      {shot:"Visuel à ajouter : deux modales de l'administration côte à côte, avant et après réacceptation des CGU."},
+      {img:"adm_cgu_ba", cap:"La même modale, sans puis avec réacceptation : l'alerte passe d'une information à un avertissement sur l'impact client."},
       {video:"media/cf-compagnon.mp4", poster:"cfc_poster", narrow:true, cap:"La démo codée avec Claude Code : questions suggérées, conseil pratique et mise en relation avec un expert."}
     ]},
     resultats:{lead:"Un prototype client validé par les experts métiers, et une administration prête à développer pour trois rôles.", blocks:[
