@@ -346,9 +346,6 @@ nav.dock .pill{position:absolute;z-index:0;top:4px;left:0;height:calc(100% - 8px
 .back:hover{transform:none}
 .back span{display:inline-block;transition:transform .25s}
 .back:hover span{transform:translateX(-4px)}
-.next a b{transition:transform .25s}
-.next a:first-child:hover b{transform:translateX(-3px)}
-.next a:last-child:hover b{transform:translateX(3px)}
 .rail li a i{transition:background .2s,color .2s,transform .3s cubic-bezier(.3,1.6,.5,1)}
 .rail li.on a i{transform:scale(1.08)}
 .step .lead,.step .shot{transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1)}
@@ -492,13 +489,14 @@ nav.dock .pill{position:absolute;z-index:0;top:4px;left:0;height:calc(100% - 8px
 .layer.base > i{background:var(--chip);color:var(--muted)}
 .layer.base > div{background:transparent;box-shadow:none;border:1px dashed var(--dash)}
 @media (max-width:700px){.items,.users,.kpis{grid-template-columns:1fr}.compare{grid-template-columns:1fr}.compare .vs{justify-self:center;transform:rotate(90deg)}}
-.next{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.next a{background:var(--card);border-radius:12px;padding:18px 20px;text-decoration:none;display:grid;gap:4px;min-width:0}
+.next{margin-top:24px;display:flex;justify-content:space-between;gap:12px}
+.next a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--card-border);background:var(--card);text-decoration:none;font:500 15px/1 var(--f-display);white-space:nowrap}
+.next a svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.next a:first-child:hover svg{transform:translateX(-3px)}
+.next a:last-child:hover svg{transform:translateX(3px)}
 .next a:hover{background:var(--chip)}
-.next a span{color:var(--muted);font-size:14px}
-.next a b{font:600 17px/1.3 var(--f-display);letter-spacing:-.015em}
-.next a:last-child{text-align:right}
-@media (max-width:600px){.next{grid-template-columns:1fr}.next a:last-child{text-align:left}}
+.next a:first-child{padding-left:12px}
+.next a:last-child{padding-right:12px}
 </style>
 
 <div class="bg" aria-hidden="true"></div>
@@ -613,7 +611,6 @@ nav.dock .pill{position:absolute;z-index:0;top:4px;left:0;height:calc(100% - 8px
     <a class="cv-thumb" href="media/CV_Antoine_Saint-Amaux.pdf" target="_blank" rel="noopener" aria-label="Ouvrir le CV en PDF dans un nouvel onglet"><img id="cv-preview" alt="Aperçu du CV d'Antoine Saint-Amaux"><span>Ouvrir le CV</span></a>
     <div class="modal-body">
       <h2 id="contact-title">On fait connaissance ?</h2>
-      <p>Mon CV est juste là. Je cherche mon prochain poste de product designer : un e-mail ou un message sur LinkedIn suffit pour lancer la discussion.</p>
       <div class="mail"><span>antoine.stax@gmail.com</span><button type="button" id="copy-mail">Copier</button></div>
       <div class="modal-actions">
         <a class="btn primary" href="mailto:antoine.stax@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>M'écrire un e-mail</a>
@@ -1024,8 +1021,8 @@ function renderStudy(p){
             ${stepBody(p,s)}
           </section>`).join("")}
         <div class="next">
-          <a href="#${prev.id}"><span>Projet précédent</span><b>${prev.title}</b></a>
-          <a href="#${next.id}"><span>Projet suivant</span><b>${next.title}</b></a>
+          <a href="#${prev.id}" aria-label="Projet précédent : ${prev.title}" title="${prev.title}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Projet précédent</a>
+          <a href="#${next.id}" aria-label="Projet suivant : ${next.title}" title="${next.title}">Projet suivant<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
         </div>
       </article>
     </div>`;
