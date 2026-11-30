@@ -53,6 +53,16 @@
 :root.in-study .bg{display:none}
 /* In a case study, the step rail / step bar is the navigation: hide the global nav */
 :root.in-study nav.dock{display:none}
+:root.in-study .actions{grid-column:3}
+/* Floating back button in case studies, bottom-left, shown once the top back link has scrolled away */
+.float-back{position:fixed;z-index:25;left:max(16px, env(safe-area-inset-left, 0px));bottom:calc(16px + env(safe-area-inset-bottom, 0px));
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 12px;border-radius:99px;text-decoration:none;font:500 15px/1 var(--f-display);color:var(--ink);
+  background:color-mix(in srgb,var(--study-bg) 86%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--card-border);box-shadow:0 10px 30px -12px var(--shadow);
+  opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1),background .2s}
+.float-back.show{opacity:1;transform:none;pointer-events:auto}
+.float-back:hover{background:var(--chip)}
+.float-back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.float-back:hover svg{transform:translateX(-3px)}
 /* One typographic rhythm for every text size: tracking -0.04em, leading 1.4 */
 *,*::before,*::after{letter-spacing:-.04em!important;line-height:1.4!important}
 html{scroll-behavior:smooth}
@@ -595,6 +605,7 @@ nav.dock .pill{position:absolute;z-index:0;top:4px;left:0;height:calc(100% - 8px
 </div>
 
 <div id="study" class="frame" hidden></div>
+<a class="float-back" id="float-back" href="#projets" aria-label="Retour" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Retour</span></a>
 
 <dialog class="modal" id="contact-modal" aria-labelledby="contact-title">
   <button class="modal-x" type="button" data-close aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -1068,7 +1079,9 @@ function route(){
   document.documentElement.classList.toggle("in-study",!!p);
   if(p){
     if(from!=="study") lastList=from;
-    renderStudy(p); show("study"); current=-1; jump(0);
+    renderStudy(p); show("study");
+    { const fb=document.getElementById("float-back"); fb.href=lastList==="all"?"#tous-les-projets":"#projets";
+      fb.setAttribute("aria-label",lastList==="all"?"Retour à tous les projets":"Retour à l'accueil"); } current=-1; jump(0);
     V.study.classList.remove("enter"); void V.study.offsetWidth; V.study.classList.add("enter");
     track(); document.title=p.company+" · Antoine Saint-Amaux";
   } else if(isAll){
@@ -1148,6 +1161,9 @@ function onScroll(){
     if(innerHeight+scrollY>=document.documentElement.scrollHeight-4) key="contact";
     if(key!==navKey) setNav(key);
   }
+  { const fb=document.getElementById("float-back"), back=document.querySelector("#study:not([hidden]) .back");
+    const on=!!back && back.getBoundingClientRect().bottom<0;
+    fb.classList.toggle("show",on); fb.tabIndex=on?0:-1; }
   document.querySelectorAll(".step:not(.seen)").forEach(st=>{ if(st.getBoundingClientRect().top<innerHeight*.8) st.classList.add("seen"); });
 }
 addEventListener("scroll",()=>requestAnimationFrame(onScroll),{passive:true});
