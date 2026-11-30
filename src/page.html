@@ -605,62 +605,79 @@ const STEPS = [
 const TODO = '<em class="todo">à renseigner</em>';
 const PROJECTS = [
   {id:"projet-1", tint:"#B9C9CB", tintD:"#22302F", vis:"phone", img:"p1", heroImg:"hub_hero",
-   company:"Groupe CF", sector:"Fintech", years:"2026", role:"Founding designer", platform:"Desktop & mobile",
-   period:"Févr. – juin 2026", team:"Designer, 10 devs, équipe engineering, experts métiers",
-   tags:["Product design","B2C","IA","Design system"],
-   title:"Réunir 7 expertises métiers dans un portail unique, pour faciliter les échanges et maximiser l'adoption",
-   subtitle:"Plateforme de pilotage pour dirigeants, qui réunit les 7 expertises du Groupe CF dans une seule interface.",
-   enjeu:"Rendre les 7 expertises du groupe accessibles aux dirigeants depuis un seul portail.",
-   demarche:"Entretiens avec les experts métiers, puis prototype codé avec Claude Code.",
-   livre:"Des parcours et un design system validés, un prototype approuvé par les experts.",
+   company:"Groupe CF", sector:"Fintech", years:"2026", role:"Founding designer", platform:"Portail desktop & mobile, back-office web",
+   period:"Févr. – nov. 2026", team:"Designer, PO, 10 devs, équipe engineering, experts métiers",
+   tags:["Product design","B2B","Back-office","IA","Design system"],
+   title:"Réunir 7 expertises dans un portail client, et rendre l'équipe interne autonome pour le faire vivre",
+   subtitle:"Le portail des dirigeants clients du Groupe CF, et l'administration qui le pilote : contenus, comptes clients et démonstrations.",
+   enjeu:"Donner aux dirigeants un point d'entrée unique vers le groupe, et à l'équipe interne les outils pour le gérer sans l'IT.",
+   demarche:"Entretiens avec les experts métiers, prototype codé avec Claude Code, puis maquettes de l'administration sur le design system.",
+   livre:"Un prototype client validé par les experts, et une administration maquettée pour 3 rôles internes.",
    steps:{
-    contexte:{lead:"Le Groupe CF ouvre son outil historique, pensé pour la comptabilité, à ses sept expertises.", blocks:[
+    contexte:{lead:"Le Groupe CF ouvre son outil historique, pensé pour la comptabilité, à toutes ses expertises.", blocks:[
       {h:"L'entreprise"},
-      {p:"Le Groupe CF réunit sept expertises de conseil au service de dirigeants d'entreprise : comptabilité, gestion privée, RSE, RH, juridique, conseil et corporate finance."},
-      {p:"Son outil historique était purement comptable. Avec la réforme de la facture électronique, le groupe a délégué cette partie à Pennylane et s'est recentré sur les besoins globaux de ses clients. Fin 2025, il a décidé d'ouvrir son outil à toutes ses expertises."},
+      {p:"Le Groupe CF réunit sept expertises au service des dirigeants d'entreprise : comptabilité, gestion privée, RSE, RH, juridique, conseil et corporate finance."},
+      {p:"Son outil historique était purement comptable. Avec la réforme de la facturation électronique, le groupe a confié la comptabilité à Pennylane et s'est recentré sur les besoins globaux de ses clients. Fin 2025, il décide d'ouvrir son portail à toutes ses expertises."},
       {h:"L'état initial"},
-      {p:"Pour un client, joindre une autre expertise que la comptabilité était compliqué. Seule la comptabilité avait un outil dédié : les six autres expertises n'avaient aucun espace. L'IA et HubSpot étaient en place côté technique, mais rien n'unifiait l'expérience côté client."}
+      {p:"Côté client, seule la comptabilité avait un outil : les autres expertises n'avaient aucun espace. Côté groupe, HubSpot centralisait déjà les données clients, mais publier un contenu ou suivre un compte client passait par l'IT."},
+      {h:"Mon rôle"},
+      {p:"J'ai conçu les deux faces du produit : le portail des dirigeants, puis l'administration qui le pilote."}
     ]},
-    probleme:{lead:"Faire cohabiter sept métiers très différents dans un seul produit, simple pour chaque client.", blocks:[
-      {p:"Le groupe voulait restructurer son offre. Trois contraintes cadraient le travail :"},
+    probleme:{lead:"Un seul produit pour sept métiers côté client, et une équipe interne qui dépendait de l'IT pour le faire vivre.", blocks:[
+      {p:"Trois contraintes cadraient le travail :"},
       {list:["Un accès restreint aux clients.","Pas de recherche utilisateur classique possible.","Sept métiers très différents : la comptabilité et le juridique n'ont ni les mêmes données ni les mêmes usages que la RSE ou les RH."]},
       {compare:{
-        left:{t:"Ce qui existait", items:[["HubSpot","Les données clients et métiers étaient centralisées."],["Les e-mails","Pour communiquer, mais clients et collaborateurs s'y retrouvaient difficilement."],["Les données métiers","7 expertises complémentaires : comptabilité, conseil, corporate finance, RH, gestion privée, RSE, juridique."]]},
-        right:{t:"Ce que vivaient les clients", items:[["Des échanges lents","Un fil de conversation se perdait facilement dans les e-mails."],["Aucune orientation","Le groupe avait les données, sans s'en servir pour orienter le client."],["Des mises en relation compliquées","Pour passer d'un expert à l'autre, tout se faisait par e-mail, à la main."]]}}},
-      {flow:{t:"Le parcours d'un client pour solliciter une autre expertise, avant la refonte", steps:[["Gestion des opérations","La fonctionnalité principale de l'outil."],["Une question hors compta","Sur la gestion privée, le conseil ou une autre expertise."],["Une demande par e-mail","Des échanges dispersés avec le responsable du dossier.",1],["Un risque de perte d'informations","Un suivi des e-mails fastidieux pour le chef d'entreprise.",1]]}},
+        left:{t:"Côté client", items:[["Une seule expertise outillée","Hors comptabilité, aucun espace dédié."],["Des échanges par e-mail","Le fil se perdait, et chaque mise en relation se faisait à la main."],["Aucune orientation","Le groupe avait les données HubSpot, sans s'en servir pour orienter le client."]]},
+        right:{t:"Côté équipe interne", items:[["Des contenus bloqués","Publier une actualité ou une mise en avant demandait l'intervention de l'IT."],["Un support sans outil","Rien pour suivre un compte client : invitation, suspension, synchronisation avec HubSpot."],["Des démos délicates","Montrer le portail sans exposer de données réelles demandait un environnement dédié."]]}}},
+      {flow:{t:"Le parcours d'un client pour solliciter une autre expertise, avant le portail", steps:[["Gestion des opérations","La fonctionnalité principale de l'outil."],["Une question hors compta","Sur la gestion privée, le conseil ou une autre expertise."],["Une demande par e-mail","Des échanges dispersés avec le responsable du dossier.",1],["Un risque de perte d'informations","Un suivi des e-mails fastidieux pour le chef d'entreprise.",1]]}},
       {h:"Objectifs"},
-      {items:[["Centraliser les 7 expertises","Remplacer des outils éclatés par un portail commun aux dirigeants et aux collaborateurs."],["Transformer la donnée client en accompagnement","Un moteur de conversion qui s'appuie sur le CRM (HubSpot) pour proposer la bonne expertise au bon moment."],["Ouvrir une ligne directe avec les experts","Une messagerie qui relie le dirigeant à ses experts, épaulée par un assistant IA."],["Convaincre vite les parties prenantes","Un MVP capable d'incarner la vision avant tout développement lourd."]]}
+      {items:[["Centraliser les expertises","Un portail unique, point d'entrée vers les outils, les interlocuteurs CF et les rendez-vous."],["Orienter vers la bonne expertise","S'appuyer sur HubSpot pour faire découvrir les expertises complémentaires."],["Rendre l'équipe interne autonome","Le Marketing publie, le Support suit les comptes clients, sans passer par l'IT."],["Convaincre vite les parties prenantes","Un prototype capable d'incarner la vision avant tout développement lourd."]]}
     ]},
-    utilisateurs:{lead:"Deux cibles : les clients dirigeants, traités en priorité, et les collaborateurs CF.", blocks:[
-      {users:[["Clients dirigeants","Ils veulent suivre leurs chiffres et échanger avec leurs experts.",true],["Collaborateurs CF","Ils veulent voir leurs clients et leurs échanges en un coup d'œil.",false]]}
+    utilisateurs:{lead:"Deux vues : les dirigeants côté client, trois rôles internes côté administration.", blocks:[
+      {users:[["Clients dirigeants","Accéder à leurs outils, joindre leurs interlocuteurs CF et consulter leurs rendez-vous.",true],["Marketing","Publier et programmer les contenus du portail, et choisir quand notifier les clients.",true],["Support et administrateurs","Le Support retrouve un compte et agit dessus. Les administrateurs gèrent les accès internes et le journal.",true],["Collaborateurs CF","Voir leurs clients et leurs échanges en un coup d'œil.",false]]}
     ]},
-    exploration:{lead:"Comprendre l'avenir des métiers avant de dessiner, puis construire l'architecture du portail.", blocks:[
+    exploration:{lead:"Comprendre l'avenir des métiers avant de dessiner, puis cadrer chaque vue avec son cahier des charges.", blocks:[
+      {h:"Côté client"},
       {p:"Faute d'accès direct aux clients, j'ai interviewé les experts métiers avec ma PO. Objectif : comprendre comment ils voient l'avenir de leur métier et de leur rôle auprès des clients."},
-      {p:"La navigation du portail s'articule autour des deux besoins communs à toutes les expertises : piloter ses chiffres et joindre son expert."},
-      {img:"hub_board", cap:"Les attentes exprimées par chaque expertise, regroupées pour construire l'architecture du portail."}
+      {p:"Le prototype s'articule autour des deux besoins communs à toutes les expertises : piloter son activité et joindre son expert."},
+      {img:"hub_board", cap:"Les attentes exprimées par chaque expertise, regroupées pour construire l'architecture du portail."},
+      {h:"Côté administration"},
+      {p:"J'ai traduit l'epic, 9 tickets de l'authentification au simulateur, en brief design : rôles, arborescence, écrans par ticket et questions ouvertes."},
+      {p:"J'ai ensuite confronté chaque maquette aux écrans déjà développés, pour rester au plus près de la réalité technique."},
+      {shot:"Visuel à ajouter : l'arborescence de l'administration par rôle (Admin, Marketing, Support)."}
     ]},
-    solution:{lead:"Un socle d'interface unique pour sept métiers, décliné de la marque existante.", blocks:[
-      {items:[["Walkthrough d'accueil","Rassure l'utilisateur et l'accompagne jusqu'à sa première connexion."],["Dashboard","Il réunit ses outils et ses chiffres clés pour suivre la santé de son entreprise."],["CF Compagnon","L'assistant IA du groupe répond aux questions simples sans mobiliser les experts."],["Messagerie","Une ligne directe entre le dirigeant et ses experts."]]},
+    solution:{lead:"Deux vues, un même design system : le portail pour les dirigeants, l'administration pour l'équipe interne.", blocks:[
+      {h:"Côté client : le portail"},
+      {items:[["Walkthrough d'accueil","Rassure l'utilisateur et l'accompagne jusqu'à sa première connexion."],["Dashboard","Ses outils métiers, ses interlocuteurs CF et ses rendez-vous au même endroit."],["Prendre RDV avec un expert","Chaque expertise ouvre l'agenda de son métier, pour faire découvrir les offres complémentaires."],["CF Compagnon et messagerie","L'assistant IA et la ligne directe avec les experts, explorés dans le prototype."]]},
       {img:"hub_walk", cap:"Le walkthrough d'accueil sur mobile : un portail multi-expertises, la collaboration avec ses experts, le pilotage de son activité."},
       {img:"hub_mobile", cap:"L'app mobile : connexion, walkthrough, dashboard, comptabilité, messagerie et menu."},
+      {img:"hub_dash2", cap:"Le dashboard sur desktop et mobile : modules métiers, contacts favoris et repères clés."},
+      {img:"hub_msg2", cap:"La messagerie du prototype : une ligne directe entre le dirigeant et ses experts."},
+      {h:"Côté administration : le back-office"},
+      {items:[["Une navigation par rôle","Chaque rôle ne voit que ses rubriques : les contenus pour le Marketing, les comptes clients pour le Support."],["Publier et programmer","À la Une, actualités, parcours, expertises et médias, avec une date de publication et le choix de notifier ou non."],["Suivre un compte client","Une recherche par nom, entreprise, e-mail ou identifiant HubSpot, la fiche du compte et les alertes à traiter."],["Faire des démos sans données réelles","Un simulateur reproduit les événements HubSpot sur des données fictives. Une prévisualisation montre le portail à une date future."]]},
+      {shot:"Visuel à ajouter : la liste À la Une ou Actualités, avec la programmation et le choix de notifier."},
+      {shot:"Visuel à ajouter : les comptes clients, recherche et alertes à traiter."},
+      {shot:"Visuel à ajouter : le simulateur et la prévisualisation à une date future."},
+      {p:"Chaque action sensible ouvre une confirmation qui annonce ses effets : dépublier une actualité, suspendre un compte, demander aux clients d'accepter à nouveau les CGU."},
+      {shot:"Visuel à ajouter : une modale de confirmation, par exemple la nouvelle version des CGU avec réacceptation."},
       {h:"Design system et suivi du développement"},
-      {p:"J'ai décliné la marque existante en un langage UI cohérent. Le design system a été construit en amont avec les développeurs front, pour garantir la cohérence graphique jusqu'en production."},
-      {link:["Voir l'étude de cas du design system","#projet-2"]},
-      {img:"hub_dash2", cap:"Le dashboard sur desktop et mobile : modules métiers, contacts favoris et chiffres clés."},
-      {img:"hub_msg2", cap:"La messagerie sur desktop et mobile : une ligne directe entre le dirigeant et ses experts."}
+      {p:"J'ai décliné la marque existante en un langage UI cohérent. Le design system a été construit en amont avec les développeurs front : le portail et l'administration partagent les mêmes composants et les mêmes tokens."},
+      {link:["Voir l'étude de cas du design system","#projet-2"]}
     ]},
-    decisions:{lead:"Trois arbitrages ont façonné le portail.", blocks:[
+    decisions:{lead:"Quatre arbitrages ont façonné le produit.", blocks:[
       {decisions:[
-        ["Le desktop pour piloter, le mobile pour joindre son expert","Chaque support porte l'usage qu'il sert le mieux : suivre ses chiffres sur ordinateur, échanger avec son expert sur téléphone."],
-        ["Les dirigeants d'abord","Le MVP se concentre sur les clients dirigeants. La vision collaborateur n'est pas encore traitée."],
-        ["Prototyper CF Compagnon avec Claude Code","J'ai codé une démo moi-même pour avancer sans attendre les développeurs, mobilisés sur d'autres sujets. Elle a convaincu les parties prenantes de la pertinence de la fonctionnalité et permis d'itérer plus vite."]]},
+        ["Le desktop pour piloter, le mobile pour joindre son expert","Chaque support porte l'usage qu'il sert le mieux : suivre son activité sur ordinateur, échanger avec son expert sur téléphone."],
+        ["Prototyper CF Compagnon avec Claude Code","J'ai codé une démo moi-même pour avancer sans attendre les développeurs, mobilisés sur d'autres sujets. Elle a convaincu les parties prenantes et permis d'itérer plus vite."],
+        ["Séparer la vision de la V1","Le prototype portait la messagerie et l'assistant IA. La V1 se concentre sur l'essentiel : les accès aux outils, les interlocuteurs et les rendez-vous. Le prototype reste la référence pour la suite."],
+        ["Annoncer les conséquences avant d'agir","Dans l'administration, une erreur touche tous les clients. Chaque confirmation dit qui sera notifié, qui perdra l'accès et ce qui reste en vigueur."]]},
       {img:"hub_cfc", cap:"CF Compagnon s'ouvre depuis le dashboard et oriente vers la bonne expertise."},
+      {shot:"Visuel à ajouter : deux modales de l'administration côte à côte, avant et après réacceptation des CGU."},
       {video:"media/cf-compagnon.mp4", poster:"cfc_poster", narrow:true, cap:"La démo codée avec Claude Code : questions suggérées, conseil pratique et mise en relation avec un expert."}
     ]},
-    resultats:{lead:"Un prototype validé par les experts métiers, et une couverture qui passe d'une à sept expertises.", blocks:[
-      {stats:[["1 → 7","expertises couvertes par le portail"],["Validé","le prototype, par les experts métiers"],["Prêts","le design system et les parcours"]]},
-      {p:"La prochaine étape est le développement, puis la mise en production. Il est trop tôt pour présenter des KPI : le résultat concret, c'est un socle prêt à construire."}
-    ], takeaway:"Ce projet m'a appris à décider sous forte incertitude, en transformant la connaissance des experts en hypothèses produit. Avec plus de temps, je confronterais ces hypothèses aux clients eux-mêmes. Et je suivrais des métriques dès la mise en production."}
+    resultats:{lead:"Un prototype client validé par les experts métiers, et une administration prête à développer pour trois rôles.", blocks:[
+      {stats:[["1 → 7","expertises couvertes par le portail"],["9","tickets d'administration maquettés"],["3","rôles internes, chacun avec sa navigation"]]},
+      {p:"La prochaine étape est le développement, puis la mise en production. Il est trop tôt pour présenter des KPI : le résultat concret, c'est un socle prêt à construire des deux côtés."}
+    ], takeaway:"Ce projet m'a appris à décider sous forte incertitude, en transformant la connaissance des experts en hypothèses produit. Concevoir l'administration m'a aussi appris qu'un back-office est un produit à part entière : chaque écran doit dire ce qu'une action change pour les clients. Avec plus de temps, je confronterais ces hypothèses aux clients eux-mêmes, et je suivrais des métriques dès la mise en production."}
    }},
   {id:"projet-2", tint:"#F3F4F7", tintD:"#1F1F27", vis:"system", img:"ds_hero", fit:"contain",
    company:"Groupe CF", sector:"Fintech", years:"2026", role:"Founding designer", platform:"Figma & Storybook",
