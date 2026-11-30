@@ -924,7 +924,7 @@ const card = p=>`
 function renderHome(){
   document.getElementById("cases").innerHTML = PROJECTS.slice(0,3).map(card).join("");
   document.getElementById("cases-all").innerHTML = PROJECTS.map(card).join("");
-  document.getElementById("stack").innerHTML = (ASSETS.tools||[]).map((src,i)=>{ const n=["Outil","Claude","Cursor","Figma","Notion","Slack"][i]; return `<span class="tool" data-name="${n}"><img src="${src}" alt="${n}"></span>`; }).join("");
+  document.getElementById("stack").innerHTML = (ASSETS.tools||[]).map((src,i)=>{ const n=["MCP","Claude","Cursor","Figma","Notion","Slack"][i]; return `<span class="tool" data-name="${n}"><img src="${src}" alt="${n}"></span>`; }).join("");
   if (ASSETS.avatar) document.getElementById("avatar").src = ASSETS.avatar;
   document.getElementById("covers").innerHTML = (ASSETS.covers||[]).map(src=>`<div><img src="${src}" alt="Visuel du collectif trfcjm"></div>`).join("");
 }
