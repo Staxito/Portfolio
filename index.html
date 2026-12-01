@@ -699,7 +699,7 @@ const PROJECTS = [
       {items:[["Centraliser les expertises","Un portail unique, point d'entrée vers les outils, les interlocuteurs CF et les rendez-vous."],["Orienter vers la bonne expertise","S'appuyer sur HubSpot pour faire découvrir les expertises complémentaires."],["Rendre l'équipe interne autonome","Le Marketing publie, le Support suit les comptes clients, sans passer par l'IT."],["Convaincre vite les parties prenantes","Un prototype capable d'incarner la vision avant tout développement lourd."]]}
     ]},
     utilisateurs:{lead:"Deux vues : les dirigeants côté client, trois rôles internes côté administration.", blocks:[
-      {users:[["Clients dirigeants","Accéder à leurs outils, joindre leurs interlocuteurs CF et consulter leurs rendez-vous.",true],["Marketing","Publier et programmer les contenus du portail, et choisir quand notifier les clients.",true],["Support et administrateurs","Le Support retrouve un compte et agit dessus. Les administrateurs gèrent les accès internes et le journal.",true],["Collaborateurs CF","Voir leurs clients et leurs échanges en un coup d'œil.",false]]}
+      {users:[["Clients dirigeants","Accéder à leurs outils, joindre leurs interlocuteurs CF et consulter leurs rendez-vous.","Portail desktop et mobile"],["Marketing","Publier et programmer les contenus du portail, et choisir quand notifier les clients.","Administration : contenus"],["Support et administrateurs","Le Support retrouve un compte et agit dessus. Les administrateurs gèrent les accès internes et le journal.","Administration : comptes et accès"],["Collaborateurs CF","Voir leurs clients et leurs échanges en un coup d'œil.","Hors périmètre de la V1",true]]}
     ]},
     exploration:{lead:"Comprendre l'avenir des métiers avant de dessiner, puis cadrer chaque vue avec son cahier des charges.", blocks:[
       {h:"Côté client"},
@@ -766,7 +766,7 @@ const PROJECTS = [
       {items:[["Porter toutes les marques avec une seule librairie","Un kit de prototypage qui facilite le développement et garantit continuité et cohérence."],["Réduire la dette design et technique","Une base de travail saine pour l'équipe produit."],["Aligner design et développement","Des design tokens qui gèrent les modes clair / sombre et les marques."]]}
     ]},
     utilisateurs:{lead:"Les utilisateurs du design system, c'est l'équipe produit elle-même.", blocks:[
-      {users:[["Développeurs front","Ils construisent les écrans à partir des composants et des tokens documentés dans Storybook.",true],["Designers de la guild UI/UX","Ils conçoivent dans Figma avec la même source de vérité que le code.",true]]}
+      {users:[["Développeurs front","Ils construisent les écrans à partir des composants et des tokens documentés dans Storybook.","Storybook"],["Designers de la guild UI/UX","Ils conçoivent dans Figma avec la même source de vérité que le code.","Figma"]]}
     ]},
     exploration:{lead:"Remplacer l'accumulation de valeurs en dur par une architecture de tokens.", blocks:[
       {p:"J'ai pris l'initiative de proposer une architecture de tokens, documentée dans Storybook. Seul Product / Brand designer sur ce socle, je l'ai conçue et j'ai piloté son intégration au sein de la guild UI/UX, avec 2 développeurs chargés de la mise en production."},
@@ -816,7 +816,7 @@ const PROJECTS = [
       {items:[["Faire gagner du temps aux clients","Faciliter la catégorisation des opérations bancaires, jusque-là entièrement manuelle."],["Faire gagner du temps aux équipes métiers","Permettre aux experts comptables de se concentrer sur le contrôle."]]}
     ]},
     utilisateurs:{lead:"Deux publics gagnent du temps : les clients et les experts comptables du groupe.", blocks:[
-      {users:[["Chefs d'entreprise, indépendants et TPE","Ils affectent leurs opérations chaque mois et veulent y passer le moins de temps possible.",true],["Experts comptables du groupe","Ils veulent se concentrer sur le contrôle plutôt que sur la saisie.",true]]}
+      {users:[["Chefs d'entreprise, indépendants et TPE","Ils affectent leurs opérations chaque mois et veulent y passer le moins de temps possible.","Valident les suggestions"],["Experts comptables du groupe","Ils veulent se concentrer sur le contrôle plutôt que sur la saisie.","Contrôlent les affectations"]]}
     ]},
     exploration:{lead:"Remettre à plat une page éparpillée avant d'y ajouter la fonctionnalité phare de 2025.", blocks:[
       {p:"Cette page centrale était peu ergonomique : des filtres dispersés à plusieurs endroits, et un tableau qui laissait peu de place aux opérations. J'ai revu les deux, pour gagner en lisibilité tout en préparant la place de la pré-affectation automatique."},
@@ -870,7 +870,7 @@ const PROJECTS = [
       {items:[["Rendre la donnée accessible","Voir les détails d'un client et de son dossier en un coup d'œil."],["Accélérer la prise de décision","Traiter plus de dossiers et répondre plus vite aux bénéficiaires."],["Simplifier les outils du quotidien","Partir des besoins du support pour gagner en productivité."]]}
     ]},
     utilisateurs:{lead:"Les équipes support, qui traitent des dossiers toute la journée.", blocks:[
-      {users:[["Équipes support Consoneo","Elles gèrent, contrôlent et valident les dossiers CEE, au bureau comme en télétravail.",true]]}
+      {users:[["Équipes support Consoneo","Elles gèrent, contrôlent et valident les dossiers CEE, au bureau comme en télétravail.","Admin CEE, sur desktop"]]}
     ]},
     exploration:{lead:"Partir du terrain : entretiens et tri par cartes avec le support.", blocks:[
       {p:"Nous étions trois designers sur ce projet. J'ai pris part à tout le cycle de conception, de la recherche aux écrans finaux."},
@@ -918,7 +918,7 @@ const PROJECTS = [
       {items:[["Fluidifier la création des dossiers","Simuler l'éligibilité aux primes plus vite, directement avec le client."],["Gagner du temps sur les visites","Avancer le dossier sur place pour rendre chaque visite plus efficace."]]}
     ]},
     utilisateurs:{lead:"Les installateurs de pompes à chaleur, sur le chantier, face à leur client.", blocks:[
-      {users:[["Installateurs de pompes à chaleur","Ils traitent leurs dossiers entre deux tâches, debout, souvent une main occupée.",true],["Clients du chantier","Ils découvrent l'offre de prime et décident du devis pendant la visite.",true]]}
+      {users:[["Installateurs de pompes à chaleur","Ils traitent leurs dossiers entre deux tâches, debout, souvent une main occupée.","App mobile, sur le chantier"],["Clients du chantier","Ils découvrent l'offre de prime et décident du devis pendant la visite.","Offre de prime et devis sur place"]]}
     ]},
     exploration:{lead:"Un installateur traite rarement un dossier d'un bloc : il avance par fenêtres disponibles.", blocks:[
       {p:"Les entretiens avec les installateurs l'ont montré : un dossier se traite par morceaux, au fil de la journée et de l'avancement du chantier."},
@@ -992,7 +992,7 @@ function block(b){
   if(b.items) return `<ul class="items">${b.items.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join("")}</ul>`;
   if(b.compare){ const col=(c,cls)=>`<div class="col ${cls}"><span class="col-t">${c.t}</span><ul>${c.items.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join("")}</ul></div>`;
     return `<div class="compare">${col(b.compare.left,"before")}<span class="vs" aria-hidden="true">→</span>${col(b.compare.right,"pain")}</div>`; }
-  if(b.users) return `<div class="users">${b.users.map(([t,d,done])=>`<div><b>${t}</b><p>${d}</p><span class="state ${done?"ok":""}">${done?"Traité dans ce projet":"Pas encore traité"}</span></div>`).join("")}</div>`;
+  if(b.users) return `<div class="users">${b.users.map(([t,d,badge,out])=>`<div><b>${t}</b><p>${d}</p><span class="state ${out?"":"ok"}">${badge}</span></div>`).join("")}</div>`;
   if(b.decisions) return `<ol class="decisions">${b.decisions.map(([t,d])=>`<li><b>${t}</b><p>${d}</p></li>`).join("")}</ol>`;
   if(b.stats) return `<div class="kpis">${b.stats.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>`;
   if(b.link) return `<a class="cta" href="${b.link[1]}">${b.link[0]} <span aria-hidden="true">→</span></a>`;
