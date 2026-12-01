@@ -266,7 +266,7 @@ footer.site .links{display:flex;gap:20px;text-transform:uppercase;letter-spacing
   transform-origin:top right;animation:cm-in .22s cubic-bezier(.2,.8,.2,1)}
 @keyframes cm-in{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
 .cm-nav{display:none;gap:4px;padding:4px 4px 8px;margin-bottom:4px;border-bottom:1px dashed var(--dash)}
-.cm-nav a{flex:1;text-align:center;min-height:40px;display:grid;place-items:center;border-radius:10px;text-decoration:none;font:500 15px/1 var(--f-display);background:var(--card)}
+.cm-nav a{flex:1;padding:0 6px;white-space:nowrap;text-align:center;min-height:40px;display:grid;place-items:center;border-radius:10px;text-decoration:none;font:500 15px/1 var(--f-display);background:var(--card)}
 .cm-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px;border-radius:12px;position:relative}
 .cm-row:hover{background:var(--card)}
 .cm-ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--card-border);background:var(--bg)}
@@ -655,6 +655,56 @@ blockquote p{font:400 clamp(19px,2vw,26px)/1.45 var(--f-display)!important;lette
   .tldr div+div{border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
 }
 @media (max-width:560px){ .cs-head{padding-inline:0} .cs-head .vis,.cs-head .vis.free img{border-radius:18px} }
+
+/* Hero breathes; no CTA */
+.hero{padding-block:clamp(120px,15vw,232px) clamp(112px,13vw,200px)}
+/* Light contact trigger */
+.cm-trigger{background:var(--card);color:var(--ink);border-color:var(--card-border)}
+.cm-trigger:hover{background:var(--chip)}
+/* Split titles (method) */
+.title.split{max-width:none;font-size:clamp(32px,4.6vw,64px)}
+.title.split span{color:var(--soft)}
+.method{list-style:none;margin:0 0 clamp(72px,9vw,128px);padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.method li{position:relative;display:grid;gap:8px;align-content:start;padding-top:36px}
+.method li::before{content:"";position:absolute;top:6px;left:0;right:calc(-1 * clamp(20px,3vw,40px));height:1px;background:var(--dash)}
+.method li:last-child::before{right:0}
+.method i{position:absolute;top:0;left:0;width:13px;height:13px;border-radius:50%;border:1.5px solid var(--soft);background:var(--bg)}
+.method small{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.method h3{font-size:clamp(20px,1.9vw,24px);font-weight:600}
+.method p{font-size:15px;color:var(--text2)}
+.squiggle{position:relative;margin:0 0 clamp(40px,5vw,64px);height:clamp(110px,13vw,160px)}
+.squiggle svg{width:100%;height:100%;overflow:visible}
+.squiggle path{fill:none;stroke:var(--soft);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s cubic-bezier(.5,0,.2,1)}
+.squiggle.drawn path{stroke-dashoffset:0}
+.sq-start,.sq-end{position:absolute;top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%}
+.sq-start{left:0;border:1.5px solid var(--soft);background:var(--bg)}
+.sq-end{right:0;background:var(--ink);box-shadow:0 0 0 5px color-mix(in srgb,var(--ink) 12%,transparent);opacity:0;transition:opacity .4s 2.2s}
+.squiggle.drawn .sq-end{opacity:1}
+.squiggle figcaption{position:absolute;left:0;right:0;bottom:-28px;display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.squiggle figcaption span:last-child{color:var(--ink);font-weight:500}
+.real-text{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:clamp(56px,6vw,80px)}
+.real-text p{font:400 clamp(18px,1.8vw,24px)/1.45 var(--f-display)!important;letter-spacing:-.02em!important;color:var(--text2)}
+.real-text p:last-child{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.squiggle path{stroke-dashoffset:0}.sq-end{opacity:1}}
+/* Logo strip */
+.logos{padding:clamp(72px,9vw,128px) 0 0}
+.logo-marquee{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.logo-track{list-style:none;margin:0;padding:0;display:flex;flex:none;align-items:center;animation:marquee 40s linear infinite reverse}
+.logo-marquee:hover .logo-track{animation-play-state:paused}
+.logo-track li{padding:0 clamp(28px,4vw,56px)}
+.logo{display:inline-flex;align-items:center;gap:10px;color:var(--muted);transition:color .2s}
+.logo:hover{color:var(--ink)}
+.lm{display:block;height:30px;width:120px;background:currentColor;-webkit-mask:var(--m) left center/contain no-repeat;mask:var(--m) left center/contain no-repeat}
+.with-word .lm{width:30px}
+.logo b{font:600 20px/1 var(--f-display);letter-spacing:-.03em!important;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.logo-track{animation:none}.logo-track[aria-hidden]{display:none}.logo-marquee{justify-content:center;-webkit-mask-image:none;mask-image:none}}
+@media (max-width:1100px){ .method{grid-template-columns:repeat(2,minmax(0,1fr))} .method li::before{right:0} }
+@media (max-width:560px){
+  .hero{padding-block:96px 88px}
+  .method{grid-template-columns:1fr}
+  .real-text{grid-template-columns:1fr}
+  .squiggle{height:90px}
+}
 </style>
 
 <div class="bg" aria-hidden="true"></div>
@@ -668,6 +718,7 @@ blockquote p{font:400 clamp(19px,2vw,26px)/1.45 var(--f-display)!important;lette
       <a href="#accueil" data-nav="accueil" class="on m-only">Accueil</a>
       <a href="#projets" data-nav="projets">Projets</a>
       <a href="#apropos" data-nav="apropos">À propos</a>
+      <a href="#methode" data-nav="methode">Méthode</a>
       <a href="#contact" data-nav="contact" data-open="contact" class="m-only">Contact</a>
     </nav>
     <div class="actions">
@@ -675,8 +726,9 @@ blockquote p{font:400 clamp(19px,2vw,26px)/1.45 var(--f-display)!important;lette
       <button class="cm-trigger" type="button" aria-expanded="false" aria-controls="cm-list"><span class="cm-long">Travaillons ensemble</span><span class="cm-short">Contact</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <div class="cm-list" id="cm-list" hidden>
         <nav class="cm-nav" aria-label="Navigation">
-          <a href="#projets">Projets</a>
+          <a href="#tous-les-projets">Projets</a>
           <a href="#apropos">À propos</a>
+          <a href="#methode">Méthode</a>
         </nav>
         <div class="cm-row">
           <span class="cm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
@@ -706,7 +758,6 @@ blockquote p{font:400 clamp(19px,2vw,26px)/1.45 var(--f-display)!important;lette
       <p class="status" style="--d:0"><i aria-hidden="true"></i>Disponible pour un nouveau poste</p>
       <h1 style="--d:1">Je <span class="rot" id="rot">conçois</span> des interfaces pour des produits innovants.</h1>
       <p class="intro" style="--d:2">Product designer chez <b>Groupe CF</b>. Depuis 5 ans, je conçois des produits web et mobile, de la recherche utilisateur au design system, et j'accélère la production avec l'IA.</p>
-      <a class="btn" href="#contact" data-open="contact" style="--d:3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Jetez un œil à mon CV</a>
     </header>
 
     <section class="figures band" aria-label="Chiffres clés">
@@ -748,6 +799,26 @@ blockquote p{font:400 clamp(19px,2vw,26px)/1.45 var(--f-display)!important;lette
       </div>
     </section>
 
+    <section class="band" id="methode" aria-labelledby="t-method">
+      <h2 class="title split" id="t-method">Ma méthode, <span>dans un monde idéal</span></h2>
+      <ol class="method">
+        <li><i aria-hidden="true"></i><small>01</small><h3>Comprendre</h3><p>J'écoute les utilisateurs et les experts métiers, j'analyse les sessions et l'existant. Objectif : savoir ce qui bloque vraiment, et ce que l'entreprise attend.</p></li>
+        <li><i aria-hidden="true"></i><small>02</small><h3>Cadrer</h3><p>Parcours, architecture, tri par cartes. Je traduis les besoins en hypothèses et en brief design, ticket par ticket, avec la PO et les développeurs.</p></li>
+        <li><i aria-hidden="true"></i><small>03</small><h3>Concevoir</h3><p>Maquettes sur le design system, tests, et quand il le faut, un prototype codé avec Claude Code pour valider avant de développer.</p></li>
+        <li><i aria-hidden="true"></i><small>04</small><h3>Mesurer, puis recommencer</h3><p>Je suis la mise en production, les chiffres et les retours, puis j'itère. La pré-affectation est ainsi passée de 86 à 97 % de précision.</p></li>
+      </ol>
+      <h2 class="title split real" id="t-real">Ma méthode, <span>dans la vraie vie</span></h2>
+      <figure class="squiggle" aria-hidden="true">
+        <svg viewBox="0 0 1200 160" preserveAspectRatio="none"><path pathLength="1" d="M8 80 C 180 80, 260 78, 330 76 C 420 70, 440 20, 400 14 C 350 8, 320 60, 360 110 C 400 150, 470 130, 520 90 C 570 50, 610 40, 620 70 C 630 110, 560 130, 545 100 C 530 70, 600 30, 700 30 C 800 30, 790 130, 840 140 C 900 150, 930 70, 970 50 C 1010 30, 1060 40, 1050 70 C 1040 90, 990 95, 1000 80 C 1010 70, 1060 72, 1192 80"/></svg>
+        <span class="sq-start"></span><span class="sq-end"></span>
+        <figcaption><span>Lancement</span><span>Livré quand même</span></figcaption>
+      </figure>
+      <div class="real-text">
+        <p>Dans la vraie vie, l'accès aux clients est restreint, les développeurs sont pris ailleurs et le périmètre bouge en cours de route. Alors j'adapte : j'interroge les experts métiers quand je ne peux pas voir les clients, je découpe le travail par lots, et je code moi-même un prototype quand il faut convaincre vite.</p>
+        <p>Ce que je ne lâche pas : partir du terrain, documenter chaque décision dans le design system et laisser le dernier mot à l'utilisateur. Vous cherchez quelqu'un qui avance vite sans sacrifier la qualité ? Parlons-en.</p>
+      </div>
+    </section>
+
     <section class="band" aria-labelledby="t-stack">
       <h2 class="title" id="t-stack">Mes outils</h2>
       <div class="stack" id="stack"></div>
@@ -769,6 +840,10 @@ blockquote p{font:400 clamp(19px,2vw,26px)/1.45 var(--f-display)!important;lette
         <li><b>LISAA, Institut supérieur des arts appliqués</b><time>2018–2021</time><small>Bachelor concepteur graphique</small></li>
       </ol></div>
       </div>
+    </section>
+
+    <section class="logos" aria-label="Entreprises avec lesquelles j'ai travaillé">
+      <div class="logo-marquee"><ul class="logo-track" id="logos"></ul><ul class="logo-track" id="logos2" aria-hidden="true"></ul></div>
     </section>
 
     <section class="band" aria-labelledby="t-quote">
@@ -1174,6 +1249,9 @@ function renderHome(){
   document.getElementById("cases-all").innerHTML = PROJECTS.map((p,i)=>card(p,i===0)).join("");
   document.getElementById("stack").innerHTML = (ASSETS.tools||[]).map((src,i)=>{ const n=["MCP","Claude","Cursor","Figma","Notion","Slack"][i]; return `<span class="tool" data-name="${n}"><img src="${src}" alt="${n}"></span>`; }).join("");
   if (ASSETS.avatar) document.getElementById("avatar").src = ASSETS.avatar;
+  { const L=[["logo_cf","Groupe CF","Groupe CF"],["logo_consoneo","Consoneo"],["logo_skezi","Skezi"],["logo_trfcjm","TRFCJM"]];
+    const li=([k,n,word])=>`<li><span class="logo${word?" with-word":""}" role="img" aria-label="${n}"><span class="lm" style="--m:url('${ASSETS[k]}')"></span>${word?`<b>${word}</b>`:""}</span></li>`;
+    const row=L.map(li).join(""); document.getElementById("logos").innerHTML=row+row; document.getElementById("logos2").innerHTML=row+row; }
   document.getElementById("covers").innerHTML = (ASSETS.covers||[]).map(src=>`<div><img src="${src}" alt="Visuel du collectif trfcjm"></div>`).join("");
 }
 
@@ -1323,7 +1401,7 @@ function route(){
     if(from!=="home" && saved.home!==null && !navIntent && (h==="projets"||h==="accueil"||!h)) jump(saved.home);
     else if(from!=="home"||!h||h==="accueil"){ const t=document.getElementById(h); jump(t&&h!=="accueil" ? t.getBoundingClientRect().top+scrollY-hh-8 : 0); }
   }
-  setNav(p||isAll ? "projets" : (["projets","apropos","contact"].includes(h) ? h : h==="cv" ? "apropos" : "accueil"));
+  setNav(p||isAll ? "projets" : (["projets","apropos","methode","contact"].includes(h) ? h : h==="cv" ? "apropos" : "accueil"));
   if(!p&&!isAll) requestAnimationFrame(onScroll);
   navIntent=false;
 }
@@ -1386,6 +1464,8 @@ function onScroll(){
     let key="accueil";
     if(top("projets").top<mid && top("projets").bottom>mid) key="projets";
     if(top("apropos").top<mid) key="apropos";
+    if(top("methode").top<mid) key="methode";
+    if(top("cv").top<mid) key="apropos";
     if(innerHeight+scrollY>=document.documentElement.scrollHeight-4) key="contact";
     if(key!==navKey) setNav(key);
   }
@@ -1456,6 +1536,11 @@ document.querySelectorAll(".trait").forEach(c=>c.addEventListener("pointermove",
     try{ await navigator.clipboard.writeText(b.dataset.copy); b.textContent="Copiée"; }catch{ b.textContent="Sélectionnez l'adresse"; }
     setTimeout(()=>b.textContent="Copier",1800); });
 }
+
+/* Method squiggle draws itself when it scrolls into view */
+{ const sq=document.querySelector(".squiggle");
+  if(sq && "IntersectionObserver" in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ sq.classList.add("drawn"); io.disconnect(); } }),{threshold:.4}); io.observe(sq); }
+  else sq?.classList.add("drawn"); }
 
 renderHome(); route();
 </script>
