@@ -884,6 +884,25 @@ html,body{overflow-x:clip}
 }
 @media (max-width:1040px){ .cases{margin-inline:0} }
 @media (max-width:560px){ .pcell{padding:14px 0} .pyear{padding-inline:0;background-image:none} }
+
+/* Project cards, harmonised: same height, same blocks in the same order (context, title, summary, 3 key figures), same visual frame */
+.pcell .case.feat{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:clamp(460px,38vw,540px)}
+.pcell .case.feat .body{display:flex;flex-direction:column;padding:clamp(24px,2.8vw,40px)}
+.pcell .case .ctx{font-size:14px;margin-bottom:12px}
+.pcell .case.feat h3{font-size:clamp(24px,2.3vw,32px);line-height:1.12!important;margin-bottom:14px;max-width:22ch}
+.pcell .case .desc{font-size:15px;line-height:1.5!important}
+.pcell .cstats{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;margin-top:auto;padding-top:20px}
+.pcell .case .desc + .cstats{margin-top:auto}
+.pcell .case .body > .desc{margin-bottom:28px}
+.pcell .cstats dt{font-size:clamp(20px,1.8vw,26px);white-space:nowrap}
+.pcell .cstats dd{font-size:13px;line-height:1.35!important}
+.pcell .case.feat .vis{margin:clamp(24px,2.8vw,40px) 0 0;min-height:0;aspect-ratio:auto;position:relative;overflow:hidden;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.pcell .case.feat .vis > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover!important;object-position:center}
+@media (max-width:900px){
+  .pcell .case.feat{grid-template-columns:1fr;min-height:0}
+  .pcell .case.feat .vis{margin:0 0 0 clamp(24px,3vw,40px);aspect-ratio:16/10}
+}
+@media (max-width:560px){ .pcell .cstats{grid-template-columns:repeat(3,minmax(0,1fr))} .pcell .case.feat .vis{margin-left:20px} }
 </style>
 
 <div class="bg" aria-hidden="true"></div>
@@ -1345,7 +1364,7 @@ const PROJECTS = [
    period:"Sept. 2023 – janv. 2024", team:"Designer, 4 devs, Product Manager",
    tags:["Product design","B2B","User research","Mobile"],
    title:"Faire du dossier CEE une démarche de chantier : devis et primes créés sur place, depuis un téléphone",
-   subtitle:"Pactab, l'app de Consoneo pour les installateurs de pompes à chaleur, était pensée pour la tablette. Nous l'avons repensée pour le téléphone, l'outil qu'ils ont déjà en poche.",
+   subtitle:"Pactab, l'app de Consoneo pour les installateurs de pompes à chaleur, repensée de la tablette pour le téléphone qu'ils ont déjà en poche.",
    enjeu:"Permettre aux installateurs d'avancer un dossier depuis le chantier.",
    demarche:"Entretiens terrain, puis adaptation du parcours de la tablette au téléphone.",
    livre:"Une app mobile en production, vendue aux installateurs de Consoneo.",
@@ -1415,8 +1434,8 @@ const facts = p => `<ul class="facts">
   <li>${ICON.livre}<span><i class="sr">Livré : </i>${p.livre}</span></li></ul>`;
 const tags = p => `<ul class="tags">${p.tags.map(t=>`<li>${t}</li>`).join("")}</ul>`;
 
-const statsOf = p => (p.steps?.resultats?.blocks||[]).find(b=>b.stats)?.stats || [];
-const card = (p,feat,withStats=feat) => { const st = withStats ? statsOf(p).slice(0,4) : [];
+const statsOf = p => (p.steps?.resultats?.blocks||[]).find(b=>b.stats)?.stats || Object.values(p.steps||{}).flatMap(st=>st.blocks||[]).find(b=>b.stats)?.stats || [];
+const card = (p,feat,withStats=feat) => { const st = withStats ? statsOf(p).slice(0,3) : [];
   return `
     <a class="case${feat?" feat":""}" href="#${p.id}" style="--tint:${p.tint};--tintD:${p.tintD}" aria-label="Lire l'étude de cas : ${p.title}">
       <div class="body">
@@ -1428,7 +1447,7 @@ const card = (p,feat,withStats=feat) => { const st = withStats ? statsOf(p).slic
       <div class="vis">${visual(p)}</div>
     </a>`; };
 function renderHome(){
-  document.getElementById("cases").innerHTML = PROJECTS.map((p,i)=>`<div class="prow"><div class="pyear"><span>${p.years.replace(/^(\d{4})–\d{2}(\d{2})$/,"$1–$2")}</span></div><div class="pcell">${card(p,true,i===0)}</div></div>`).join("");
+  document.getElementById("cases").innerHTML = PROJECTS.map((p,i)=>`<div class="prow"><div class="pyear"><span>${p.years.replace(/^(\d{4})–\d{2}(\d{2})$/,"$1–$2")}</span></div><div class="pcell">${card(p,true,true)}</div></div>`).join("");
   document.getElementById("stack").innerHTML = (ASSETS.tools||[]).map((src,i)=>{ const n=["MCP","Claude","Cursor","Figma","Notion","Slack"][i]; return `<span class="tool" data-name="${n}"><img src="${src}" alt="${n}"></span>`; }).join("");
   if (ASSETS.avatar) document.getElementById("avatar").src = ASSETS.avatar;
   { const L=[["logo_cf","Groupe CF","Groupe CF"],["logo_consoneo","Consoneo"],["logo_skezi","Skezi"],["logo_trfcjm","TRFCJM"]];
