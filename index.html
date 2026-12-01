@@ -844,7 +844,7 @@ html,body{overflow-x:clip}
 .frame::after{left:100%;border-right:1px solid var(--dash)}
 .band{border-top:0}
 /* Section title sits in its own band, ruled edge to edge */
-.band > .title,.all-head h1{position:relative;max-width:none;font-size:clamp(36px,4.8vw,60px);padding-block:clamp(10px,1.2vw,16px);margin-bottom:clamp(32px,4vw,56px)}
+.band > .title,.all-head h1{position:relative;max-width:none;font-size:clamp(36px,4.8vw,60px);padding-block:clamp(16px,1.8vw,26px);margin-bottom:clamp(32px,4vw,56px)}
 .band > .title::before,.band > .title::after,.all-head h1::before,.all-head h1::after{content:"";position:absolute;left:-100vw;right:-100vw;height:1px;background:var(--dash)}
 .band > .title::before,.all-head h1::before{top:0}
 .band > .title::after,.all-head h1::after{bottom:0}
@@ -854,11 +854,19 @@ html,body{overflow-x:clip}
 .figures{background-image:repeating-linear-gradient(-45deg,var(--hatch) 0 1px,transparent 1px 8px)}
 .figures::before,.figures::after,.logos::before{content:"";position:absolute;left:-100vw;right:-100vw;height:1px;background:var(--dash)}
 .figures::before{top:0}.figures::after{bottom:0}
-.logos{padding-top:0;margin-top:clamp(72px,9vw,128px)}
 .logos::before{top:0}
-.logo-marquee{padding-top:clamp(28px,3vw,40px)}
 .outro{background-image:repeating-linear-gradient(-45deg,var(--hatch) 0 1px,transparent 1px 8px);padding-bottom:clamp(88px,11vw,144px)}
-.band:not(.figures){padding-top:clamp(72px,9vw,128px)}
+/* Spacing rhythm: one section gap (--sec) below every block of content; titles open their section */
+:root{--sec:clamp(104px,11vw,168px);--title-gap:clamp(40px,4.6vw,72px)}
+#home .band:not(.figures){padding-top:0;padding-bottom:var(--sec)}
+#home .figures + .band,#home .logos + .band{padding-top:var(--sec)}
+#home .band:last-child{padding-bottom:var(--sec)}
+.band > .title,.all-head h1{margin-bottom:var(--title-gap)}
+.band > .title + .lede{margin:0 0 clamp(36px,4vw,56px)}
+.logos{margin-top:0;padding-block:clamp(36px,4vw,56px);background-image:repeating-linear-gradient(-45deg,var(--hatch) 0 1px,transparent 1px 8px)}
+.logos::after{content:"";position:absolute;left:-100vw;right:-100vw;height:1px;background:var(--dash);bottom:0}
+.logo-marquee{padding-top:0}
+.outro{padding-bottom:var(--sec)}
 @media (max-width:1040px){ .frame::before,.frame::after{display:none} }
 </style>
 
