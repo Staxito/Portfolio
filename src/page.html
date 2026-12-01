@@ -748,54 +748,67 @@ const PROJECTS = [
       {p:"La prochaine étape est le développement, puis la mise en production. Il est trop tôt pour présenter des KPI : le résultat concret, c'est un socle prêt à construire des deux côtés."}
     ], takeaway:"Ce projet m'a appris à décider sous forte incertitude, en transformant la connaissance des experts en hypothèses produit. Concevoir l'administration m'a aussi appris qu'un back-office est un produit à part entière : chaque écran doit dire ce qu'une action change pour les clients. Avec plus de temps, je confronterais ces hypothèses aux clients eux-mêmes, et je suivrais des métriques dès la mise en production."}
    }},
-  {id:"projet-2", tint:"#F3F4F7", tintD:"#1F1F27", vis:"system", img:"ds_hero", fit:"contain",
-   company:"Groupe CF", sector:"Fintech", years:"2026", role:"Founding designer", platform:"Figma & Storybook",
+  {id:"projet-2", tint:"#F3F4F7", tintD:"#1F1F27", vis:"system", img:"ds_hero", fit:"contain", heroImg:"ds_cover",
+   company:"Groupe CF", sector:"Fintech", years:"2026", role:"Founding designer", platform:"Figma, Storybook, Tailwind",
    period:"Févr. – juin 2026", team:"Designer solo, 3 développeurs",
    tags:["Design system","Design tokens","Multi-marque","Storybook"],
    title:"Créer un design system qui a réduit de 40 % le temps de développement",
-   subtitle:"Comment j'ai construit l'architecture des tokens pour porter 7 identités de marque dans un ensemble cohérent.",
-   enjeu:"Porter les 7 marques du groupe dans un seul produit cohérent.",
-   demarche:"Une architecture de tokens à trois niveaux, documentée dans Storybook avec les développeurs.",
+   subtitle:"Une architecture de tokens qui porte toutes les marques du Groupe CF, en clair comme en sombre, et 34 composants documentés jusqu'au code.",
+   enjeu:"Porter toutes les marques du groupe dans un seul produit cohérent.",
+   demarche:"Des fondations en 4 collections de tokens, puis 34 composants documentés avec les développeurs.",
    livre:"Une librairie unique, un mode sombre natif et la parité Figma ↔ code.",
    steps:{
-    contexte:{lead:"Sept expertises, sept identités de marque, une seule plateforme à faire tenir ensemble.", blocks:[
+    contexte:{lead:"Sept expertises, chacune avec sa marque, réunies sur une seule plateforme.", blocks:[
       {p:"Le Groupe CF réunit sept expertises au service des dirigeants d'entreprise. Fin 2025, il ouvre son outil historique, centré sur la comptabilité, à toutes ses expertises."},
-      {link:["Voir l'étude de cas HubCF","#projet-1"]},
-      {p:"Chaque expertise a sa propre identité de marque, et toutes se retrouvent sur une même plateforme. Pour rester cohérente d'une marque à l'autre, cette plateforme avait besoin d'un socle visuel partagé. C'est le rôle du design system : porter toutes les identités du groupe dans un seul produit."}
+      {p:"Chaque expertise a sa propre identité : Compagnie Fiduciaire, Audit, Avocats… Toutes se retrouvent dans le même portail. Pour qu'il reste cohérent d'une marque à l'autre, il fallait un socle commun."},
+      {link:["Voir l'étude de cas HubCF","#projet-1"]}
     ]},
-    probleme:{lead:"Chaque écran réinventait ses couleurs et ses composants : impossible de réunir les expertises dans une plateforme cohérente.", blocks:[
-      {p:"Le design system naît d'un problème rencontré sur HubCF. Au démarrage, l'interface se construisait au fil de l'eau, avec des valeurs codées en dur. À mesure que les marques s'ajoutaient, la dette technique et design explosait :"},
-      {list:["Des valeurs et des composants dupliqués.","Des écarts entre Figma et la production.","Un mode sombre impossible à déployer, malgré des demandes répétées."]},
+    probleme:{lead:"Chaque écran réinventait ses couleurs et ses composants.", blocks:[
+      {p:"Le design system naît d'un problème rencontré sur HubCF. L'interface se construisait au fil de l'eau, avec des valeurs codées en dur. À chaque nouvelle marque, la dette grossissait :"},
+      {list:["Des couleurs et des composants dupliqués d'un écran à l'autre.","Des écarts entre Figma et la production, repérés tard, en QA.","Un mode sombre impossible à déployer, malgré des demandes répétées."]},
       {h:"Objectifs"},
-      {items:[["Porter toutes les marques avec une seule librairie","Un kit de prototypage qui facilite le développement et garantit continuité et cohérence."],["Réduire la dette design et technique","Une base de travail saine pour l'équipe produit."],["Aligner design et développement","Des design tokens qui gèrent les modes clair / sombre et les marques."]]}
+      {plist:[["Une seule librairie pour toutes les marques","Changer de marque ne doit jamais demander de dupliquer un composant."],["Un mode sombre natif","Le thème se règle dans les tokens, pas écran par écran."],["Un seul langage entre design et code","Le nom d'un token dans Figma est le même dans le CSS."]]}
     ]},
-    utilisateurs:{lead:"Les utilisateurs du design system, c'est l'équipe produit elle-même.", blocks:[
-      {users:[["Développeurs front","Ils construisent les écrans à partir des composants et des tokens documentés dans Storybook.","Storybook"],["Designers de la guild UI/UX","Ils conçoivent dans Figma avec la même source de vérité que le code.","Figma"]]}
+    utilisateurs:{lead:"Les utilisateurs d'un design system, c'est l'équipe produit elle-même.", blocks:[
+      {users:[["Développeurs front","Ils construisent les écrans à partir des composants et des tokens documentés.","Storybook et Tailwind"],["Designers de la guild UI/UX","Ils conçoivent avec la même source de vérité que le code.","Figma"]]}
     ]},
-    exploration:{lead:"Remplacer l'accumulation de valeurs en dur par une architecture de tokens.", blocks:[
-      {p:"J'ai pris l'initiative de proposer une architecture de tokens, documentée dans Storybook. Seul Product / Brand designer sur ce socle, je l'ai conçue et j'ai piloté son intégration au sein de la guild UI/UX, avec 2 développeurs chargés de la mise en production."},
-      {img:"ds_hero", cap:"Chaque propriété d'un composant appelle un token, jamais une valeur : typographie, couleur, espacement, bordure, rayon."}
+    exploration:{lead:"Poser les fondations avant le moindre composant.", blocks:[
+      {p:"Seul product et brand designer sur ce socle, j'ai pris l'initiative de remplacer les valeurs en dur par une architecture de tokens. J'ai conçu cette architecture, puis piloté son intégration au sein de la guild UI/UX, avec les développeurs chargés de la mise en production."},
+      {img:"ds_hero", cap:"Le principe de départ : chaque propriété d'un composant appelle un token, jamais une valeur brute."},
+      {h:"Un nommage qui se lit comme une phrase"},
+      {p:"Chaque token suit le même ordre : catégorie, propriété, intention, variante. <code>interactive/bg/primary/hover</code> se lit « fond d'un élément interactif primaire, au survol ». Le nom Figma se convertit mécaniquement en variable CSS et en classe Tailwind, sans renommage à la main."},
+      {img:"ds_naming", cap:"Du nom Figma à la variable CSS et à l'utilitaire Tailwind : la même clé partout."}
     ]},
-    solution:{lead:"Une structure à trois niveaux, qui sépare les valeurs brutes des intentions de design.", blocks:[
+    solution:{lead:"Quatre collections de tokens, et des composants qui ne voient jamais les valeurs brutes.", blocks:[
+      {img:"ds_archi", cap:"L'architecture dans Figma : 325 primitives, une palette par marque, 260 tokens sémantiques en clair et en sombre, 81 dimensions."},
       {layers:[
-        ["Mode Brand","La couche pivot du multi-marque. Chaque marque du groupe y est définie comme un alias qui pointe vers une palette brute.","advisory → global/greenhaze"],
-        ["Sémantiques","Des rôles d'usage qui pointent vers le mode Brand ou les primitives : un composant appelle une intention, pas une couleur.","interactive.background.primary"],
-        ["Modes clair / sombre","Ils redéfinissent la source des tokens sémantiques : changer de thème adapte les couleurs sans toucher aux composants.","light · dark"]],
-        base:["Primitives","Les palettes brutes, communes à toutes les marques.","global/green/500"]},
-      {video:"media/ds-tokens.mp4", poster:"ds_poster", cap:"Les collections de variables dans Figma : palettes brutes, marques, puis thème clair et sombre."},
-      {p:"Le pivot <code>primary</code> est le cœur du système : changer l'entité active suffit à transformer toute l'interface, sans toucher un composant."},
-      {p:"Avec la guild, nous avons industrialisé ce socle dans Storybook, qui documente chaque composant et ses tokens. Designers et développeurs y partagent une source unique de vérité, ce qui réduit les allers-retours en QA."}
+        ["Marques","Une palette de 15 nuances par marque. Changer de marque change la source, pas les composants.","data-brand=\"audit\""],
+        ["Sémantiques","260 rôles d'usage : surface, interactive, feedback, modal, overlay. La seule source de couleur des composants.","interactive/bg/primary/default"],
+        ["Clair / sombre","Chaque token sémantique a une valeur par thème. Basculer de thème ne touche à aucun composant.","light · dark"]],
+        base:["Primitives","325 couleurs brutes, communes à tout le groupe. Jamais utilisées directement dans un composant.","base/blue/500"]},
+      {video:"media/ds-tokens.mp4", poster:"ds_poster", cap:"Les collections de variables dans Figma : primitives, marques, puis thème clair et sombre."},
+      {img:"ds_brand", cap:"La palette de la marque Compagnie Fiduciaire, de 50 à 950, avec ses transparences."},
+      {img:"ds_inter", cap:"Un extrait des tokens interactifs : chaque intention a ses états (défaut, survol, pressé, désactivé) et sa valeur en clair et en sombre."},
+      {h:"34 composants, documentés pour être utilisés"},
+      {p:"Sur ces fondations, la librairie compte 34 composants, du bouton au tableau. Chaque page suit la même trame : anatomie, propriétés, rendu clair et sombre, règles d'usage et d'accessibilité."},
+      {img:"ds_index", cap:"L'index des composants, le point d'entrée de la librairie."},
+      {img:"ds_popover", cap:"La documentation d'un composant : anatomie annotée en clair et en sombre, puis le tableau des propriétés."},
+      {p:"La documentation dit aussi quand utiliser un composant, et quand ne pas l'utiliser. Le toast, par exemple, a ses règles de déclenchement, de durée et d'annonce aux lecteurs d'écran."},
+      {img:"ds_toast", cap:"Quand afficher un toast, et quand préférer un message sous le champ ou une modale."},
+      {h:"De Figma au code"},
+      {p:"Les variables Figma sont exportées en JSON, puis transformées en CSS par Style Dictionary. Les composants du code, construits sur shadcn/ui et Tailwind, lisent directement ces variables. Storybook documente chaque composant côté code."}
     ]},
-    decisions:{lead:"Trois choix structurants ont rendu le système évolutif.", blocks:[
+    decisions:{lead:"Quatre choix ont rendu le système durable.", blocks:[
       {decisions:[
-        ["Séparer valeurs brutes, marques et intentions","Ajouter une marque ou un thème ne touche plus aux composants : seules les correspondances de tokens changent."],
-        ["Un pivot primary unique","Une seule variable change d'une marque à l'autre. Ajouter une marque devient presque gratuit."],
-        ["Storybook comme source unique de vérité","Chaque composant est documenté une seule fois, au même endroit, pour toute l'équipe."]]}
+        ["Les composants ne lisent jamais une primitive","Ils passent toujours par un token sémantique. C'est ce qui rend les marques et le mode sombre possibles sans toucher aux composants."],
+        ["Le nom Figma est la clé","La conversion vers le CSS est mécanique. Renommer un token demande une modification côté code : le design et le code ne peuvent plus diverger en silence."],
+        ["S'aligner sur les outils des développeurs","Tailwind et shadcn/ui lisent directement les tokens. Les développeurs gardent leurs outils, le design system s'y branche."],
+        ["Documenter l'usage, pas seulement le rendu","Chaque composant dit quand l'utiliser, comment il se comporte et comment il est annoncé aux lecteurs d'écran."]]}
     ]},
-    resultats:{lead:"7 identités de marque portées par une seule librairie, sans duplication.", blocks:[
-      {stats:[["−40 %","de temps de développement"],["7","marques dans une seule librairie"],["0","valeur arbitraire en CSS"]]},
+    resultats:{lead:"Toutes les marques du groupe dans une seule librairie, sans duplication.", blocks:[
+      {stats:[["−40 %","de temps de développement"],["34","composants documentés"],["0","valeur codée en dur"]]},
       {slider:["hub_dash_l","hub_dash_d"], cap:"Le mode sombre, natif grâce aux tokens. Faites glisser pour comparer."},
-      {list:["Un mode sombre natif, géré par les tokens.","La parité Figma ↔ code via Storybook : les allers-retours en QA ont presque disparu.","Une mise sur le marché plus rapide : ajouter une marque ne demande plus de développement, juste de nouvelles correspondances de tokens."]}
+      {list:["Un mode sombre natif, réglé une fois dans les tokens.","Ajouter une marque ne demande plus de développement : une nouvelle palette suffit.","Le même nom de token dans Figma et dans le code : les allers-retours en QA ont presque disparu."]}
     ]}
    }},
   {id:"projet-3", tint:"#D9CBBB", tintD:"#2A251F", vis:"laptop", img:"it3_card", heroImg:"it3_hero",
