@@ -425,6 +425,14 @@ nav.dock .pill{position:absolute;z-index:0;top:4px;left:0;height:calc(100% - 8px
 .items b,.users b,.decisions b,.compare li b{font:560 16px/1.3 var(--f-display);letter-spacing:-.015em;color:var(--ink)}
 .items li:last-child:nth-child(odd){grid-column:1/-1}
 .items span,.users p,.decisions p,.compare li span{font-size:15px;color:var(--text3)}
+/* Editorial list: lighter than a grid of cards for feature and objective lists */
+.plist{list-style:none;margin:0;padding:0;display:grid;max-width:66ch}
+.plist li{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 20px;padding:14px 0;border-top:1px dashed var(--dash)}
+.plist li:last-child{border-bottom:1px dashed var(--dash)}
+.plist b{font:560 16px/1.4 var(--f-display);color:var(--ink)}
+.plist span{font-size:15px;color:var(--text3)}
+@media (max-width:700px){.plist li{grid-template-columns:1fr}}
+.step .txt b{color:var(--ink);font-weight:600}
 .compare{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch}
 .compare .vs{align-self:center;color:var(--soft);font-size:18px}
 .compare .col-t{font-size:14px;color:var(--muted)}
@@ -687,15 +695,15 @@ const PROJECTS = [
     probleme:{lead:"Un seul produit pour sept métiers côté client, et une équipe interne qui dépendait de l'IT pour le faire vivre.", blocks:[
       {p:"Trois contraintes cadraient le travail :"},
       {list:["Un accès restreint aux clients.","Pas de recherche utilisateur classique possible.","Sept métiers très différents : la comptabilité et le juridique n'ont ni les mêmes données ni les mêmes usages que la RSE ou les RH."]},
-      {compare:{
-        left:{t:"Côté client", items:[["Une seule expertise outillée","Hors comptabilité, aucun espace dédié."],["Des échanges par e-mail","Le fil se perdait, et chaque mise en relation se faisait à la main."],["Aucune orientation","Le groupe avait les données HubSpot, sans s'en servir pour orienter le client."]]},
-        right:{t:"Côté équipe interne", items:[["Des contenus bloqués","Publier une actualité ou une mise en avant demandait l'intervention de l'IT."],["Un support sans outil","Rien pour suivre un compte client : invitation, suspension, synchronisation avec HubSpot."],["Des démos délicates","Montrer le portail sans exposer de données réelles demandait un environnement dédié."]]}}},
+      {p:"<b>Côté client</b>, seule la comptabilité était outillée. Les échanges passaient par e-mail : le fil se perdait, chaque mise en relation se faisait à la main, et les données HubSpot ne servaient pas à orienter le client."},
+      {p:"<b>Côté équipe interne</b>, publier une actualité demandait l'IT, le Support n'avait rien pour suivre un compte client, et montrer le portail sans exposer de données réelles exigeait un environnement dédié."},
       {flow:{t:"Le parcours d'un client pour solliciter une autre expertise, avant le portail", steps:[["Gestion des opérations","La fonctionnalité principale de l'outil."],["Une question hors compta","Sur la gestion privée, le conseil ou une autre expertise."],["Une demande par e-mail","Des échanges dispersés avec le responsable du dossier.",1],["Un risque de perte d'informations","Un suivi des e-mails fastidieux pour le chef d'entreprise.",1]]}},
       {h:"Objectifs"},
-      {items:[["Centraliser les expertises","Un portail unique, point d'entrée vers les outils, les interlocuteurs CF et les rendez-vous."],["Orienter vers la bonne expertise","S'appuyer sur HubSpot pour faire découvrir les expertises complémentaires."],["Rendre l'équipe interne autonome","Le Marketing publie, le Support suit les comptes clients, sans passer par l'IT."],["Convaincre vite les parties prenantes","Un prototype capable d'incarner la vision avant tout développement lourd."]]}
+      {plist:[["Centraliser les expertises","Un portail unique, point d'entrée vers les outils, les interlocuteurs CF et les rendez-vous."],["Orienter vers la bonne expertise","S'appuyer sur HubSpot pour faire découvrir les expertises complémentaires."],["Rendre l'équipe interne autonome","Le Marketing publie, le Support suit les comptes clients, sans passer par l'IT."],["Convaincre vite les parties prenantes","Un prototype capable d'incarner la vision avant tout développement lourd."]]}
     ]},
-    utilisateurs:{lead:"Deux vues : les dirigeants côté client, trois rôles internes côté administration.", blocks:[
-      {users:[["Clients dirigeants","Accéder à leurs outils, joindre leurs interlocuteurs CF et consulter leurs rendez-vous.","Portail desktop et mobile"],["Marketing","Publier et programmer les contenus du portail, et choisir quand notifier les clients.","Administration : contenus"],["Support et administrateurs","Le Support retrouve un compte et agit dessus. Les administrateurs gèrent les accès internes et le journal.","Administration : comptes et accès"],["Collaborateurs CF","Voir leurs clients et leurs échanges en un coup d'œil.","Hors périmètre de la V1",true]]}
+    utilisateurs:{lead:"Deux publics, deux vues : les dirigeants côté portail, l'équipe interne côté administration.", blocks:[
+      {users:[["Clients dirigeants","Ils accèdent à leurs outils, joignent leurs interlocuteurs CF et consultent leurs rendez-vous.","Portail desktop et mobile"],["Équipe interne","Le Marketing publie les contenus, le Support suit les comptes clients, les administrateurs gèrent les accès et le journal.","Administration, 3 rôles"]]},
+      {p:"Les collaborateurs CF, qui voudraient voir leurs clients et leurs échanges en un coup d'œil, restent hors du périmètre de la V1."}
     ]},
     exploration:{lead:"Comprendre l'avenir des métiers avant de dessiner, puis cadrer chaque vue avec son cahier des charges.", blocks:[
       {h:"Côté client"},
@@ -709,13 +717,13 @@ const PROJECTS = [
     ]},
     solution:{lead:"Deux vues, un même design system : le portail pour les dirigeants, l'administration pour l'équipe interne.", blocks:[
       {h:"Côté client : le portail"},
-      {items:[["Walkthrough d'accueil","Rassure l'utilisateur et l'accompagne jusqu'à sa première connexion."],["Dashboard","Ses outils métiers, ses interlocuteurs CF et ses rendez-vous au même endroit."],["Prendre RDV avec un expert","Chaque expertise ouvre l'agenda de son métier, pour faire découvrir les offres complémentaires."],["CF Compagnon et messagerie","L'assistant IA et la ligne directe avec les experts, explorés dans le prototype."]]},
+      {plist:[["Walkthrough d'accueil","Rassure l'utilisateur et l'accompagne jusqu'à sa première connexion."],["Dashboard","Ses outils métiers, ses interlocuteurs CF et ses rendez-vous au même endroit."],["Prendre RDV avec un expert","Chaque expertise ouvre l'agenda de son métier, pour faire découvrir les offres complémentaires."],["CF Compagnon et messagerie","L'assistant IA et la ligne directe avec les experts, explorés dans le prototype."]]},
       {img:"hub_walk", cap:"Le walkthrough d'accueil sur mobile : un portail multi-expertises, la collaboration avec ses experts, le pilotage de son activité."},
       {img:"hub_mobile", cap:"L'app mobile : connexion, walkthrough, dashboard, comptabilité, messagerie et menu."},
       {img:"hub_dash2", cap:"Le dashboard sur desktop et mobile : modules métiers, contacts favoris et repères clés."},
       {img:"hub_msg2", cap:"La messagerie du prototype : une ligne directe entre le dirigeant et ses experts."},
       {h:"Côté administration : le back-office"},
-      {items:[["Une navigation par rôle","Chaque rôle ne voit que ses rubriques : les contenus pour le Marketing, les comptes clients pour le Support."],["Publier et programmer","À la Une, actualités, parcours, expertises et médias, avec une date de publication et le choix de notifier ou non."],["Suivre un compte client","Une recherche par nom, entreprise, e-mail ou identifiant HubSpot, la fiche du compte et les alertes à traiter."],["Faire des démos sans données réelles","Un simulateur reproduit les événements HubSpot sur des données fictives. Une prévisualisation montre le portail à une date future."]]},
+      {plist:[["Une navigation par rôle","Chaque rôle ne voit que ses rubriques : les contenus pour le Marketing, les comptes clients pour le Support."],["Publier et programmer","À la Une, actualités, parcours, expertises et médias, avec une date de publication et le choix de notifier ou non."],["Suivre un compte client","Une recherche par nom, entreprise, e-mail ou identifiant HubSpot, la fiche du compte et les alertes à traiter."],["Faire des démos sans données réelles","Un simulateur reproduit les événements HubSpot sur des données fictives. Une prévisualisation montre le portail à une date future."]]},
       {img:"adm_alaune", cap:"À la Une : l'ordre d'affichage, la période de publication, le statut et la notification de chaque contenu."},
       {img:"adm_comptes", cap:"Comptes clients : une recherche par nom, entreprise, e-mail ou identifiant HubSpot, et les alertes à traiter dans un onglet à part."},
       {img:"adm_simu", cap:"Le simulateur : les rendez-vous et entreprises d'un contact fictif, et le fil des événements HubSpot déclenchés par chaque action."},
@@ -985,6 +993,7 @@ function block(b){
   if(b.h) return `<h3 class="sub">${b.h}</h3>`;
   if(b.p) return `<p class="txt">${b.p}</p>`;
   if(b.list) return `<ul class="bullets">${b.list.map(t=>`<li>${t}</li>`).join("")}</ul>`;
+  if(b.plist) return `<ul class="plist">${b.plist.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join("")}</ul>`;
   if(b.items) return `<ul class="items">${b.items.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join("")}</ul>`;
   if(b.compare){ const col=(c,cls)=>`<div class="col ${cls}"><span class="col-t">${c.t}</span><ul>${c.items.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join("")}</ul></div>`;
     return `<div class="compare">${col(b.compare.left,"before")}<span class="vs" aria-hidden="true">→</span>${col(b.compare.right,"pain")}</div>`; }
