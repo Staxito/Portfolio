@@ -604,7 +604,7 @@ footer.site .in{max-width:1200px}
 .cv li{position:relative;display:flex;flex-direction:column;gap:4px;padding-bottom:32px}
 .cv li:last-child{padding-bottom:0}
 .cv li::before{content:"";position:absolute;left:-28px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:1.5px solid var(--soft)}
-.cv ol:first-of-type li:first-child::before{background:var(--live);border-color:var(--live);box-shadow:0 0 0 4px color-mix(in srgb,var(--live) 22%,transparent)}
+.cv ol:first-of-type > li:first-child::before{background:var(--live);border-color:var(--live);box-shadow:0 0 0 4px color-mix(in srgb,var(--live) 22%,transparent)}
 .cv li time{order:-1;font-size:14px;color:var(--muted)}
 .cv li b{font:600 clamp(20px,2vw,26px)/1.2 var(--f-display)!important}
 .cv li small{font-size:15px;color:var(--text2)}
@@ -748,10 +748,19 @@ blockquote p{font:400 clamp(19px,2vw,26px)/1.45 var(--f-display)!important;lette
 .xp time{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 .ex-more{grid-column:1/-1;display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--muted)}
 .chev{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
-.xp details[open] .chev{transform:rotate(180deg)}
+.xp details.show .chev{transform:rotate(180deg)}
 .xp summary:hover .ex-more{color:var(--ink)}
 .xp summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:6px}
-.xp details p{margin:0 0 22px;max-width:62ch;font-size:16px;line-height:1.6!important;color:var(--text2);animation:fadein .3s ease}
+.ex-body{display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(-4px);transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.ex-body > div{overflow:hidden;min-height:0}
+.xp details.show .ex-body{grid-template-rows:1fr;opacity:1;transform:none}
+.ex-body p{margin:0 0 10px;max-width:62ch;font-size:16px;line-height:1.6!important;color:var(--ink)}
+.ex-body ul{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:8px;max-width:62ch}
+.ex-body li{position:relative;padding-left:18px;font-size:15.5px;line-height:1.55!important;color:var(--text2)}
+.cv .xp .ex-body li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:1.5px;border:0;border-radius:0;background:var(--soft);box-shadow:none}
+.cv .xp .ex-body li{display:block;padding:0 0 0 18px}
+.xp details.show .ex-more{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.ex-body{transition:none}}
 .edu{margin-top:clamp(40px,5vw,56px);padding-left:32px}
 .edu h3{font:600 14px/1.4 var(--f-text);color:var(--muted);margin-bottom:12px}
 .edu ul{list-style:none;margin:0;padding:0}
@@ -910,19 +919,19 @@ blockquote p{font:400 clamp(19px,2vw,26px)/1.45 var(--f-display)!important;lette
           <li class="now">
             <details>
               <summary><span class="ex-head"><b>Groupe CF</b><span class="ex-role">Product designer</span></span><time>2024 – 2026</time><span class="ex-more">En savoir plus <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
-              <p>Seul designer pour une dizaine de développeurs, j'ai créé de toutes pièces le CFDS, le design system des produits du groupe. Avec l'arrivée de l'IA dans l'entreprise, j'ai implémenté moi-même ses composants dans des interfaces internes : une documentation plus accessible, des process plus rapides et des mises en production plus fréquentes, sans attendre la fin des sprints. J'ai aussi travaillé sur l'automatisation comptable par machine learning, puis accompagné le virage stratégique du groupe : une refonte pour des produits modernes, au niveau de la concurrence et capables de rebondir vite.</p>
+              <div class="ex-body"><div><p>Seul designer face à une dizaine de développeurs, sur les produits d'un groupe de conseil aux dirigeants.</p><ul><li>J'ai créé de zéro le CFDS, le design system de tous les produits du groupe.</li><li>J'implémente moi-même les composants dans les outils internes grâce à l'IA : une documentation plus accessible et des mises en production plus fréquentes, sans attendre la fin des sprints.</li><li>J'ai conçu l'automatisation comptable par machine learning, puis accompagné la refonte stratégique vers des produits modernes, capables de rebondir vite face à la concurrence.</li></ul></div></div>
             </details>
           </li>
           <li>
             <details>
               <summary><span class="ex-head"><b>Consoneo</b><span class="ex-role">UI/UX designer</span></span><time>2022 – 2024</time><span class="ex-more">En savoir plus <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
-              <p>Dans une scale-up de la rénovation énergétique, au sein d'une équipe de trois designers. Nous avons refait toute l'identité de l'entreprise, puis j'ai conçu les maquettes de plusieurs produits qui simplifient les dossiers de rénovation. J'ai travaillé sur les design systems avec les développeurs, jusqu'à l'intégration : c'est là que j'ai appris la rigueur qu'exige la maintenance d'un design system.</p>
+              <div class="ex-body"><div><p>Une scale-up de la rénovation énergétique, au sein d'une équipe de trois designers.</p><ul><li>Nous avons refondu toute l'identité de l'entreprise.</li><li>J'ai conçu plusieurs produits qui simplifient les dossiers de rénovation, dont le back-office CEE et l'app Pactab.</li><li>J'ai construit les design systems avec les développeurs, jusqu'à l'intégration, et appris la rigueur qu'exige leur maintenance.</li></ul></div></div>
             </details>
           </li>
           <li>
             <details>
               <summary><span class="ex-head"><b>Skezi</b><span class="ex-role">UI/UX & brand designer</span></span><time>2019 – 2021</time><span class="ex-more">En savoir plus <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
-              <p>Ma première expérience, dans une startup de la santé partenaire de la Haute Autorité de santé. J'ai conçu des MVP : une application qui accélère la prise de décision des médecins, un outil de gestion de cohortes et un outil de suivi des dialyses, ainsi que l'identité de marque de ces produits.</p>
+              <div class="ex-body"><div><p>Ma première expérience, dans une startup de la santé partenaire de la Haute Autorité de santé.</p><ul><li>J'ai conçu des MVP : une application qui accélère les décisions des médecins, un outil de gestion de cohortes et un outil de suivi des dialyses.</li><li>J'ai créé l'identité de marque de ces produits.</li></ul></div></div>
             </details>
           </li>
         </ol>
@@ -1681,6 +1690,20 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches && !reduce){
     const minTime=new Promise(r=>setTimeout(r,1700)), fonts=document.fonts?document.fonts.ready:Promise.resolve();
     Promise.all([minTime,fonts]).then(out); ld.addEventListener("click",out); setTimeout(out,4000);
   } else ld.remove(); }
+
+/* Experiences: animated open / close (details stays accessible) */
+document.querySelectorAll(".xp details").forEach(d=>{
+  const sum=d.querySelector("summary"), body=d.querySelector(".ex-body"), lbl=d.querySelector(".ex-more");
+  const label=()=>{ lbl.firstChild.nodeValue = d.classList.contains("show") ? "Réduire " : "En savoir plus "; };
+  sum.addEventListener("click",e=>{ e.preventDefault();
+    if(!d.open){ d.open=true; requestAnimationFrame(()=>requestAnimationFrame(()=>{ d.classList.add("show"); label(); })); }
+    else { d.classList.remove("show"); label();
+      const done=()=>{ if(!d.classList.contains("show")) d.open=false; };
+      if(reduce) return done();
+      const end=ev=>{ if(ev.target!==body||ev.propertyName!=="grid-template-rows") return; body.removeEventListener("transitionend",end); done(); };
+      body.addEventListener("transitionend",end); setTimeout(()=>{ body.removeEventListener("transitionend",end); done(); },700); }
+  });
+});
 
 renderHome(); route();
 </script>
