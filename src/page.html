@@ -1037,24 +1037,25 @@ html,body{overflow-x:clip}
    sombre aux reflets irisés. Couche posée par-dessus tout le reste.
    ===================================================================== */
 :root{
-  --bg:#E2E2DE; --card:#EAEAE7; --chip:#D3D3CE; --white:#EFEFEC; --ink:#111111; --muted:#5C5C58; --soft:#8A8A84;
-  --dash:#C2C2BC; --card-border:#C2C2BC; --text2:#383835; --text3:#383835; --on-ink:#E2E2DE; --nav:rgba(226,226,222,.82);
-  --study-bg:#EAEAE7; --pt-now:#EAEAE7; --foot:#E2E2DE; --hatch:rgba(17,17,17,.13); --live:#2FC24A;
-  --il:#D3D3CE; --is:#F2F2EF; --ii:#111111; --ia:#8A8A84; --ib:#C2C2BC;
+  /* Échelle de gris (zinc) : 50 #FAFAFA · 100 #F4F4F5 · 200 #E4E4E7 · 300 #D4D4D8 · 400 #A1A1AA · 500 #71717A · 600 #52525B · 700 #3F3F46 · 800 #27272A · 900 #18181B · 950 #09090B */
+  --bg:#E4E4E7; --card:#FFFFFF; --chip:#F4F4F5; --white:#FAFAFA; --ink:#18181B; --muted:#71717A; --soft:#A1A1AA;
+  --dash:#D4D4D8; --card-border:#D4D4D8; --text2:#3F3F46; --text3:#52525B; --on-ink:#FAFAFA; --nav:rgba(250,250,250,.86);
+  --study-bg:#E4E4E7; --pt-now:#FFFFFF; --foot:#E4E4E7; --hatch:transparent; --live:#2FC24A;
+  --il:#D4D4D8; --is:#FAFAFA; --ii:#18181B; --ia:#A1A1AA; --ib:#D4D4D8;
   --f-mono:var(--f-text);
   --f-schema:"Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --sleeve:#0D0D0D; --sleeve-ink:#E6E6E1; --sleeve-mute:#8C8C87; --sleeve-rule:#2A2A28;
+  --sleeve:#09090B; --sleeve-ink:#FAFAFA; --sleeve-mute:#A1A1AA; --sleeve-rule:#27272A;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not([data-look="light"]){
-  --bg:#131313; --card:#1A1A1A; --chip:#252525; --white:#1D1D1D; --ink:#E6E6E1; --muted:#8E8E88; --soft:#666662;
-  --dash:#2C2C2A; --card-border:#2C2C2A; --text2:#C9C9C3; --text3:#C9C9C3; --on-ink:#131313; --nav:rgba(19,19,19,.82);
-  --study-bg:#1A1A1A; --pt-now:#1A1A1A; --foot:#131313; --hatch:rgba(230,230,225,.09);
-  --il:#2C2C2A; --is:#1D1D1D; --ii:#E6E6E1; --ia:#666662; --ib:#2C2C2A; --sleeve:#080808}}
+  --bg:#09090B; --card:#18181B; --chip:#27272A; --white:#18181B; --ink:#FAFAFA; --muted:#A1A1AA; --soft:#71717A;
+  --dash:#27272A; --card-border:#27272A; --text2:#D4D4D8; --text3:#A1A1AA; --on-ink:#09090B; --nav:rgba(24,24,27,.86);
+  --study-bg:#09090B; --pt-now:#18181B; --foot:#09090B; --hatch:transparent;
+  --il:#27272A; --is:#18181B; --ii:#FAFAFA; --ia:#71717A; --ib:#3F3F46; --sleeve:#18181B}}
 :root[data-theme="dark"]:not([data-look="light"]), :root[data-look="dark"]{
-  --bg:#131313; --card:#1A1A1A; --chip:#252525; --white:#1D1D1D; --ink:#E6E6E1; --muted:#8E8E88; --soft:#666662;
-  --dash:#2C2C2A; --card-border:#2C2C2A; --text2:#C9C9C3; --text3:#C9C9C3; --on-ink:#131313; --nav:rgba(19,19,19,.82);
-  --study-bg:#1A1A1A; --pt-now:#1A1A1A; --foot:#131313; --hatch:rgba(230,230,225,.09);
-  --il:#2C2C2A; --is:#1D1D1D; --ii:#E6E6E1; --ia:#666662; --ib:#2C2C2A; --sleeve:#080808}
+  --bg:#09090B; --card:#18181B; --chip:#27272A; --white:#18181B; --ink:#FAFAFA; --muted:#A1A1AA; --soft:#71717A;
+  --dash:#27272A; --card-border:#27272A; --text2:#D4D4D8; --text3:#A1A1AA; --on-ink:#09090B; --nav:rgba(24,24,27,.86);
+  --study-bg:#09090B; --pt-now:#18181B; --foot:#09090B; --hatch:transparent;
+  --il:#27272A; --is:#18181B; --ii:#FAFAFA; --ia:#71717A; --ib:#3F3F46; --sleeve:#18181B}
 
 /* Matter: flat concrete + a fixed film grain instead of the soft gradient */
 body{background:var(--bg)}
@@ -1478,8 +1479,9 @@ body .frame{border-inline:0!important}
 body::after{display:none!important}
 /* ==== Cartes projet neutres : fond blanc, image en tête, logo, phrase, étiquettes ==== */
 :root{--pc:#FFFFFF;--hl-bg:#E9ECFF;--hl-fg:#2C3BD6}
-:root[data-theme="dark"]{--pc:#1C1C1C;--hl-bg:#23284D;--hl-fg:#B4BDFF}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pc:#1C1C1C;--hl-bg:#23284D;--hl-fg:#B4BDFF}}
+:root{--pc-tag:#F4F4F5}
+:root[data-theme="dark"]{--pc:#18181B;--pc-tag:#27272A;--hl-bg:#23284D;--hl-fg:#B4BDFF}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pc:#18181B;--pc-tag:#27272A;--hl-bg:#23284D;--hl-fg:#B4BDFF}}
 #cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
 #cases .prow{padding:0!important}
 body .pcell .case.pcard{display:flex!important;flex-direction:column;gap:0;height:100%;padding:12px!important;border-radius:22px!important;background:var(--pc)!important;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)!important;box-shadow:none!important;transition:border-color .2s}
@@ -1497,6 +1499,17 @@ body .pcell .case.pcard .vis{position:relative;aspect-ratio:16/10;border-radius:
 body .pc-tags li{font-size:14px;line-height:1;padding:8px 12px;border-radius:8px!important;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--text2)}
 .pcard:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 @media (max-width:760px){ #cases{grid-template-columns:1fr} }
+
+/* Cartes : espacement, logos réels, titre plus gras */
+.pcell .case.pcard .body{gap:16px!important;padding:24px 12px 12px!important}
+.pc-logo{display:block;height:30px;width:auto;object-fit:contain;object-position:left center}
+.pc-logo.logo_consoneo{height:22px;margin-block:4px}
+:root[data-theme="dark"] .pc-logo{filter:brightness(0) invert(1)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pc-logo{filter:brightness(0) invert(1)}}
+.pcell .case.pcard h3{font:500 clamp(19px,1.7vw,22px)/1.4 var(--f-display)!important;letter-spacing:-.008em!important}
+body .pc-tags li{background:var(--pc-tag)!important;color:var(--text3)!important}
+.pc-tags{margin-top:auto!important;padding-top:4px}
+body .pcell .case.pcard{border-color:var(--card-border)!important}
 </style>
 
 <div class="bg" aria-hidden="true"></div>
@@ -2046,7 +2059,7 @@ const card = p => { const c=CARD[p.id];
     <a class="case pcard" href="#${p.id}" aria-label="${NAME[p.id]}, ${c.co} : lire l'étude de cas">
       <div class="vis">${visual(p)}</div>
       <div class="body">
-        <span class="pc-co"><span class="lm${c.word===false?" wide":""}" style="--m:url('${ASSETS[c.logo]}')" aria-hidden="true"></span>${c.word===false?`<span class="sr">${c.co}</span>`:`<b>${c.co}</b>`}</span>
+        <img class="pc-logo ${c.logo}" src="${ASSETS[c.logo+"_full"]}" alt="${c.co}">
         <h3>${c.t}</h3>
         <ul class="pc-tags">${c.tags.map(t=>`<li>${t}</li>`).join("")}</ul>
       </div>
