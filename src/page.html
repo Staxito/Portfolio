@@ -554,16 +554,16 @@ nav.dock .pill{position:absolute;z-index:0;top:4px;left:0;height:calc(100% - 8px
 @media (max-width:760px){.tq-hint .d-only{display:none}.tq-hint .m-only-i{display:inline}.tq-faces button img,.tq-faces .q-av{width:56px;height:56px}.tq-slide{padding:0 4px}}
 
 /* ---- About page ---- */
-.ab-hero{display:grid;gap:clamp(16px,2vw,24px);padding:clamp(28px,4vw,56px) 0 clamp(40px,5vw,72px)}
+.ab-hero{display:grid;gap:clamp(16px,2vw,24px);padding:clamp(28px,4vw,56px) clamp(16px,3.4vw,40px) clamp(48px,6vw,88px)}
 .ab-hero h1{margin:0;font:500 clamp(40px,6vw,84px)/1 var(--f-display);letter-spacing:-.04em}
-.ab-story{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;padding:12px;border:1px solid var(--card-border);background:var(--card)}
-.ab-text{display:grid;gap:16px;align-content:start;padding:clamp(20px,3vw,40px);border:1px solid var(--card-border);background:var(--bg)}
-.ab-text p{margin:0;font-size:17px;line-height:1.65;color:var(--text2);max-width:60ch}
+.ab-story{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
+.ab-text{display:grid;gap:16px;align-content:start}
+.ab-text p{margin:0;font-size:18px;line-height:1.65;color:var(--text2);max-width:60ch}
 .ab-text b{color:var(--ink);font-weight:600}
 .ab-quote{font:500 clamp(20px,2vw,26px)/1.25 var(--f-display)!important;letter-spacing:-.02em;color:var(--ink)!important;padding-top:12px;border-top:1px dashed var(--dash)}
-.ab-photo{position:relative;overflow:hidden;background:var(--chip);min-height:320px}
+.ab-photo{position:relative;overflow:hidden;background:var(--chip);aspect-ratio:1}
 .ab-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-@media (max-width:760px){.ab-story{grid-template-columns:1fr}.ab-photo{order:-1;min-height:0;aspect-ratio:1}}
+@media (max-width:760px){.ab-story{grid-template-columns:1fr}.ab-photo{order:-1;max-width:420px}}
 /* ---- Portail simulation: real screens in devices, brand × theme radios ---- */
 .sim{display:grid;gap:16px;margin:8px 0}
 .sim-ctl{display:grid;gap:14px;padding:14px 16px;border:1px solid var(--card-border);background:var(--card)}
@@ -1518,22 +1518,9 @@ footer.site{border-top:1px solid var(--dash)}
       <h2 class="title" id="t-stack">Mes outils</h2>
       <div class="stack" id="stack"></div>
     </section>
-    <section class="band music" aria-labelledby="t-music">
-      <h2 class="title" id="t-music">Musique<span class="tmeta" aria-hidden="true">trfcjm · depuis 2022</span></h2>
-      <p class="lede">Depuis 2022, je co-dirige <a href="https://www.instagram.com/trfcjm/" target="_blank" rel="noopener" aria-label="@trfcjm sur Instagram (nouvel onglet)">@trfcjm</a>, un collectif créatif : direction artistique, branding et musique, en toute liberté.</p>
-      <p class="lede lede-2">La musique n'est pas un à-côté : elle nourrit ma façon de concevoir. Le rythme d'un parcours, la texture d'une interface, et savoir quand enlever plutôt qu'ajouter.</p>
-      <div class="covers" id="covers"></div>
-    </section>
-    <section class="band" id="methode" aria-labelledby="t-method">
-      <h2 class="title split" id="t-method">Ma méthode, <span>dans un monde idéal</span></h2>
-      <ol class="method">
-        <li><i aria-hidden="true"></i><small>01</small><h3>Comprendre</h3><p>J'écoute les utilisateurs et les experts métiers, j'analyse les sessions et l'existant. Objectif : savoir ce qui bloque vraiment, et ce que l'entreprise attend.</p></li>
-        <li><i aria-hidden="true"></i><small>02</small><h3>Cadrer</h3><p>Parcours, architecture, tri par cartes. Je traduis les besoins en hypothèses et en brief design, ticket par ticket, avec la PO et les développeurs.</p></li>
-        <li><i aria-hidden="true"></i><small>03</small><h3>Concevoir</h3><p>Maquettes sur le design system, tests, et quand il le faut, un prototype codé avec Claude Code pour valider avant de développer.</p></li>
-        <li><i aria-hidden="true"></i><small>04</small><h3>Mesurer, puis recommencer</h3><p>Je suis la mise en production, les chiffres et les retours, puis j'itère. La pré-affectation est ainsi passée de 86 à 97 % de précision.</p></li>
-      </ol>
-      <h2 class="title split real" id="t-real">Ma méthode, <span>dans la vraie vie</span></h2>
-      <p class="real-lede">Dans la vraie vie, le plan idéal rencontre des contraintes. Je ne les subis pas : à chacune sa réponse.</p>
+    <section class="band" id="methode" aria-labelledby="t-real">
+      <h2 class="title" id="t-real">Ma méthode</h2>
+      <p class="real-lede">Je m'adapte à l'organisation de chaque entreprise. Chaque contrainte appelle sa réponse.</p>
       <div class="patch" role="table" aria-label="Contraintes et réponses">
         <div class="pc-head" role="row"><span role="columnheader">Ce qui coince</span><span aria-hidden="true"></span><span role="columnheader">Ce que je fais</span></div>
         <div class="pc-row" role="row"><span role="cell">L'accès aux clients est restreint</span><i aria-hidden="true"></i><span role="cell">J'interroge les experts métiers qui leur parlent chaque jour</span></div>
@@ -1545,6 +1532,12 @@ footer.site{border-top:1px solid var(--dash)}
         <ul><li>Partir du terrain</li><li>Documenter chaque décision dans le design system</li><li>Laisser le dernier mot à l'utilisateur</li></ul>
       </div>
       <p class="real-cta">Vous cherchez quelqu'un qui avance vite sans sacrifier la qualité ? <a href="mailto:antoine.stax@gmail.com">Parlons-en</a>.</p>
+    </section>
+    <section class="band music" aria-labelledby="t-music">
+      <h2 class="title" id="t-music">Le collectif<span class="tmeta" aria-hidden="true">trfcjm · depuis 2022</span></h2>
+      <p class="lede">Depuis 2022, je co-dirige <a href="https://www.instagram.com/trfcjm/" target="_blank" rel="noopener" aria-label="@trfcjm sur Instagram (nouvel onglet)">@trfcjm</a>, un collectif créatif : direction artistique, branding et musique, en toute liberté.</p>
+      <p class="lede lede-2">La musique n'est pas un à-côté : elle nourrit ma façon de concevoir. Le rythme d'un parcours, la texture d'une interface, et savoir quand enlever plutôt qu'ajouter.</p>
+      <div class="covers" id="covers"></div>
     </section>
     <section class="band outro" aria-labelledby="t-outro2">
       <h2 class="title" id="t-outro2">On fait connaissance ?</h2>
@@ -1916,7 +1909,7 @@ const card = p => { const c=CARD[p.id]||{t:p.title,sub:p.subtitle,k:[]};
       <div class="vis">${visual(p)}</div>
     </a>`; };
 /* Case-study background, sampled from each project's main image: light mode, dark mode, and whether the light-mode colour is dark */
-const IMM={"projet-1":["#0A0B5D","#0A0B5D",1],"projet-2":["#151A94","#151A94",1],"projet-3":["#CFC3B6","#2A251F",0],"projet-4":["#DEEDE8","#1C2A26",0],"projet-5":["#A9B7B8","#1E2628",0]};
+const IMM={"projet-1":["#D5DCDE","#1C2224",0],"projet-2":["#E1E2E6","#1C1D21",0],"projet-3":["#CFC3B6","#2A251F",0],"projet-4":["#DEEDE8","#1C2A26",0],"projet-5":["#A9B7B8","#1E2628",0]};
 const NAME={"projet-1":"HubCF","projet-2":"CFDS","projet-3":"iZzy","projet-4":"Back-office CEE","projet-5":"Pactab"};
 const POS=p=>`${PROJECTS.indexOf(p)+1}/${PROJECTS.length}`;
 { const mi=document.getElementById("mark-img"); if(mi&&ASSETS.me) mi.src=ASSETS.me; }
