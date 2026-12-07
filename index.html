@@ -1146,6 +1146,15 @@ footer.site{border-top:1px solid var(--dash)}
 .back svg,.float-back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
 .back:hover svg,.float-back:hover svg{transform:translateX(-3px)}
 .back span{transform:none!important}
+
+/* Hero word: typed, with a blinking caret */
+.rot.typing{transition:none!important;opacity:1!important;transform:none!important}
+.rot.typing::after{content:"";display:inline-block;width:.06em;height:.82em;margin-left:.04em;background:currentColor;vertical-align:-.04em;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+/* Key figures: draggable strip */
+.marquee.draggable{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.marquee.draggable .track{animation:none!important;will-change:transform}
+.marquee.grabbing{cursor:grabbing}
 </style>
 
 <div class="bg" aria-hidden="true"></div>
@@ -1209,9 +1218,9 @@ footer.site{border-top:1px solid var(--dash)}
     </header>
 
     <section class="figures band" aria-label="Chiffres clés">
-      <div class="marquee">
-        <ul class="track"><li><b>6+</b><span>produits lancés</span></li><li><b>40k+</b><span>utilisateurs sur mes produits</span></li><li><b>25</b><span>fonctionnalités mises en production</span></li><li><b>2j</b><span>de la maquette à la mise en production</span></li></ul>
-        <ul class="track" aria-hidden="true"><li><b>6+</b><span>produits lancés</span></li><li><b>40k+</b><span>utilisateurs sur mes produits</span></li><li><b>25</b><span>fonctionnalités mises en production</span></li><li><b>2j</b><span>de la maquette à la mise en production</span></li></ul>
+      <div class="marquee" aria-label="Chiffres clés, faites glisser pour parcourir">
+        <ul class="track"><li><b>6+</b><span>produits lancés</span></li><li><b>40k+</b><span>utilisateurs</span></li><li><b>25</b><span>fonctionnalités livrées</span></li><li><b>2j</b><span>de la maquette à la prod</span></li><li aria-hidden="true"><b>6+</b><span>produits lancés</span></li><li aria-hidden="true"><b>40k+</b><span>utilisateurs</span></li><li aria-hidden="true"><b>25</b><span>fonctionnalités livrées</span></li><li aria-hidden="true"><b>2j</b><span>de la maquette à la prod</span></li></ul>
+        <ul class="track" aria-hidden="true"><li><b>6+</b><span>produits lancés</span></li><li><b>40k+</b><span>utilisateurs</span></li><li><b>25</b><span>fonctionnalités livrées</span></li><li><b>2j</b><span>de la maquette à la prod</span></li><li><b>6+</b><span>produits lancés</span></li><li><b>40k+</b><span>utilisateurs</span></li><li><b>25</b><span>fonctionnalités livrées</span></li><li><b>2j</b><span>de la maquette à la prod</span></li></ul>
       </div>
     </section>
 
@@ -1884,8 +1893,33 @@ addEventListener("hashchange",route);
 
 const WORDS=["conçois","prototype","teste","fais évoluer"], rot=document.getElementById("rot");
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
-  let w=0; setInterval(()=>{ rot.classList.add("out"); setTimeout(()=>{ w=(w+1)%WORDS.length; rot.textContent=WORDS[w]; rot.classList.remove("out"); },300); },2600);
+  /* Like hitting backspace: the word is erased letter by letter, then the next one is typed */
+  let w=0; rot.classList.add("typing");
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  (async()=>{ for(;;){ await wait(1500);
+      for(let t=rot.textContent; t.length; ){ t=t.slice(0,-1); rot.textContent=t||"\u200b"; await wait(32); }
+      await wait(110); w=(w+1)%WORDS.length;
+      for(let k=1;k<=WORDS[w].length;k++){ rot.textContent=WORDS[w].slice(0,k); await wait(48); } } })();
 }
+/* Key figures: auto-scroll, and drag to scrub (mouse or touch) */
+{ const mq=document.querySelector(".marquee");
+  if(mq && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+    const tracks=[...mq.querySelectorAll(".track")]; mq.classList.add("draggable");
+    let x=0, W=0, last=performance.now(), drag=null, hover=false, rest=0;
+    const measure=()=>{ W=tracks[0].getBoundingClientRect().width; }; measure(); addEventListener("resize",measure);
+    const norm=()=>{ if(!W) return; while(x>0) x-=W; while(x<=-W) x+=W; };
+    const paint=()=>tracks.forEach(t=>t.style.transform=`translate3d(${x}px,0,0)`);
+    const tick=now=>{ const dt=Math.min(64,now-last); last=now;
+      if(!drag && !hover && now>rest) x+=dt*.045; norm(); paint(); requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+    mq.addEventListener("pointerenter",e=>{ if(e.pointerType==="mouse") hover=true; });
+    mq.addEventListener("pointerleave",()=>{ hover=false; });
+    mq.addEventListener("pointerdown",e=>{ drag={sx:e.clientX,x0:x,id:e.pointerId,moved:false}; mq.setPointerCapture(e.pointerId); mq.classList.add("grabbing"); });
+    mq.addEventListener("pointermove",e=>{ if(!drag||e.pointerId!==drag.id) return; const dx=e.clientX-drag.sx; if(Math.abs(dx)>3) drag.moved=true; x=drag.x0+dx; });
+    const end=e=>{ if(!drag||e.pointerId!==drag.id) return; drag=null; rest=performance.now()+1200; mq.classList.remove("grabbing"); };
+    mq.addEventListener("pointerup",end); mq.addEventListener("pointercancel",end);
+  } }
+
 /* ---------- Theme: pull cord ---------- */
 const root=document.documentElement, cord=document.getElementById("cord");
 const darkNow=()=>{ const l=root.dataset.look; if(l) return l==="dark";
