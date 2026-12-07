@@ -670,7 +670,14 @@ nav.dock .pill{position:absolute;z-index:0;top:4px;left:0;height:calc(100% - 8px
 .layer.base > i{background:var(--chip);color:var(--muted)}
 .layer.base > div{background:transparent;box-shadow:none;border:1px solid var(--dash)}
 @media (max-width:700px){.items,.users,.kpis{grid-template-columns:1fr}.compare{grid-template-columns:1fr}.compare .vs{justify-self:center;transform:rotate(90deg)}}
-.next{margin-top:24px;display:flex;justify-content:space-between;gap:12px}
+/* End of a case study: contact, then the next project's card */
+.cs-end{display:grid;gap:clamp(40px,5vw,64px);margin-top:clamp(56px,7vw,104px);padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--ink)}
+.cs-contact{display:grid;gap:14px;justify-items:start}
+.cs-contact h2{margin:0;font:500 clamp(30px,4vw,52px)/1.05 var(--f-display);letter-spacing:-.03em}
+.cs-contact p{margin:0 0 6px;font-size:17px;line-height:1.6;color:var(--text2);max-width:52ch}
+.cs-next{display:grid;gap:12px}
+.pcell.cs-pcell{padding:0}
+.cs-next-k{margin:0;display:flex;justify-content:space-between;font:500 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-bottom:10px;border-bottom:1px dashed var(--dash)}
 .next a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--card-border);background:var(--card);text-decoration:none;font:500 15px/1 var(--f-display);white-space:nowrap}
 .next a svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
 .next a:first-child:hover svg{transform:translateX(-3px)}
@@ -1997,12 +2004,23 @@ function renderStudy(p){
             <h2 id="h-${s.k}">${s.t}</h2>
             ${stepBody(p,s)}
           </section>`).join("")}
-        <div class="next">
-          <a href="#${prev.id}" aria-label="Projet précédent : ${prev.title}" title="${prev.title}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Projet précédent</a>
-          <a href="#${next.id}" aria-label="Projet suivant : ${next.title}" title="${next.title}">Projet suivant<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-        </div>
       </article>
-    </div>`;
+    </div>
+    <section class="cs-end" aria-label="Pour continuer">
+      <div class="cs-contact" aria-labelledby="cs-ct">
+        <h2 id="cs-ct">Ce projet vous parle ?</h2>
+        <p>Je cherche mon prochain poste de product designer. Parlons de vos produits.</p>
+        <div class="outro-links">
+          <a class="pill solid" href="mailto:antoine.stax@gmail.com">antoine.stax@gmail.com</a>
+          <a class="pill" href="https://www.linkedin.com/in/antoine-s-0aa461179/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="pill" href="#contact" data-open="contact">Mon CV</a>
+        </div>
+      </div>
+      <div class="cs-next">
+        <p class="cs-next-k"><span>Projet suivant</span><span>${PROJECTS.indexOf(next)+1}/${PROJECTS.length}</span></p>
+        <div class="pcell cs-pcell">${card(next)}</div>
+      </div>
+    </section>`;
   { const N=PROJECTS.length, c=x=>(CARD[x.id]||{t:x.title}).t;
     document.getElementById("dk-cat").textContent=`${i+1}/${N}`;
     const dp=document.getElementById("dk-prev"), dn=document.getElementById("dk-next");
@@ -2183,7 +2201,7 @@ function onScroll(){
     if(key!==navKey) setNav(key);
   }
   { const fb=document.getElementById("float-back"), back=document.querySelector("#study:not([hidden]) .back");
-    const nx=document.querySelector("#study:not([hidden]) .next");
+    const nx=document.querySelector("#study:not([hidden]) .cs-end");
     const on=!!back && back.getBoundingClientRect().bottom<0 && !(nx && nx.getBoundingClientRect().top<innerHeight);
     fb.classList.toggle("show",on); fb.tabIndex=on?0:-1; }
   document.querySelectorAll(".step:not(.seen)").forEach(st=>{ if(st.getBoundingClientRect().top<innerHeight*.8) st.classList.add("seen"); });
