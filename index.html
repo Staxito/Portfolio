@@ -985,10 +985,12 @@ html,body{overflow-x:clip}
 .logos::before{top:0}
 .outro{background-image:repeating-linear-gradient(-45deg,var(--hatch) 0 1px,transparent 1px 8px);padding-bottom:clamp(88px,11vw,144px)}
 /* Spacing rhythm: one section gap (--sec) below every block of content; titles open their section */
-:root{--sec:clamp(104px,11vw,168px);--title-gap:clamp(40px,4.6vw,72px)}
+:root{--sec:clamp(72px,8.5vw,128px);--title-gap:clamp(40px,4.6vw,72px)}
 #home .band:not(.figures){padding-top:0;padding-bottom:var(--sec)}
 #home .figures + .band,#home .logos + .band{padding-top:var(--sec)}
 #home .band:last-child{padding-bottom:var(--sec)}
+#about .band{padding-top:var(--sec)}
+#about .ab-hero{padding-bottom:0}
 .band > .title,.all-head h1{margin-bottom:var(--title-gap)}
 .band > .title + .lede{margin:0 0 clamp(36px,4vw,56px)}
 .logos{margin-top:0;padding-block:clamp(36px,4vw,56px);background-image:repeating-linear-gradient(-45deg,var(--hatch) 0 1px,transparent 1px 8px)}
@@ -1037,7 +1039,7 @@ html,body{overflow-x:clip}
 @media (max-width:560px){ .pcell .cstats{grid-template-columns:repeat(3,minmax(0,1fr))} .pcell .case.feat .vis{margin-left:20px} }
 
 /* =====================================================================
-   DA « catalogue industriel » : béton froid, filets durs, angles droits,
+   DA « catalogue industriel » : béton froid, filets durs, angles droits,
    métadonnées en mono façon catalogue de label, et la musique en panneau
    sombre aux reflets irisés. Couche posée par-dessus tout le reste.
    ===================================================================== */
@@ -1276,7 +1278,7 @@ footer.site{border-top:1px solid var(--dash)}
 /* ==== Case study, editorial layout: label on the left, statement + content on the right ==== */
 #study .rail,#study .float-back,.float-back,.deck{display:none!important}
 #study .cs-body{display:block;padding:clamp(40px,5vw,72px) var(--pad) 0}
-#study .step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:0 clamp(24px,4vw,64px);align-items:start;padding-block:clamp(48px,6vw,96px)}
+#study .step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:0 clamp(24px,4vw,64px);align-items:start;padding-block:clamp(40px,4.5vw,64px)}
 #study .step::before{left:0;right:0;border-top:1px solid var(--dash)}
 #study .step:first-child{padding-top:0}
 #study .step-k{position:sticky;top:calc(var(--header-h) + 24px);display:flex;gap:10px;align-items:baseline;padding-top:6px}
@@ -1384,7 +1386,7 @@ footer.site{border-top:1px solid var(--dash)}
     <header class="hero" id="accueil">
       <p class="status" style="--d:0"><i aria-hidden="true"></i>Disponible pour un nouveau poste</p>
       <h1 style="--d:1">Je <span class="rot" id="rot">conçois</span> des interfaces pour des produits innovants.</h1>
-      <p class="intro" style="--d:2">Product designer chez <b>Groupe CF</b>. Depuis 5 ans, je conçois des produits web et mobile, de la recherche utilisateur au design system, et j'accélère la production avec l'IA. À côté, je fais de la musique et de la direction artistique avec le collectif trfcjm.</p>
+      <p class="intro" style="--d:2">Product designer chez <b>Groupe CF</b>. Depuis 5 ans, je conçois des produits web et mobile, de la recherche utilisateur au design system, et j'accélère la production avec l'IA.</p>
     </header>
 
     <section class="figures band" aria-label="Chiffres clés">
@@ -1412,8 +1414,8 @@ footer.site{border-top:1px solid var(--dash)}
           <span class="me-links"><a href="https://www.linkedin.com/in/antoine-s-0aa461179/" target="_blank" rel="noopener" aria-label="LinkedIn (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z" fill="currentColor" stroke="none"/></svg></a><a href="mailto:antoine.stax@gmail.com" aria-label="M'écrire un e-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></span></div>
         <div class="me-text">
           <p class="me-hi">Salut, moi c'est Antoine.</p>
-          <p>Avant de dessiner, je me pose une question : <em>qu'est-ce qui bloque vraiment ?</em> Depuis 5 ans, de l'e-santé à la fintech, je conçois des produits web et mobile qui simplifient le quotidien de ceux qui les utilisent.</p>
-          <p>Et quand je ne conçois pas d'interfaces, je fais de la musique.</p>
+          <p>Avant de dessiner, je me pose une question : <em>qu'est-ce qui bloque vraiment ?</em> De l'e-santé à la fintech, je conçois des produits qui simplifient le quotidien de ceux qui les utilisent.</p>
+          <p>Le reste du temps, je fais de la musique avec mon collectif.</p>
           <p class="me-sign" aria-hidden="true">Antoine Saint-Amaux</p>
         </div>
         <a class="me-cta" href="#a-propos">En savoir plus sur moi <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -1431,7 +1433,7 @@ footer.site{border-top:1px solid var(--dash)}
         <div class="tq-track">
           <figure class="tq-slide" id="tq-1" role="tabpanel" aria-labelledby="tqb-1">
             <span class="tq-mark" aria-hidden="true">“</span>
-            <blockquote><p>Antoine a su s'adapter à l'environnement dynamique et complexe de notre entreprise, en gardant toujours une attitude positive. Il n'a jamais hésité à se porter volontaire et a toujours fait preuve d'une grande détermination quant à sa montée en compétences en tant que designer. Ses atouts cachés ? <b>Ses soft skills !</b> Il dispose d'une <b>très bonne capacité d'écoute</b>, tant avec ses managers qu'avec les utilisateurs de nos produits, et d'un bon esprit analytique. Designer passionné aux multiples talents, il saura apporter à vos produits la valeur ajoutée dont ils ont besoin.</p></blockquote>
+            <blockquote><p>Antoine a su s'adapter à l'environnement dynamique et complexe de notre entreprise, en gardant toujours une attitude positive. Il n'a jamais hésité à se porter volontaire et a toujours fait preuve d'une grande détermination quant à sa montée en compétences en tant que designer. Ses atouts cachés ? <b>Ses soft skills !</b> Il dispose d'une <b>très bonne capacité d'écoute</b>, tant avec ses managers qu'avec les utilisateurs de nos produits, et d'un bon esprit analytique. Designer passionné aux multiples talents, il saura apporter à vos produits la valeur ajoutée dont ils ont besoin.</p></blockquote>
             <figcaption><b>Marie-Agnès N.</b><span>Lead Product</span></figcaption>
           </figure>
           <figure class="tq-slide" id="tq-2" role="tabpanel" aria-labelledby="tqb-2">
@@ -1444,7 +1446,7 @@ footer.site{border-top:1px solid var(--dash)}
     </section>
 
     <section class="band outro" aria-labelledby="t-outro">
-      <h2 class="title" id="t-outro">On fait connaissance ?</h2>
+      <h2 class="title" id="t-outro">On fait connaissance ?</h2>
       <div class="outro-links">
         <a class="pill solid" href="mailto:antoine.stax@gmail.com">antoine.stax@gmail.com</a>
         <a class="pill" href="https://www.linkedin.com/in/antoine-s-0aa461179/" target="_blank" rel="noopener">LinkedIn</a>
@@ -1468,11 +1470,10 @@ footer.site{border-top:1px solid var(--dash)}
       <h1>À propos</h1>
       <div class="ab-story">
         <div class="ab-text">
-          <p>Je suis product designer chez <b>Groupe CF</b>. Depuis 5 ans, je conçois des produits web et mobile, de la recherche utilisateur au design system.</p>
+          <p>Product designer chez <b>Groupe CF</b>, je conçois depuis 5 ans des produits web et mobile, de la recherche utilisateur au design system.</p>
           <p>J'ai commencé par le graphisme à LISAA, puis je me suis tourné vers l'UX à l'ESD. J'ai conçu mes premiers MVP dans l'e-santé chez Skezi, puis simplifié les dossiers de primes de la rénovation énergétique chez Consoneo. Chez Groupe CF, je suis le seul designer face à 10 développeurs.</p>
-          <p>Ce qui me guide : comprendre ce qui bloque vraiment avant de dessiner, et prouver vite qu'une idée tient. Aujourd'hui, j'accélère tout le workflow avec l'IA, de la documentation au prototype codé.</p>
-          <p>À côté, je co-dirige le collectif trfcjm : musique, direction artistique et branding.</p>
-          <p class="ab-quote">« Savoir quand enlever plutôt qu'ajouter. »</p>
+          <p>Ce qui me guide : comprendre ce qui bloque vraiment avant de dessiner, et prouver vite qu'une idée tient.</p>
+          <p class="ab-quote">« Savoir quand enlever plutôt qu'ajouter. »</p>
         </div>
         <div class="ab-photo"><img data-asset="portrait" alt="Portrait d'Antoine Saint-Amaux" width="480" height="480" loading="lazy"></div>
       </div>
@@ -1515,10 +1516,10 @@ footer.site{border-top:1px solid var(--dash)}
     <section class="band" id="competences" aria-labelledby="t-skills">
       <h2 class="title" id="t-skills">Compétences</h2>
       <div class="skills">
-        <div><h3>Figma et IA</h3><p>Figma au quotidien, à un niveau expert : variables, composants, prototypes. Aujourd'hui, je construis avec Claude pour optimiser tout le workflow, de la documentation au prototype codé.</p></div>
+        <div><h3>Figma et IA</h3><p>Figma à un niveau expert : variables, composants, prototypes. Avec Claude, j'accélère tout le workflow, de la documentation au prototype codé.</p></div>
         <div><h3>Product design</h3><p>Une base de graphiste, puis une dizaine de produits conçus de bout en bout : 4 applications mobiles, 9 sites web et plusieurs outils internes.</p></div>
         <div><h3>Design systems</h3><p>Le CFDS créé de zéro chez Groupe CF : tokens multi-marques, mode sombre natif et 34 composants documentés jusqu'au code.</p></div>
-        <div><h3>Organisation</h3><p>J'optimise les workflows : un brief par ticket, chaque décision documentée, et un prototype pour valider avant de développer.</p></div>
+        <div><h3>Organisation</h3><p>Un brief par ticket, chaque décision documentée, et un prototype pour valider avant de développer.</p></div>
       </div>
     </section>
     <section class="band" aria-labelledby="t-stack">
@@ -1527,7 +1528,7 @@ footer.site{border-top:1px solid var(--dash)}
     </section>
     <section class="band" id="methode" aria-labelledby="t-real">
       <h2 class="title" id="t-real">Ma méthode</h2>
-      <p class="real-lede">Je m'adapte à l'organisation de chaque entreprise. Chaque contrainte appelle sa réponse.</p>
+      <p class="real-lede">Je m'adapte à l'organisation de chaque entreprise : à chaque contrainte, sa réponse.</p>
       <div class="patch" role="table" aria-label="Contraintes et réponses">
         <div class="pc-head" role="row"><span role="columnheader">Ce qui coince</span><span aria-hidden="true"></span><span role="columnheader">Ce que je fais</span></div>
         <div class="pc-row" role="row"><span role="cell">L'accès aux clients est restreint</span><i aria-hidden="true"></i><span role="cell">J'interroge les experts métiers qui leur parlent chaque jour</span></div>
@@ -1538,16 +1539,15 @@ footer.site{border-top:1px solid var(--dash)}
         <h3>Ce qui ne bouge pas</h3>
         <ul><li>Partir du terrain</li><li>Documenter chaque décision dans le design system</li><li>Laisser le dernier mot à l'utilisateur</li></ul>
       </div>
-      <p class="real-cta">Vous cherchez quelqu'un qui avance vite sans sacrifier la qualité ? <a href="mailto:antoine.stax@gmail.com">Parlons-en</a>.</p>
     </section>
     <section class="band music" aria-labelledby="t-music">
-      <h2 class="title" id="t-music">Le collectif<span class="tmeta" aria-hidden="true">trfcjm · depuis 2022</span></h2>
-      <p class="lede">Depuis 2022, je co-dirige <a href="https://www.instagram.com/trfcjm/" target="_blank" rel="noopener" aria-label="@trfcjm sur Instagram (nouvel onglet)">@trfcjm</a>, un collectif créatif : direction artistique, branding et musique, en toute liberté.</p>
-      <p class="lede lede-2">La musique n'est pas un à-côté : elle nourrit ma façon de concevoir. Le rythme d'un parcours, la texture d'une interface, et savoir quand enlever plutôt qu'ajouter.</p>
+      <h2 class="title" id="t-music">Le collectif<span class="tmeta" aria-hidden="true">trfcjm</span></h2>
+      <p class="lede">Depuis 2022, je co-dirige <a href="https://www.instagram.com/trfcjm/" target="_blank" rel="noopener" aria-label="@trfcjm sur Instagram (nouvel onglet)">@trfcjm</a>, un collectif créatif : musique, direction artistique et branding.</p>
+      <p class="lede lede-2">La musique nourrit ma façon de concevoir : le rythme d'un parcours, la texture d'une interface.</p>
       <div class="covers" id="covers"></div>
     </section>
     <section class="band outro" aria-labelledby="t-outro2">
-      <h2 class="title" id="t-outro2">On fait connaissance ?</h2>
+      <h2 class="title" id="t-outro2">On fait connaissance ?</h2>
       <div class="outro-links">
         <a class="pill solid" href="mailto:antoine.stax@gmail.com">antoine.stax@gmail.com</a>
         <a class="pill" href="https://www.linkedin.com/in/antoine-s-0aa461179/" target="_blank" rel="noopener">LinkedIn</a>
@@ -1571,7 +1571,7 @@ footer.site{border-top:1px solid var(--dash)}
   <div class="modal-grid">
     <a class="cv-thumb" href="media/CV_Antoine_Saint-Amaux.pdf" target="_blank" rel="noopener" aria-label="Ouvrir le CV en PDF dans un nouvel onglet"><img id="cv-preview" alt="Aperçu du CV d'Antoine Saint-Amaux"><span>Ouvrir le CV</span></a>
     <div class="modal-body">
-      <h2 id="contact-title">On fait connaissance ?</h2>
+      <h2 id="contact-title">On fait connaissance ?</h2>
       <div class="mail"><span>antoine.stax@gmail.com</span><button type="button" id="copy-mail">Copier</button></div>
       <div class="modal-actions">
         <a class="btn primary" href="mailto:antoine.stax@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>M'écrire un e-mail</a>
@@ -1654,9 +1654,9 @@ const PROJECTS = [
       {img:"hub_cfc", cap:"CF Compagnon s'ouvre depuis le dashboard et oriente vers la bonne expertise."},
       {video:"media/cf-compagnon.mp4", poster:"cfc_poster", narrow:true, cap:"La démo codée avec Claude Code : questions suggérées, conseil pratique et mise en relation avec un expert."}
     ]},
-    resultats:{lead:"Un portail validé par les experts métiers, prêt à développer.", blocks:[
+    resultats:{lead:"Une vision validée, et une V1 recentrée sur l'essentiel.", blocks:[
       {stats:[["1 → 7","expertises couvertes par le portail"],["2","supports : ordinateur et mobile"],["1","seul point d'entrée pour le dirigeant"]]},
-      {p:"La prochaine étape est le développement, puis la mise en production. Il est trop tôt pour présenter des KPI : le résultat concret, c'est un portail prêt à construire."}
+      {p:"Prochaine étape : le développement, puis la mise en production. Il est trop tôt pour des KPI."}
     ], takeaway:"Ce projet m'a appris à décider sous forte incertitude, en transformant la connaissance des experts en hypothèses produit. Avec plus de temps, je confronterais ces hypothèses aux clients eux-mêmes, et je suivrais des métriques dès la mise en production."}
    }},
   {id:"projet-2", tint:"#F3F4F7", tintD:"#1F1F27", vis:"system", img:"ds_hero", fit:"contain", heroImg:"ds_cover",
@@ -1668,7 +1668,7 @@ const PROJECTS = [
    enjeu:"Porter toutes les marques du groupe dans un seul produit cohérent.",
    demarche:"Des fondations en 4 collections de tokens, puis 34 composants documentés avec les développeurs.",
    livre:"Une librairie unique, un mode sombre natif et la parité Figma ↔ code.",
-   stepList:[{k:"contexte",t:"Le contexte"},{k:"probleme",t:"Le problème"},{k:"fondations",t:"Les fondations"},{k:"composants",t:"Les composants"},{k:"resultats",t:"Le résultat"}],
+   stepList:[{k:"contexte",t:"Contexte"},{k:"probleme",t:"Problème"},{k:"fondations",t:"Fondations"},{k:"composants",t:"Composants"},{k:"resultats",t:"Résultats"}],
    steps:{
     contexte:{lead:"Sept expertises, sept marques, un seul portail.", blocks:[
       {p:"Fin 2025, le Groupe CF ouvre son portail client à ses sept expertises : comptabilité, audit, avocats… Chacune garde sa marque. Pour que le portail reste cohérent, il fallait un socle commun."},
@@ -1682,17 +1682,17 @@ const PROJECTS = [
       {plist:[["Une seule librairie pour toutes les marques","Changer de marque ne demande jamais de dupliquer un composant."],["Un mode sombre natif","Le thème se règle dans les tokens, pas écran par écran."],["Un seul langage entre design et code","Le nom d'un token dans Figma est le même dans le CSS."]]}
     ]},
     fondations:{lead:"D'abord les tokens, ensuite les composants.", blocks:[
-      {p:"J'ai remplacé les valeurs en dur par quatre couches de tokens. Chaque couche ne parle qu'à la suivante : un composant ne voit jamais une couleur brute."},
+      {p:"J'ai remplacé les valeurs en dur par quatre couches de tokens. Chaque couche ne lit que la précédente."},
       {tokflow:{
         cols:[
           ["Primitives","base-colors-tokens","325 couleurs brutes, communes à tout le groupe.","1 mode","base/blue/500"],
           ["Marques","Brand-colors","Une palette de 15 nuances par marque, de 50 à 950.","10 marques","data-brand=\"audit\""],
           ["Sémantiques","CF Theme","260 rôles d'usage : surface, interactif, feedback… La seule source de couleur des composants.","Clair · Sombre","interactive/bg/primary/default"],
-          ["Composants","Librairie","34 composants. Ils ne lisent que des tokens sémantiques, jamais une couleur brute.","1 seule version","Button · primary"]],
+          ["Composants","Librairie","34 composants, qui ne lisent que des tokens sémantiques.","1 seule version","Button · primary"]],
         side:["Dimensions","CF-global-tokens","81 tokens d'espacement, de rayon, de bordure et d'élévation : la seule source pour les tailles."]},
-        cap:"Chaque couche ne lit que la précédente. Changer de marque ou de thème change une source, jamais un composant."},
+        cap:"Changer de marque ou de thème modifie une source, jamais un composant."},
       {h:"Un nommage qui se lit comme une phrase"},
-      {p:"Chaque nom suit la même grammaire : catégorie / propriété / intention / variante. <code>interactive/bg/primary/hover</code> se lit « fond d'un élément interactif primaire, au survol »."},
+      {p:"Chaque nom suit la même grammaire : catégorie / propriété / intention / variante. <code>interactive/bg/primary/hover</code> se lit « fond d'un élément interactif primaire, au survol »."},
       {p:"Le même nom devient une variable CSS et un utilitaire Tailwind, par une conversion automatique. Personne ne renomme à la main."},
       {table:{head:["Figma","Variable CSS","Tailwind v4"], rows:[
         ["surface/text/grey/normal","--surface-text-grey-normal","text-(--surface-text-grey-normal)"],
@@ -1753,7 +1753,7 @@ const PROJECTS = [
     solution:{lead:"Un algorithme propose l'affectation, l'utilisateur valide en un clic.", blocks:[
       {layers:[
         ["Analyse de l'historique","L'algorithme étudie les affectations passées de chaque utilisateur.","libellé · montant · émetteur"],
-        ["Suggestion « Pré-affecté »","Quand une opération ressemble à une opération déjà catégorisée, le système propose automatiquement une affectation.","statut : pré-affecté"],
+        ["Suggestion « Pré-affecté »","Quand une opération ressemble à une opération déjà catégorisée, le système propose automatiquement une affectation.","statut : pré-affecté"],
         ["Validation ou correction","L'utilisateur valide en un clic, ou corrige si nécessaire.","1 clic"],
         ["Apprentissage","Chaque correction est réinjectée dans le modèle pour les cycles suivants.","précision ↑"]]},
       {img:"it3_hero", cap:"Les opérations pré-affectées se sélectionnent en groupe et se valident d'un coup."},
@@ -1764,19 +1764,18 @@ const PROJECTS = [
     ]},
     decisions:{lead:"Trois choix ont fait accepter l'automatisation.", blocks:[
       {decisions:[
-        ["Ne jamais valider à la place de l'utilisateur","Le mode « Pré-affecté » propose, l'utilisateur décide, et la suggestion reste modifiable. Ce choix a été décisif pour l'acceptation."],
+        ["Ne jamais valider à la place de l'utilisateur","Le mode « Pré-affecté » propose, l'utilisateur décide, et la suggestion reste modifiable. Ce choix a été décisif pour l'acceptation."],
         ["Montrer le niveau de confiance","Un indicateur visuel de confiance a réduit les hésitations : les utilisateurs validaient plus vite quand l'interface signalait une forte certitude."],
-        ["Une barre « Tout valider » contextuelle","Elle apparaît dès qu'on sélectionne des opérations. Simple et visible, c'est elle qui a le plus fait progresser l'usage."]]}
+        ["Une barre « Tout valider » contextuelle","Elle apparaît dès qu'on sélectionne des opérations. Simple et visible, c'est elle qui a le plus fait progresser l'usage."]]}
     ]},
     resultats:{lead:"L'algorithme s'améliore avec l'usage : sa précision est passée de 86 % à 97 % en 3 mois.", blocks:[
       {stats:[["86 → 97 %","de précision des suggestions en 3 mois"],["−80 %","d'actions manuelles"],["5","actions pour valider un mois entier"]]},
-      {p:"La précision progresse grâce aux corrections des utilisateurs, réinjectées dans le modèle."}
     ], takeaway:"La confiance précède l'adoption. Montrer le niveau de certitude et laisser le dernier mot à l'utilisateur ont davantage compté que la performance brute de l'algorithme."}
    }},
   {id:"projet-4", tint:"#DDEDE8", tintD:"#1C2A26", vis:"backoffice", img:"bo_hero", fit:"contain", heroImg:"bo_hero",
    company:"Consoneo", sector:"Cleantech", years:"2023–2024", role:"Product designer", platform:"Web (back-office)",
    period:"Juin 2023 – janv. 2024", team:"3 designers, 10 devs, équipe engineering, PO",
-   tags:["Product design","B2C","User research"],
+   tags:["Product design","Outil interne","User research"],
    title:"Refondre un back-office pour faciliter la gestion des dossiers d'économies d'énergie",
    subtitle:"Aider les équipes support de Consoneo à traiter les dossiers CEE plus vite et plus sereinement.",
    enjeu:"Rendre les données des dossiers CEE lisibles pour les équipes support.",
@@ -1831,7 +1830,7 @@ const PROJECTS = [
       {p:"Consoneo est une plateforme SaaS de financement et de gestion des aides à la rénovation énergétique. Basée à Bordeaux, elle est experte des Certificats d'Économies d'Énergie (CEE) depuis 2012."},
       {stats:[["12 000","installateurs partenaires"],["320 000","dossiers initiés"],["300 M€","de primes versées"]]},
       {p:"Pactab est son application pour les installateurs de pompes à chaleur, de la prévisite au suivi de chantier. Elle couvrait déjà le dimensionnement, le devis, l'offre de prime et le suivi, mais uniquement sur tablette."},
-      {img:"pac_field", cap:"Sur un chantier, l'installateur a son téléphone en poche, pas une tablette."},
+      {img:"pac_field", cap:"Sur le chantier, l'installateur n'a que son téléphone."},
       {p:"Sur le terrain, la gestion des dossiers, administrative et réglementée, poussait donc à repasser par le bureau."}
     ]},
     probleme:{lead:"Comment créer un devis, vérifier l'éligibilité aux primes et faire avancer un dossier, seul sur un chantier, avec son seul téléphone ?", blocks:[
@@ -1842,28 +1841,27 @@ const PROJECTS = [
       {items:[["Fluidifier la création des dossiers","Simuler l'éligibilité aux primes plus vite, directement avec le client."],["Gagner du temps sur les visites","Avancer le dossier sur place pour rendre chaque visite plus efficace."]]}
     ]},
     utilisateurs:{lead:"Les installateurs de pompes à chaleur, sur le chantier, face à leur client.", blocks:[
-      {users:[["Installateurs de pompes à chaleur","Ils traitent leurs dossiers entre deux tâches, debout, souvent une main occupée.","App mobile, sur le chantier"],["Clients du chantier","Ils découvrent l'offre de prime et décident du devis pendant la visite.","Offre de prime et devis sur place"]]}
+      {users:[["Installateurs de pompes à chaleur","Ils traitent leurs dossiers par morceaux, entre deux tâches.","App mobile, sur le chantier"],["Clients du chantier","Ils découvrent l'offre de prime et décident du devis pendant la visite.","Offre de prime et devis sur place"]]}
     ]},
     exploration:{lead:"Un installateur traite rarement un dossier d'un bloc : il avance par fenêtres disponibles.", blocks:[
-      {p:"Les entretiens avec les installateurs l'ont montré : un dossier se traite par morceaux, au fil de la journée et de l'avancement du chantier."},
+      {p:"Les entretiens avec les installateurs l'ont montré : un dossier avance au fil de la journée et du chantier."},
       {p:"Au sein de l'équipe design, j'ai pris en charge le user flow, l'adaptation de la tablette au téléphone et une large part de l'UI. Le parcours Pactab a été repris pour un écran de téléphone, un usage à une main et l'extérieur."}
     ]},
     solution:{lead:"Un parcours calé sur le chantier, qui se reprend étape par étape.", blocks:[
       {items:[["Des photos rattachées au dossier","Prises sur place, elles s'ajoutent directement au bon dossier."],["Le devis créé avec le client","Il se construit pendant la visite, sans repasser par le bureau."],["L'éligibilité aux primes vérifiée","Le montant de la prime s'affiche avant de présenter l'offre."],["Un dossier qui se reprend","Chaque étape se complète au fil de l'avancement du chantier."]]},
       {img:"pac_screens", cap:"Le parcours mobile, de la prévisite technique au dossier complet."},
       {h:"Des choix d'interface pour l'extérieur"},
-      {p:"Texte lisible en plein jour, cibles tactiles larges et saisies réduites : chaque écran se remplit vite, debout, d'une main."}
+      {p:"Texte lisible en plein jour, cibles tactiles larges et saisies réduites : chaque écran se remplit vite."}
     ]},
     decisions:{lead:"Quatre décisions ont façonné l'app mobile.", blocks:[
       {decisions:[
-        ["Passer de la tablette au téléphone","L'outil de terrain, c'est le téléphone déjà en poche, pas un appareil qu'on ne sort pas sur un chantier."],
+        ["Passer de la tablette au téléphone","L'outil de terrain, c'est celui qu'on a déjà en poche."],
         ["Découper le dossier en étapes à reprendre","Le parcours suit les moments disponibles de l'installateur au lieu d'imposer un traitement d'un bloc."],
         ["Créer le devis avec le client, sur place","La visite devient un moment de décision, au lieu d'un aller-retour par le bureau."],
-        ["Concevoir pour un usage debout, une main libre","Un formulaire se met en brouillon pour laisser la place à l'échange. Les points d'éligibilité MaPrimeRénov' sont accessibles en un geste, et le client voit tout en toute transparence."]]}
+        ["Concevoir pour un usage debout, une main libre","Un formulaire se met en brouillon pour laisser la place à l'échange. Les points d'éligibilité MaPrimeRénov' sont accessibles en un geste, et le client suit tout en transparence."]]}
     ]},
-    resultats:{lead:"Pactab mobile est en production et vendu aux sociétés d'installateurs de Consoneo.", blocks:[
-      {p:"Le déploiement est récent : il est trop tôt pour mesurer l'usage de la version mobile. Les indicateurs à suivre sont le temps gagné par visite, les dossiers bouclés sur place et l'adoption."},
-      {p:"L'outil est vendu et intégré à l'écosystème de Consoneo, ce qui valide la solution côté marché. Prochaine étape : mesurer l'usage réel une fois le déploiement installé."}
+    resultats:{lead:"Une app vendue et intégrée à l'écosystème Consoneo.", blocks:[
+      {p:"La vente valide la solution côté marché. Le déploiement est récent : prochaine étape, mesurer le temps gagné par visite, les dossiers bouclés sur place et l'adoption."}
     ], takeaway:"Concevoir pour le terrain m'a appris à partir du moment d'usage réel, pas de l'écran. La meilleure interface ne sert à rien si l'installateur n'a pas les mains libres pour s'en servir."}
    }}
 ];
@@ -1916,7 +1914,7 @@ const card = p => { const c=CARD[p.id]||{t:p.title,sub:p.subtitle,k:[]};
       <div class="vis">${visual(p)}</div>
     </a>`; };
 /* Case-study background, sampled from each project's main image: light mode, dark mode, and whether the light-mode colour is dark */
-const IMM={"projet-1":["#D5DCDE","#1C2224",0],"projet-2":["#E1E2E6","#1C1D21",0],"projet-3":["#CFC3B6","#2A251F",0],"projet-4":["#DEEDE8","#1C2A26",0],"projet-5":["#A9B7B8","#1E2628",0]};
+const IMM={"projet-1":["#D5DCDE","#1C2224",0],"projet-2":["#E3E5F6","#1B1C26",0],"projet-3":["#CFC3B6","#2A251F",0],"projet-4":["#DEEDE8","#1C2A26",0],"projet-5":["#A9B7B8","#1E2628",0]};
 const NAME={"projet-1":"HubCF","projet-2":"CFDS","projet-3":"iZzy","projet-4":"Back-office CEE","projet-5":"Pactab"};
 const POS=p=>`${PROJECTS.indexOf(p)+1}/${PROJECTS.length}`;
 { const mi=document.getElementById("mark-img"); if(mi&&ASSETS.me) mi.src=ASSETS.me; }
@@ -2009,7 +2007,7 @@ function stepBody(p,s){
             <div class="takeaway"><span>À retenir</span><p><em class="todo">Un enseignement ou une décision.</em></p></div>`;
 }
 /* TL;DR: the three things a recruiter scans first */
-const tldr = p => { const st=p.steps||{}; const rows=[["Le problème",st.probleme?.lead||p.enjeu],["Ce que j'ai fait",p.demarche],["Le résultat",st.resultats?.lead||p.livre]].filter(r=>r[1]);
+const tldr = p => { const st=p.steps||{}; const rows=[["L'enjeu",p.enjeu||st.probleme?.lead],["Ce que j'ai fait",p.demarche],["Le résultat",p.livre||st.resultats?.lead]].filter(r=>r[1]);
   return `<dl class="tldr" aria-label="En bref">${rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`; };
 function renderStudy(p){
   CUR_STEPS=p.stepList||STEPS; const STEPS_=CUR_STEPS;
@@ -2053,7 +2051,7 @@ function renderStudy(p){
     </div>
     <section class="cs-end" aria-label="Pour continuer">
       <div class="cs-contact" aria-labelledby="cs-ct">
-        <h2 id="cs-ct">Ce projet vous parle ?</h2>
+        <h2 id="cs-ct">Ce projet vous parle ?</h2>
         <p>Je cherche mon prochain poste de product designer. Parlons de vos produits.</p>
         <div class="outro-links">
           <a class="pill solid" href="mailto:antoine.stax@gmail.com">antoine.stax@gmail.com</a>
