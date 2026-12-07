@@ -1472,10 +1472,7 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom, 0px))}
 @media (max-width:700px){ #about .ab-hero{padding-inline:0} .ab-hero h1{margin-bottom:8px} }
 
 /* ==== DA sobre : fond clair, sans hachures ni rails, surligneur pour les mots clés ==== */
-:root{--hl:#F4E36B;--hl-ink:#17181B}
-:root[data-theme="dark"]{--hl:#6E6224;--hl-ink:#FFF7C8}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hl:#6E6224;--hl-ink:#FFF7C8}}
-mark{background:linear-gradient(transparent 12%,var(--hl) 12%,var(--hl) 92%,transparent 92%);color:var(--hl-ink);padding:0 .12em;margin:0 -.04em;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-weight:inherit}
+mark{background:none;color:inherit;padding:0;margin:0}
 .frame::before,.frame::after,.bg{display:none!important}
 body .frame{border-inline:0!important}
 .outro,.logos,.figures,.pyear,.hatch,#about .outro{background-image:none!important}
@@ -2245,10 +2242,6 @@ function renderStudy(p){
           <a class="pill" href="#contact" data-open="contact">Mon CV</a>
         </div>
       </div>
-      <nav class="cs-pn" aria-label="Autres projets">
-        <a href="#${prev.id}" rel="prev"><span class="cs-pn-k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Projet précédent</span><b>${(CARD[prev.id]||{t:prev.title}).t}</b></a>
-        <a href="#${next.id}" rel="next"><span class="cs-pn-k">Projet suivant<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><b>${(CARD[next.id]||{t:next.title}).t}</b></a>
-      </nav>
     </section>`;
   { const N=PROJECTS.length, c=x=>(CARD[x.id]||{t:x.title}).t;
     document.getElementById("dk-cat").textContent=`${i+1}/${N}`;
