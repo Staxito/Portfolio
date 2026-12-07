@@ -903,6 +903,123 @@ html,body{overflow-x:clip}
   .pcell .case.feat .vis{margin:0 0 0 clamp(24px,3vw,40px);aspect-ratio:16/10}
 }
 @media (max-width:560px){ .pcell .cstats{grid-template-columns:repeat(3,minmax(0,1fr))} .pcell .case.feat .vis{margin-left:20px} }
+
+/* =====================================================================
+   DA « catalogue industriel » : béton froid, filets durs, angles droits,
+   métadonnées en mono façon catalogue de label, et la musique en panneau
+   sombre aux reflets irisés. Couche posée par-dessus tout le reste.
+   ===================================================================== */
+:root{
+  --bg:#E2E2DE; --card:#EAEAE7; --chip:#D3D3CE; --white:#EFEFEC; --ink:#111111; --muted:#5C5C58; --soft:#8A8A84;
+  --dash:#C2C2BC; --card-border:#C2C2BC; --text2:#383835; --text3:#383835; --on-ink:#E2E2DE; --nav:rgba(226,226,222,.82);
+  --study-bg:#EAEAE7; --pt-now:#EAEAE7; --foot:#E2E2DE; --hatch:rgba(17,17,17,.13); --live:#2FC24A;
+  --il:#D3D3CE; --is:#F2F2EF; --ii:#111111; --ia:#8A8A84; --ib:#C2C2BC;
+  --f-mono:"Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --sleeve:#0D0D0D; --sleeve-ink:#E6E6E1; --sleeve-mute:#8C8C87; --sleeve-rule:#2A2A28;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not([data-look="light"]){
+  --bg:#131313; --card:#1A1A1A; --chip:#252525; --white:#1D1D1D; --ink:#E6E6E1; --muted:#8E8E88; --soft:#666662;
+  --dash:#2C2C2A; --card-border:#2C2C2A; --text2:#C9C9C3; --text3:#C9C9C3; --on-ink:#131313; --nav:rgba(19,19,19,.82);
+  --study-bg:#1A1A1A; --pt-now:#1A1A1A; --foot:#131313; --hatch:rgba(230,230,225,.09);
+  --il:#2C2C2A; --is:#1D1D1D; --ii:#E6E6E1; --ia:#666662; --ib:#2C2C2A; --sleeve:#080808}}
+:root[data-theme="dark"]:not([data-look="light"]), :root[data-look="dark"]{
+  --bg:#131313; --card:#1A1A1A; --chip:#252525; --white:#1D1D1D; --ink:#E6E6E1; --muted:#8E8E88; --soft:#666662;
+  --dash:#2C2C2A; --card-border:#2C2C2A; --text2:#C9C9C3; --text3:#C9C9C3; --on-ink:#131313; --nav:rgba(19,19,19,.82);
+  --study-bg:#1A1A1A; --pt-now:#1A1A1A; --foot:#131313; --hatch:rgba(230,230,225,.09);
+  --il:#2C2C2A; --is:#1D1D1D; --ii:#E6E6E1; --ia:#666662; --ib:#2C2C2A; --sleeve:#080808}
+
+/* Matter: flat concrete + a fixed film grain instead of the soft gradient */
+body{background:var(--bg)}
+.bg{animation:none!important;background:none!important}
+.bg::before,.bg::after{content:none!important}
+body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.07;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-look="dark"] body::after{mix-blend-mode:screen;opacity:.05}
+@media (prefers-color-scheme: dark){:root:not([data-look="light"]) body::after{mix-blend-mode:screen;opacity:.05}}
+
+/* Hard edges everywhere; only meaningful dots stay round */
+body *{border-radius:0!important}
+.ba-line i,.method i,.sq-start,.sq-end,.cv li::before,.xp li::before{border-radius:50%!important}
+.case,.cm-list,.modal,.sheet{box-shadow:none!important}
+
+/* Type: tighter display, mono for every piece of metadata */
+h1,h2,h3{letter-spacing:-.05em!important}
+.hero h1{font-weight:500;letter-spacing:-.06em!important;max-width:16ch}
+.title,.all-head h1{font-weight:500}
+.ctx,.case .ctx,.pyear,.tmeta,.cstats dd,.track span,.xp time,.cv time,.ex-role,.edu time,.edu span,.status,.cv-group h3,.edu h3,
+.method small,figcaption,.covers figcaption,footer.site,.cm-main span,.q figcaption span span,.q figcaption em,
+.cs-head .ctx,.cs-head dl span,.rail,.stepbar,.sq-start + .sq-end ~ figcaption{font-family:var(--f-mono)!important;letter-spacing:0!important}
+.case .ctx,.cstats dd,.track span,.xp time,.edu time,.ex-role,.tmeta,.status,.cv-group h3,.edu h3,.method small{font-size:12px!important;line-height:1.45!important;text-transform:none}
+.cstats dt,.track b{font-family:var(--f-display);font-weight:500;letter-spacing:-.05em!important}
+
+/* Section title band: catalogue meta on the right */
+.band > .title{display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.tmeta{color:var(--muted);font-weight:400;white-space:nowrap}
+
+/* Hero: status as a plain mono line, square live light */
+.status{background:none!important;border:0!important;padding:0!important;color:var(--muted)}
+.status i{border-radius:0!important;width:8px;height:8px}
+.status i::after{border-radius:0!important}
+.hero .intro{max-width:52ch}
+
+/* Rotating word: a short signal glitch instead of a fade */
+.rot.out{opacity:1!important;transform:none!important;animation:sig .3s steps(3,end) both}
+@keyframes sig{
+  0%{text-shadow:none;clip-path:inset(0 0 0 0);transform:none}
+  30%{text-shadow:-3px 0 rgba(255,0,90,.7),3px 0 rgba(0,200,255,.7);clip-path:inset(18% 0 46% 0);transform:translateX(4px) skewX(-8deg)}
+  60%{text-shadow:2px 0 rgba(255,0,90,.7),-2px 0 rgba(0,200,255,.7);clip-path:inset(56% 0 8% 0);transform:translateX(-3px)}
+  100%{text-shadow:none;clip-path:inset(0 0 100% 0);transform:none}}
+
+/* Buttons and pills: rectangular, outlined, invert on hover */
+.btn,.outro-links .pill,.cm-trigger,.theme{background:transparent!important;border:1px solid var(--ink)!important;color:var(--ink)!important}
+.btn:hover,.outro-links .pill:hover,.cm-trigger:hover,.theme:hover{background:var(--ink)!important;color:var(--on-ink)!important}
+.outro-links .pill.solid{background:var(--ink)!important;color:var(--on-ink)!important}
+.outro-links .pill.solid:hover{background:transparent!important;color:var(--ink)!important}
+.theme svg{stroke:currentColor}
+.cm-list{background:var(--bg)!important;border:1px solid var(--ink)!important}
+.cm-ic{background:transparent!important}
+
+/* Project rows: catalogue column (number, year, format) */
+.pyear span{display:grid;gap:6px}
+.pyear b{font:500 clamp(20px,2vw,26px)/1 var(--f-mono);letter-spacing:-.02em;color:var(--ink)}
+.pyear i{font:400 12px/1.4 var(--f-mono);font-style:normal;color:var(--muted)}
+.pcell .case,.pcell .case.feat{background:var(--card)!important;border:1px solid var(--dash)!important}
+.pcell .case:hover{border-color:var(--ink)!important}
+.pcell .case.feat .vis{border:0;border-left:1px solid var(--dash);margin:0!important;background:var(--chip)}
+.pcell .cstats{border-top:1px solid var(--dash)}
+@media (max-width:900px){ .pcell .case.feat .vis{border-left:0;border-top:1px solid var(--dash)} .pyear span{grid-auto-flow:column;justify-content:start;align-items:baseline;gap:14px} }
+
+/* Figures strip: mono labels already; numbers sit on the hatch */
+.track li{border-left:1px solid var(--dash)}
+
+/* ---------- Music: the dark sleeve, full bleed, iridescent haze ---------- */
+.music{--ink:var(--sleeve-ink);--muted:var(--sleeve-mute);--text2:#BDBDB7;--dash:var(--sleeve-rule);--soft:var(--sleeve-mute);
+  position:relative;z-index:1;isolation:isolate;color:var(--sleeve-ink);background:var(--sleeve);
+  box-shadow:0 0 0 100vmax var(--sleeve);clip-path:inset(0 -100vmax)}
+.music::before{content:"";position:absolute;inset:0 -100vmax;z-index:-1;pointer-events:none;opacity:.9;
+  background:radial-gradient(60% 50% at 18% 12%,rgba(120,132,255,.22),transparent 70%),
+             radial-gradient(45% 40% at 88% 78%,rgba(255,110,200,.16),transparent 70%),
+             radial-gradient(35% 30% at 60% 40%,rgba(90,255,210,.08),transparent 70%)}
+.music .title{color:var(--sleeve-ink)}
+.music .title::before,.music .title::after{background:var(--sleeve-rule)}
+.music .lede{color:#BDBDB7;max-width:52ch}
+.music .lede a{color:var(--sleeve-ink)}
+.music .lede-2{font-family:var(--f-text)!important;font-size:16px!important;line-height:1.55!important;color:var(--sleeve-mute)!important;margin-top:calc(-1 * clamp(16px,2vw,28px))}
+.covers{gap:1px;background:var(--sleeve-rule);border:1px solid var(--sleeve-rule)}
+.covers figure{margin:0;background:var(--sleeve);display:grid}
+.covers figure > div{background:transparent!important;padding:clamp(14px,2vw,24px);border:0}
+.covers figcaption{display:flex;justify-content:space-between;gap:12px;padding:12px clamp(14px,2vw,24px);border-top:1px solid var(--sleeve-rule);font-size:12px;color:var(--sleeve-mute)}
+.covers figcaption b{font-weight:500;color:var(--sleeve-ink)}
+.covers figure:hover img{transform:scale(1.03);filter:contrast(1.08) saturate(1.1)}
+@media (max-width:560px){ .covers{grid-template-columns:1fr 1fr 1fr} .covers figcaption{flex-direction:column;gap:2px;padding:8px} .music{padding-inline:0} }
+
+/* Testimonials, skills, tools: square and ruled */
+.tool{background:var(--card)!important;border:1px solid var(--dash)!important}
+footer.site{border-top:1px solid var(--dash)}
+
+/* Case study: catalogue labels in mono */
+.tldr dt,.sheet span,.step .num,#sb-count,.tags li{font-family:var(--f-mono)!important;letter-spacing:0!important;font-size:12px!important;font-weight:400!important}
+.tags li{background:transparent!important;border:1px solid var(--dash)}
 </style>
 
 <div class="bg" aria-hidden="true"></div>
@@ -962,7 +1079,7 @@ html,body{overflow-x:clip}
     <header class="hero" id="accueil">
       <p class="status" style="--d:0"><i aria-hidden="true"></i>Disponible pour un nouveau poste</p>
       <h1 style="--d:1">Je <span class="rot" id="rot">conçois</span> des interfaces pour des produits innovants.</h1>
-      <p class="intro" style="--d:2">Product designer chez <b>Groupe CF</b>. Depuis 5 ans, je conçois des produits web et mobile, de la recherche utilisateur au design system, et j'accélère la production avec l'IA.</p>
+      <p class="intro" style="--d:2">Product designer chez <b>Groupe CF</b>. Depuis 5 ans, je conçois des produits web et mobile, de la recherche utilisateur au design system, et j'accélère la production avec l'IA. À côté, je fais de la musique et de la direction artistique avec le collectif trfcjm.</p>
     </header>
 
     <section class="figures band" aria-label="Chiffres clés">
@@ -973,12 +1090,19 @@ html,body{overflow-x:clip}
     </section>
 
     <section class="band" id="projets" aria-labelledby="t-projets">
-      <h2 class="title" id="t-projets">Projets</h2>
+      <h2 class="title" id="t-projets">Projets<span class="tmeta" aria-hidden="true">5 études de cas · AS0001 – AS0005</span></h2>
       <div class="cases" id="cases"></div>
     </section>
 
+    <section class="band music" aria-labelledby="t-music">
+      <h2 class="title" id="t-music">Musique<span class="tmeta" aria-hidden="true">trfcjm · depuis 2022</span></h2>
+      <p class="lede">Depuis 2022, je co-dirige <a href="https://www.instagram.com/trfcjm/" target="_blank" rel="noopener" aria-label="@trfcjm sur Instagram (nouvel onglet)">@trfcjm</a>, un collectif créatif : direction artistique, branding et musique, en toute liberté.</p>
+      <p class="lede lede-2">La musique n'est pas un à-côté : elle nourrit ma façon de concevoir. Le rythme d'un parcours, la texture d'une interface, et savoir quand enlever plutôt qu'ajouter.</p>
+      <div class="covers" id="covers"></div>
+    </section>
+
     <section class="band" id="cv" aria-labelledby="t-cv">
-      <h2 class="title" id="t-cv">Parcours</h2>
+      <h2 class="title" id="t-cv">Parcours<span class="tmeta" aria-hidden="true">2019 – 2026</span></h2>
       <div class="cv">
         <ol class="xp">
           <li class="now">
@@ -1063,11 +1187,6 @@ html,body{overflow-x:clip}
       </div>
     </section>
 
-    <section class="band music" aria-labelledby="t-music">
-      <h2 class="title" id="t-music">En dehors du produit</h2>
-      <p class="lede">Depuis 2022, je co-dirige <a href="https://www.instagram.com/trfcjm/" target="_blank" rel="noopener" aria-label="@trfcjm sur Instagram (nouvel onglet)">@trfcjm</a>, un collectif créatif : direction artistique, branding et musique, en toute liberté.</p>
-      <div class="covers" id="covers"></div>
-    </section>
 
     <section class="band outro" aria-labelledby="t-outro">
       <h2 class="title" id="t-outro">On fait connaissance ?</h2>
@@ -1446,14 +1565,15 @@ const card = (p,feat,withStats=feat) => { const st = withStats ? statsOf(p).slic
       </div>
       <div class="vis">${visual(p)}</div>
     </a>`; };
+const CAT={"projet-1":"AS0005","projet-2":"AS0004","projet-3":"AS0003","projet-4":"AS0001","projet-5":"AS0002"};
 function renderHome(){
-  document.getElementById("cases").innerHTML = PROJECTS.map((p,i)=>`<div class="prow"><div class="pyear"><span>${p.years.replace(/^(\d{4})–\d{2}(\d{2})$/,"$1–$2")}</span></div><div class="pcell">${card(p,true,true)}</div></div>`).join("");
+  document.getElementById("cases").innerHTML = PROJECTS.map((p,i)=>`<div class="prow"><div class="pyear"><span><b>${CAT[p.id]}</b><i>${p.years.replace(/^(\d{4})–\d{2}(\d{2})$/,"$1–$2")}</i><i>${p.platform}</i></span></div><div class="pcell">${card(p,true,true)}</div></div>`).join("");
   document.getElementById("stack").innerHTML = (ASSETS.tools||[]).map((src,i)=>{ const n=["MCP","Claude","Cursor","Figma","Notion","Slack"][i]; return `<span class="tool" data-name="${n}"><img src="${src}" alt="${n}"></span>`; }).join("");
   if (ASSETS.avatar) document.getElementById("avatar").src = ASSETS.avatar;
   { const L=[["logo_cf","Groupe CF","Groupe CF"],["logo_consoneo","Consoneo"],["logo_skezi","Skezi"],["logo_trfcjm","TRFCJM"]];
     const li=([k,n,word])=>`<li><span class="logo${word?" with-word":""}" role="img" aria-label="${n}"><span class="lm" style="--m:url('${ASSETS[k]}')"></span>${word?`<b>${word}</b>`:""}</span></li>`;
     const row=L.map(li).join(""); document.getElementById("logos").innerHTML=row+row; document.getElementById("logos2").innerHTML=row+row; }
-  document.getElementById("covers").innerHTML = (ASSETS.covers||[]).map(src=>`<div><img src="${src}" alt="Visuel du collectif trfcjm"></div>`).join("");
+  document.getElementById("covers").innerHTML = (ASSETS.covers||[]).map((src,i)=>`<figure><div><img src="${src}" alt="Visuel du collectif trfcjm"></div><figcaption><b>TRF${String(i+1).padStart(4,"0")}</b><span>trfcjm</span></figcaption></figure>`).join("");
 }
 
 function block(b){
@@ -1497,7 +1617,7 @@ function renderStudy(p){
     <header class="cs-head">
       <a class="back" href="#projets"><span>←</span> Retour à l'accueil</a>
       <div class="intro">
-        <span class="ctx">${p.company} · ${p.sector} · ${p.years}</span>
+        <span class="ctx">${CAT[p.id]} · ${p.company} · ${p.sector} · ${p.years}</span>
         <h1>${p.title}</h1>
         ${p.subtitle?`<p class="cs-sub">${p.subtitle}</p>`:""}
         ${tags(p)}
