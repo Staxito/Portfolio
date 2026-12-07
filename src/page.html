@@ -1466,7 +1466,7 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom, 0px))}
 @media (max-width:700px){ #about .ab-hero{padding-inline:0} .ab-hero h1{margin-bottom:8px} }
 
 /* ==== DA sobre : fond clair, sans hachures ni rails, surligneur pour les mots clés ==== */
-mark{background:none;color:inherit;padding:0;margin:0}
+mark{background:var(--hl-bg);color:var(--hl-fg);padding:0 .15em;margin:0 -.05em;border-radius:0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .frame::before,.frame::after,.bg{display:none!important}
 body .frame{border-inline:0!important}
 .outro,.logos,.figures,.pyear,.hatch,#about .outro{background-image:none!important}
@@ -1504,7 +1504,7 @@ body .pc-tags li{font-size:14px;line-height:1;padding:8px 12px;border-radius:var
 .pc-logo.logo_consoneo{height:22px;margin-block:4px}
 :root[data-theme="dark"] .pc-logo{filter:brightness(0) invert(1)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pc-logo{filter:brightness(0) invert(1)}}
-.pcell .case.pcard h3{font:500 clamp(19px,1.7vw,22px)/1.4 var(--f-display)!important;letter-spacing:-.008em!important}
+.pcell .case.pcard h3{font:500 clamp(22px,2.1vw,28px)/1.3 var(--f-display)!important;letter-spacing:-.008em!important}
 body .pc-tags li{background:var(--pc-tag)!important;color:var(--text3)!important}
 .pc-tags{margin-top:auto!important;padding-top:4px}
 body .pcell .case.pcard{border-color:var(--card-border)!important}
@@ -1545,7 +1545,7 @@ body .tq-faces button,body .tq-faces button img{border-radius:var(--r)!important
 body .ab-photo,body .ab-photo img{border-radius:var(--r-lg)!important;overflow:hidden}
 body .covers figure,body .covers img,body .covers div{border-radius:var(--r)!important}
 body .tool{border-radius:var(--r)!important}
-body .pcell .case.pcard mark{border-radius:calc(var(--r) / 2)!important}
+body mark{border-radius:0!important}
 
 /* Séparateurs : on retire les filets collés aux titres et aux blocs, l'espace suffit */
 body h2.title::before,body h2.title::after,body section.logos::before,body section.logos::after{display:none!important}
@@ -1858,7 +1858,7 @@ const PROJECTS = [
    subtitle:"Le portail des dirigeants clients du Groupe CF : leurs outils, leurs experts et leurs rendez-vous au même endroit.",
    enjeu:"Donner aux dirigeants un point d'entrée unique vers les sept expertises du groupe.",
    demarche:"Entretiens avec les experts métiers, prototype codé avec Claude Code, puis maquettes desktop et mobile sur le design system.",
-   livre:"Un portail validé par les experts métiers, prêt à développer.",
+   livre:"Un portail <mark>validé par les experts métiers</mark>, prêt à développer.",
    steps:{
     contexte:{lead:"Le Groupe CF ouvre son outil historique, pensé pour la comptabilité, à toutes ses expertises.", blocks:[
       {h:"L'entreprise"},
@@ -1906,7 +1906,7 @@ const PROJECTS = [
       {img:"hub_cfc", cap:"CF Compagnon s'ouvre depuis le dashboard et oriente vers la bonne expertise."},
       {video:"media/cf-compagnon.mp4", poster:"cfc_poster", narrow:true, cap:"La démo codée avec Claude Code : questions suggérées, conseil pratique et mise en relation avec un expert."}
     ]},
-    resultats:{lead:"Une vision validée, et une V1 recentrée sur l'essentiel.", blocks:[
+    resultats:{lead:"Une <mark>vision validée</mark>, et une V1 recentrée sur l'essentiel.", blocks:[
       {stats:[["1 → 7","expertises couvertes par le portail"],["2","supports : ordinateur et mobile"],["1","seul point d'entrée pour le dirigeant"]]},
       {p:"Prochaine étape : le développement, puis la mise en production. Il est trop tôt pour des KPI."}
     ], takeaway:"Ce projet m'a appris à décider sous forte incertitude, en transformant la connaissance des experts en hypothèses produit. Avec plus de temps, je confronterais ces hypothèses aux clients eux-mêmes, et je suivrais des métriques dès la mise en production."}
@@ -1919,7 +1919,7 @@ const PROJECTS = [
    subtitle:"Une architecture de tokens qui porte toutes les marques du Groupe CF, en clair comme en sombre, et 34 composants documentés jusqu'au code.",
    enjeu:"Porter toutes les marques du groupe dans un seul produit cohérent.",
    demarche:"Des fondations en 4 collections de tokens, puis 34 composants documentés avec les développeurs.",
-   livre:"Une librairie unique, un mode sombre natif et la parité Figma ↔ code.",
+   livre:"Une <mark>librairie unique</mark>, un mode sombre natif et la parité Figma ↔ code.",
    stepList:[{k:"contexte",t:"Contexte"},{k:"probleme",t:"Problème"},{k:"fondations",t:"Fondations"},{k:"composants",t:"Composants"},{k:"resultats",t:"Résultats"}],
    steps:{
     contexte:{lead:"Sept expertises, sept marques, un seul portail.", blocks:[
@@ -1958,7 +1958,7 @@ const PROJECTS = [
       {phones:[["pt_g_msg_adv_l","Advisory · clair","La liste des messages"],["pt_g_contact_audit_d","Audit · sombre","La fiche contact en bottom sheet"],["pt_g_conv_rh_l","RH · clair","Une conversation"]], cap:"L'app mobile du portail : trois marques, deux modes, les mêmes composants."},
       {p:"Côté code, les variables Figma sont exportées en JSON puis converties en CSS. Les composants, construits sur shadcn/ui et Tailwind, lisent directement ces variables, et Storybook les documente."}
     ]},
-    resultats:{lead:"Toutes les marques dans une seule librairie, et un mode sombre natif.", blocks:[
+    resultats:{lead:"Toutes les marques dans <mark>une seule librairie</mark>, et un mode sombre natif.", blocks:[
       {stats:[["−40 %","de temps de développement"],["34","composants documentés"],["0","valeur codée en dur"]]},
       {slider:["ds_hub_l","ds_hub_d"], cap:"L'accueil du portail HubCF en clair et en sombre : les mêmes composants, deux thèmes. Faites glisser pour comparer."},
       {list:["Le mode sombre se règle une fois, dans les tokens.","Ajouter une marque ne demande plus de développement : une nouvelle palette suffit.","Le même nom de token dans Figma et dans le code : les allers-retours en QA ont presque disparu."]}
@@ -1972,7 +1972,7 @@ const PROJECTS = [
    subtitle:"Un algorithme propose l'affectation des opérations bancaires : les clients valident au lieu de tout saisir.",
    enjeu:"Faire gagner du temps aux clients sur l'affectation de leurs opérations bancaires.",
    demarche:"Analyse des sessions, entretiens, refonte de la page et algorithme de pré-affectation.",
-   livre:"80 % d'actions manuelles en moins, 5 actions pour valider un mois entier.",
+   livre:"<mark>80 % d'actions manuelles en moins</mark>, 5 actions pour valider un mois entier.",
    steps:{
     contexte:{lead:"Dans iZzy, le logiciel comptable du groupe, chaque opération bancaire s'affectait à la main.", blocks:[
       {p:"Le Groupe CF (Compagnie Fiduciaire) est historiquement un cabinet comptable. Avec la réforme de la facturation électronique, il a délégué cette partie à Pennylane et s'est recentré sur les besoins globaux de ses clients."},
@@ -2014,7 +2014,7 @@ const PROJECTS = [
         ["Montrer le niveau de confiance","Un indicateur visuel de confiance a réduit les hésitations : les utilisateurs validaient plus vite quand l'interface signalait une forte certitude."],
         ["Une barre « Tout valider » contextuelle","Elle apparaît dès qu'on sélectionne des opérations. Simple et visible, c'est elle qui a le plus fait progresser l'usage."]]}
     ]},
-    resultats:{lead:"L'algorithme s'améliore avec l'usage : sa précision est passée de 86 % à 97 % en 3 mois.", blocks:[
+    resultats:{lead:"L'algorithme s'améliore avec l'usage : sa précision est <mark>passée de 86 % à 97 % en 3 mois</mark>.", blocks:[
       {stats:[["86 → 97 %","de précision des suggestions en 3 mois"],["−80 %","d'actions manuelles"],["5","actions pour valider un mois entier"]]},
     ], takeaway:"La confiance précède l'adoption. Montrer le niveau de certitude et laisser le dernier mot à l'utilisateur ont davantage compté que la performance brute de l'algorithme."}
    }},
@@ -2026,7 +2026,7 @@ const PROJECTS = [
    subtitle:"Aider les équipes support de Consoneo à traiter les dossiers CEE plus vite et plus sereinement.",
    enjeu:"Rendre les données des dossiers CEE lisibles pour les équipes support.",
    demarche:"Entretiens et tri par cartes avec le support, puis une refonte par lots.",
-   livre:"+23 % de dossiers traités, 88 % d'utilisateurs du support satisfaits.",
+   livre:"<mark>+23 % de dossiers traités</mark>, 88 % d'utilisateurs du support satisfaits.",
    steps:{
     contexte:{lead:"L'admin CEE est l'outil quotidien du support. Il s'était construit sans vision d'ensemble.", blocks:[
       {p:"Les équipes support de Consoneo gèrent les dossiers d'aides aux économies d'énergie (CEE) dans l'admin CEE. Elles y consultent les informations des bénéficiaires, puis contrôlent chaque dossier avant sa validation finale par l'ANAH."},
@@ -2058,7 +2058,7 @@ const PROJECTS = [
         ["Une refonte par lots","Avancer fonctionnalité par fonctionnalité a lissé la charge de l'équipe dans le temps."],
         ["Une navigation pensée pour le desktop","Le support travaille sur ordinateur : l'interface est optimisée pour cet usage."]]}
     ]},
-    resultats:{lead:"Le support traite plus de dossiers, avec un outil qu'il apprécie.", blocks:[
+    resultats:{lead:"Le support <mark>traite plus de dossiers</mark>, avec un outil qu'il apprécie.", blocks:[
       {stats:[["+23 %","de dossiers traités"],["88 %","d'utilisateurs du support satisfaits"]]}
     ]}
    }},
@@ -2070,7 +2070,7 @@ const PROJECTS = [
    subtitle:"Pactab, l'app de Consoneo pour les installateurs de pompes à chaleur, repensée de la tablette pour le téléphone qu'ils ont déjà en poche.",
    enjeu:"Permettre aux installateurs d'avancer un dossier depuis le chantier.",
    demarche:"Entretiens terrain, puis adaptation du parcours de la tablette au téléphone.",
-   livre:"Une app mobile en production, vendue aux installateurs de Consoneo.",
+   livre:"Une app mobile <mark>en production</mark>, vendue aux installateurs de Consoneo.",
    steps:{
     contexte:{lead:"Pactab accompagnait déjà les installateurs, mais sur tablette, un appareil qu'on ne sort pas sur un chantier.", blocks:[
       {p:"Consoneo est une plateforme SaaS de financement et de gestion des aides à la rénovation énergétique. Basée à Bordeaux, elle est experte des Certificats d'Économies d'Énergie (CEE) depuis 2012."},
@@ -2106,7 +2106,7 @@ const PROJECTS = [
         ["Créer le devis avec le client, sur place","La visite devient un moment de décision, au lieu d'un aller-retour par le bureau."],
         ["Concevoir pour un usage debout, une main libre","Un formulaire se met en brouillon pour laisser la place à l'échange. Les points d'éligibilité MaPrimeRénov' sont accessibles en un geste, et le client suit tout en transparence."]]}
     ]},
-    resultats:{lead:"Une app vendue et intégrée à l'écosystème Consoneo.", blocks:[
+    resultats:{lead:"Une app <mark>vendue et intégrée</mark> à l'écosystème Consoneo.", blocks:[
       {p:"La vente valide la solution côté marché. Le déploiement est récent : prochaine étape, mesurer le temps gagné par visite, les dossiers bouclés sur place et l'adoption."}
     ], takeaway:"Concevoir pour le terrain m'a appris à partir du moment d'usage réel, pas de l'écran. La meilleure interface ne sert à rien si l'installateur n'a pas les mains libres pour s'en servir."}
    }}
