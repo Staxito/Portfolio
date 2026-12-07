@@ -1628,6 +1628,13 @@ body .tl .tl-i.open .tl-pop{opacity:1!important;visibility:visible!important;poi
   body .tl .tl-i.open .tl-pop{transform:translateY(0)!important}
 }
 @media (prefers-reduced-motion:reduce){body .tl .tl-pop{transition:none!important}}
+
+/* Couleurs : fond identique partout (plus de teinte projet), pas de marqueur « à faire » jaune */
+:root.in-study body,body{background:var(--bg)!important}
+:root.in-study{--page:var(--bg)!important}
+.todo{background:none!important;color:inherit!important;padding:0!important}
+/* Un seul témoignage pour l'instant : pas de sélecteur ni de consigne */
+.tq-hint{display:none!important}
 </style>
 
 <div class="bg" aria-hidden="true"></div>
@@ -1704,18 +1711,12 @@ body .tl .tl-i.open .tl-pop{opacity:1!important;visibility:visible!important;poi
       <div class="tq" data-tq>
         <div class="tq-faces" role="tablist" aria-label="Choisir un témoignage">
           <button type="button" role="tab" aria-selected="true" aria-controls="tq-1" id="tqb-1"><img id="avatar" alt=""><span class="sr">Marie-Agnès N., Lead Product</span></button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="tq-2" id="tqb-2" tabindex="-1"><span class="q-av" aria-hidden="true"></span><span class="sr">Second témoignage</span></button>
         </div>
         <div class="tq-track">
           <figure class="tq-slide" id="tq-1" role="tabpanel" aria-labelledby="tqb-1">
             <span class="tq-mark" aria-hidden="true">“</span>
             <blockquote><p>Antoine a su s'adapter à l'environnement dynamique et complexe de notre entreprise, en gardant toujours une attitude positive. Il n'a jamais hésité à se porter volontaire et a toujours fait preuve d'une grande détermination quant à sa montée en compétences en tant que designer. Ses atouts cachés ? <b>Ses soft skills !</b> Il dispose d'une <b>très bonne capacité d'écoute</b>, tant avec ses managers qu'avec les utilisateurs de nos produits, et d'un bon esprit analytique. Designer passionné aux multiples talents, il saura apporter à vos produits la valeur ajoutée dont ils ont besoin.</p></blockquote>
             <figcaption><b>Marie-Agnès N.</b><span>Lead Product</span></figcaption>
-          </figure>
-          <figure class="tq-slide" id="tq-2" role="tabpanel" aria-labelledby="tqb-2">
-            <span class="tq-mark" aria-hidden="true">“</span>
-            <blockquote><p><em class="todo">Second témoignage à ajouter : un manager, un développeur ou un PM avec qui vous avez travaillé.</em></p></blockquote>
-            <figcaption><b class="todo">Prénom N.</b><span class="todo">Rôle, entreprise</span></figcaption>
           </figure>
         </div>
       </div>
