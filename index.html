@@ -1608,6 +1608,15 @@ body #study .cs-site:hover{background:color-mix(in srgb,var(--ink) 86%,var(--bg)
 body #study .cs-head:has(.cs-site){grid-template-areas:"back back" "ctx vis" "h1 vis" "sub vis" "tags vis" "site vis" ". vis" "tldr tldr" "sheet sheet";grid-template-rows:auto auto auto auto auto auto 1fr auto auto}
 body #study .cs-site{grid-area:site;margin-top:20px!important;justify-self:start!important;width:auto!important}
 @media (max-width:900px){body #study .cs-head:has(.cs-site){grid-template-areas:"back" "ctx" "h1" "vis" "sub" "tags" "site" "tldr" "sheet";grid-template-rows:none}}
+
+/* Chiffres clés : même marge intérieure pour chaque carte, chiffre et légende alignés en haut */
+body #study .step-c .kpis,body #study .kpis{gap:clamp(12px,1.6vw,20px)!important;border:0!important}
+body #study .step-c .kpis > div,body #study .step-c .kpis > div + div,body #study .kpis > div,body #study .bav-stats > div{display:grid!important;align-content:start!important;gap:8px!important;padding:24px!important;border:1px solid var(--card-border)!important;border-radius:var(--r-lg)!important;background:var(--pc)!important}
+body #study .bav-stats{gap:clamp(12px,1.6vw,20px)!important;margin-top:16px}
+body #study .kpis span,body #study .bav-stats span{line-height:1.45!important}
+@media (max-width:700px){body #study .step-c .kpis > div,body #study .step-c .kpis > div + div,body #study .kpis > div,body #study .bav-stats > div{padding:20px!important}}
+body #study .kpis b,body #study .bav-stats b{font-family:var(--f-display)!important;font-variant-numeric:normal!important;font-feature-settings:normal!important;font-weight:500!important;line-height:1.05!important}
+@media (max-width:560px){body #study .kpis,body #study .step-c .kpis,body #study .bav-stats{grid-template-columns:1fr!important}}
 </style>
 
 <div class="bg" aria-hidden="true"></div>
