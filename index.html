@@ -1401,6 +1401,51 @@ nav.dock{align-items:center}
   .dock-ct{width:44px;height:40px}
    body{padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px))}
 }
+
+/* ==== Menu arrondi ==== */
+body nav.dock{border-radius:14px!important;gap:2px}
+body nav.dock .pill,body nav.dock a{border-radius:10px!important}
+body .dock-ct{border-radius:10px!important;border-left:0;display:inline-flex;gap:8px;width:auto;padding:0 14px}
+.dock-ct-l{font:500 16px/1 var(--f-display)}
+@media (max-width:700px){.dock-ct-l{display:none} body .dock-ct{width:44px;padding:0;justify-content:center}}
+/* ==== Parcours : frise en escalier ==== */
+.tl{--step:clamp(0px,calc((100% - 380px) / (var(--n) - 1)),220px);list-style:none;margin:clamp(8px,2vw,24px) 0 0;padding:0;display:grid;gap:14px}
+.tl-i{position:relative;margin-left:calc(var(--i) * var(--step));width:max-content;max-width:100%}
+body .tl-pill{display:flex;align-items:center;gap:16px;min-height:68px;padding:10px 26px 10px 22px;border:0;border-radius:18px!important;background:var(--ink);color:var(--on-ink);text-align:left;cursor:pointer;box-shadow:0 10px 24px -14px rgba(0,0,0,.5);transition:transform .25s cubic-bezier(.3,1.3,.5,1),box-shadow .25s}
+.tl-i.tl-edu .tl-pill{background:transparent;color:var(--ink);box-shadow:none;outline:1px solid var(--ink);outline-offset:-1px}
+.tl-y{font-size:15px;opacity:.65;padding-right:16px;border-right:1px solid currentColor;white-space:nowrap}
+.tl-n{display:grid;gap:2px}
+.tl-n b{font:500 19px/1.15 var(--f-display)}
+.tl-n small{font-size:13px;opacity:.7}
+.tl-i.now .tl-y::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;background:var(--live);vertical-align:middle}
+.tl-pill:hover,.tl-pill[aria-expanded="true"]{transform:translateY(-2px);box-shadow:0 16px 30px -14px rgba(0,0,0,.55)}
+.tl-pill:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+body .tl-pop{position:absolute;z-index:5;left:calc(100% + 14px);top:50%;width:min(360px,70vw);padding:20px 22px;border-radius:16px!important;background:var(--card);border:1px solid var(--card-border);box-shadow:0 24px 48px -20px rgba(0,0,0,.35);color:var(--ink);opacity:0;visibility:hidden;transform:translate(-6px,-50%);transition:opacity .2s,transform .25s,visibility .2s}
+.tl-pop::before{content:"";position:absolute;right:100%;top:0;bottom:0;width:16px}
+.tl-i.left .tl-pop{left:auto;right:calc(100% + 14px);transform:translate(6px,-50%)}
+.tl-i.left .tl-pop::before{right:auto;left:100%}
+.tl-i:hover .tl-pop,.tl-i:focus-within .tl-pop,.tl-i.open .tl-pop{opacity:1;visibility:visible;transform:translate(0,-50%)}
+.tl-m{margin:0 0 10px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.tl-s{margin:0 0 12px;font:500 16px/1.45 var(--f-display);color:var(--ink)}
+.tl-pop ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.tl-pop li{position:relative;padding:0 0 0 16px;border:0;font-size:14.5px;line-height:1.5;color:var(--text2)}
+.tl-pop li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;background:var(--live)}
+.tl-pop .jr-tags{padding-top:14px}
+body .jr-tags a{border-radius:8px!important}
+.tl-hint{color:var(--muted)}
+.tl-hint-t{display:none;color:var(--muted)}
+@media (hover:none){.tl-hint{display:none}.tl-hint-t{display:inline}}
+@media (max-width:900px){
+  .tl{--step:14px;gap:10px}
+  .tl-i{width:auto;margin-left:min(calc(var(--i) * var(--step)),56px)}
+  body .tl-pill{width:100%;min-height:60px;padding:10px 18px}
+  .tl-n b{font-size:17px}
+  body .tl-pop,.tl-i.left .tl-pop{position:static;width:auto;margin-top:8px;transform:none;display:none;opacity:1;visibility:visible}
+  .tl-pop::before{display:none}
+  .tl-i.open .tl-pop{display:block}
+  .tl-i:hover .tl-pop,.tl-i:focus-within .tl-pop{transform:none}
+  .tl-i:not(.open):hover .tl-pop,.tl-i:not(.open):focus-within .tl-pop{display:none}
+}
 </style>
 
 <div class="bg" aria-hidden="true"></div>
@@ -1428,10 +1473,10 @@ nav.dock{align-items:center}
 </header>
 <nav class="dock" aria-label="Navigation principale">
       <span class="pill" aria-hidden="true"></span>
-      <a href="#accueil" data-nav="accueil" class="on m-only">Accueil</a>
-      <a href="#projets" data-nav="projets">Projets</a>
+      <a href="#accueil" data-nav="accueil" class="on">Accueil</a>
       <a href="#a-propos" data-nav="apropos">À propos</a>
-      <button class="dock-ct" type="button" data-open="contact" aria-label="Me contacter" title="Me contacter"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg></button>
+      <a href="#projets" data-nav="projets">Projets</a>
+      <button class="dock-ct" type="button" data-open="contact" aria-label="Me contacter" title="Me contacter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span class="dock-ct-l">Contact</span></button>
     </nav>
 
 <div id="home">
@@ -1537,44 +1582,55 @@ nav.dock{align-items:center}
         <div class="ab-photo"><img data-asset="portrait" alt="Portrait d'Antoine Saint-Amaux" width="480" height="480" loading="lazy"></div>
       </div>
     </header>
-    <section class="band" id="formation" aria-labelledby="t-edu">
-      <h2 class="title" id="t-edu">Formation</h2>
-      <ul class="edu2">
-        <li><time>2021 – 2023</time><b>ESD, École supérieure du digital</b><span>Mastère User Experience</span></li>
-        <li><time>2018 – 2021</time><b>LISAA, Institut supérieur des arts appliqués</b><span>Bachelor concepteur graphique</span></li>
-      </ul>
-    </section>
     <section class="band" id="cv" aria-labelledby="t-cv">
       <h2 class="title" id="t-cv">Mon parcours</h2>
-      <p class="real-lede">Trois entreprises, trois secteurs, une même question : qu'est-ce qui bloque vraiment ?</p>
-      <ol class="journey">
-          <li class="jr">
-            <div class="jr-k"><time>2024 – 2026</time><span>Fintech</span></div>
-            <div class="jr-c">
-              <h3>Groupe CF<span>Product designer</span></h3>
-              <p>Conseil aux dirigeants d'entreprise. Seul designer face à 10 développeurs.</p>
-              <ul><li>Création du design system multi-marques : −40 % de temps de développement.</li><li>Conception du portail client des sept expertises, sur ordinateur et sur mobile.</li><li>Pré-affectation automatique des opérations bancaires : −80 % de saisie manuelle.</li></ul>
-              <div class="jr-tags"><a href="#projet-1">HubCF</a><a href="#projet-2">CFDS</a><a href="#projet-3">iZzy</a></div>
-            </div>
-          </li>
-          <li class="jr">
-            <div class="jr-k"><time>2022 – 2024</time><span>Cleantech</span></div>
-            <div class="jr-c">
-              <h3>Consoneo<span>UI/UX designer</span></h3>
-              <p>Financement des aides à la rénovation énergétique, dans une équipe de 3 designers.</p>
-              <ul><li>Refonte de la marque.</li><li>Refonte du back-office du support : +23 % de dossiers traités.</li><li>Passage de l'app des installateurs de la tablette au téléphone.</li></ul>
-              <div class="jr-tags"><a href="#projet-4">Back-office CEE</a><a href="#projet-5">Pactab</a></div>
-            </div>
-          </li>
-          <li class="jr">
-            <div class="jr-k"><time>2019 – 2021</time><span>E-santé</span></div>
-            <div class="jr-c">
-              <h3>Skezi<span>UI/UX & brand designer</span></h3>
-              <p>Startup partenaire de la Haute Autorité de santé.</p>
-              <ul><li>Premiers MVP pour aider les médecins à décider plus vite.</li><li>Outils de suivi de cohortes de patients et de gestion des dialyses.</li><li>Création de l'identité de marque.</li></ul>
-              
-            </div>
-          </li>
+      <p class="real-lede">De l'école au poste actuel, une même question : qu'est-ce qui bloque vraiment ? <span class="tl-hint">Survolez une étape pour le détail.</span><span class="tl-hint-t">Touchez une étape pour le détail.</span></p>
+      <ol class="tl" style="--n:5">
+        <li class="tl-i tl-edu" style="--i:0">
+          <button class="tl-pill" type="button" aria-expanded="false" aria-controls="tl-p0"><span class="tl-y">18 – 21</span><span class="tl-n"><b>LISAA</b><small>Bachelor concepteur graphique</small></span></button>
+          <div class="tl-pop" id="tl-p0" role="region" aria-label="LISAA">
+            <p class="tl-m">Formation · 2018 – 2021</p>
+            <p class="tl-s">Institut supérieur des arts appliqués : la base graphique qui structure encore mon travail.</p>
+            <ul><li>Composition, typographie et hiérarchie de l'information.</li><li>Identité visuelle et direction artistique.</li></ul>
+            
+          </div>
+        </li>
+        <li class="tl-i" style="--i:1">
+          <button class="tl-pill" type="button" aria-expanded="false" aria-controls="tl-p1"><span class="tl-y">19 – 21</span><span class="tl-n"><b>Skezi</b><small>UI/UX & brand designer</small></span></button>
+          <div class="tl-pop" id="tl-p1" role="region" aria-label="Skezi">
+            <p class="tl-m">E-santé · 2019 – 2021</p>
+            <p class="tl-s">Startup partenaire de la Haute Autorité de santé.</p>
+            <ul><li>Premiers MVP pour aider les médecins à décider plus vite.</li><li>Outils de suivi de cohortes de patients et de gestion des dialyses.</li><li>Création de l'identité de marque.</li></ul>
+            
+          </div>
+        </li>
+        <li class="tl-i tl-edu" style="--i:2">
+          <button class="tl-pill" type="button" aria-expanded="false" aria-controls="tl-p2"><span class="tl-y">21 – 23</span><span class="tl-n"><b>ESD</b><small>Mastère User Experience</small></span></button>
+          <div class="tl-pop" id="tl-p2" role="region" aria-label="ESD">
+            <p class="tl-m">Formation · 2021 – 2023</p>
+            <p class="tl-s">École supérieure du digital : le passage du graphisme à l'UX.</p>
+            <ul><li>Recherche utilisateur, tests et architecture de l'information.</li><li>Prototypage et conception de parcours.</li></ul>
+            
+          </div>
+        </li>
+        <li class="tl-i left" style="--i:3">
+          <button class="tl-pill" type="button" aria-expanded="false" aria-controls="tl-p3"><span class="tl-y">22 – 24</span><span class="tl-n"><b>Consoneo</b><small>UI/UX designer</small></span></button>
+          <div class="tl-pop" id="tl-p3" role="region" aria-label="Consoneo">
+            <p class="tl-m">Cleantech · 2022 – 2024</p>
+            <p class="tl-s">Financement des aides à la rénovation énergétique, dans une équipe de 3 designers.</p>
+            <ul><li>Refonte de la marque.</li><li>Refonte du back-office du support : +23 % de dossiers traités.</li><li>Passage de l'app des installateurs de la tablette au téléphone.</li></ul>
+            <div class="jr-tags"><a href="#projet-4">Back-office CEE</a><a href="#projet-5">Pactab</a></div>
+          </div>
+        </li>
+        <li class="tl-i left now" style="--i:4">
+          <button class="tl-pill" type="button" aria-expanded="false" aria-controls="tl-p4"><span class="tl-y">24 –</span><span class="tl-n"><b>Groupe CF</b><small>Product designer</small></span></button>
+          <div class="tl-pop" id="tl-p4" role="region" aria-label="Groupe CF">
+            <p class="tl-m">Fintech · depuis 2024</p>
+            <p class="tl-s">Conseil aux dirigeants d'entreprise. Seul designer face à 10 développeurs.</p>
+            <ul><li>Design system multi-marques : −40 % de temps de développement.</li><li>Portail client des sept expertises, sur ordinateur et sur mobile.</li><li>Pré-affectation des opérations bancaires : −80 % de saisie manuelle.</li></ul>
+            <div class="jr-tags"><a href="#projet-1">HubCF</a><a href="#projet-2">CFDS</a><a href="#projet-3">iZzy</a></div>
+          </div>
+        </li>
       </ol>
     </section>
     <section class="logos" aria-label="Entreprises avec lesquelles j'ai travaillé">
@@ -2168,7 +2224,7 @@ function route(){
   const h=location.hash.slice(1), p=PROJECTS.find(x=>x.id===h), isAll=false;
   const V={home:document.getElementById("home"),about:document.getElementById("about"),study:document.getElementById("study")};
   const from=!V.study.hidden?"study":!V.about.hidden?"about":"home";
-  const ABOUT_IDS=["a-propos","cv","methode","formation"], inAbout=!p && (ABOUT_IDS.includes(h) || !!(h && V.about.querySelector("#"+CSS.escape(h))));
+  const ABOUT_IDS=["a-propos","cv","methode"], inAbout=!p && (ABOUT_IDS.includes(h) || !!(h && V.about.querySelector("#"+CSS.escape(h))));
   if(from!=="study") saved[from]=scrollY; // remember the list position we are leaving
   const show=k=>{ for(const [n,el] of Object.entries(V)) el.hidden=n!==k; };
   document.documentElement.classList.toggle("in-study",!!p);
@@ -2360,6 +2416,12 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches && !reduce){
 /* About cards: halo follows the pointer */
 
 
+
+/* Parcours : un clic ouvre l'étape (indispensable au tactile) */
+document.querySelectorAll(".tl-pill").forEach(b=>b.addEventListener("click",()=>{ const li=b.parentElement, o=!li.classList.contains("open");
+  document.querySelectorAll(".tl-i.open").forEach(x=>{ x.classList.remove("open"); x.querySelector(".tl-pill").setAttribute("aria-expanded","false"); });
+  li.classList.toggle("open",o); b.setAttribute("aria-expanded",String(o)); }));
+document.addEventListener("click",e=>{ if(!e.target.closest(".tl")) document.querySelectorAll(".tl-i.open").forEach(x=>{ x.classList.remove("open"); x.querySelector(".tl-pill").setAttribute("aria-expanded","false"); }); });
 /* Patch bay: wires connect when the block scrolls into view */
 { const pb=document.querySelector(".patch");
   if(pb && "IntersectionObserver" in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ pb.classList.add("on"); io.disconnect(); } }),{threshold:.35}); io.observe(pb); }
