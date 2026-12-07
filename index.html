@@ -970,13 +970,6 @@ h1,h2,h3{letter-spacing:-.05em!important}
 .status i::after{border-radius:0!important}
 .hero .intro{max-width:52ch}
 
-/* Rotating word: a short signal glitch instead of a fade */
-.rot.out{opacity:1!important;transform:none!important;animation:sig .3s steps(3,end) both}
-@keyframes sig{
-  0%{text-shadow:none;clip-path:inset(0 0 0 0);transform:none}
-  30%{text-shadow:-3px 0 rgba(255,0,90,.7),3px 0 rgba(0,200,255,.7);clip-path:inset(18% 0 46% 0);transform:translateX(4px) skewX(-8deg)}
-  60%{text-shadow:2px 0 rgba(255,0,90,.7),-2px 0 rgba(0,200,255,.7);clip-path:inset(56% 0 8% 0);transform:translateX(-3px)}
-  100%{text-shadow:none;clip-path:inset(0 0 100% 0);transform:none}}
 
 /* Buttons and pills: rectangular, outlined, invert on hover */
 .btn,.outro-links .pill,.cm-trigger,.theme{background:transparent!important;border:1px solid var(--ink)!important;color:var(--ink)!important}
@@ -1144,6 +1137,15 @@ footer.site{border-top:1px solid var(--dash)}
 .dk-list a[aria-current] .eq{visibility:visible}
 @media (prefers-reduced-motion:reduce){ .eq i{animation:none;transform:scaleY(.7)} }
 :root:not(.in-study) .deck{display:none}
+
+/* Back buttons (top of the case study and the one that pops on scroll): same industrial button */
+.back,.float-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 12px;text-decoration:none;font:500 15px/1 var(--f-display);
+  color:var(--ink)!important;border:1px solid var(--ink)!important;box-shadow:none!important;
+  background:color-mix(in srgb,var(--bg) 86%,transparent)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.back:hover,.float-back:hover{background:var(--ink)!important;color:var(--on-ink)!important}
+.back svg,.float-back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.back:hover svg,.float-back:hover svg{transform:translateX(-3px)}
+.back span{transform:none!important}
 </style>
 
 <div class="bg" aria-hidden="true"></div>
@@ -1762,7 +1764,7 @@ function renderStudy(p){
   const i=PROJECTS.indexOf(p), prev=PROJECTS[(i-1+PROJECTS.length)%PROJECTS.length], next=PROJECTS[(i+1)%PROJECTS.length], n=STEPS.length;
   document.getElementById("study").innerHTML = `
     <header class="cs-head">
-      <a class="back" href="#projets"><span>←</span> Retour à l'accueil</a>
+      <a class="back" href="#projets" aria-label="Retour à l'accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Retour</span></a>
       <div class="intro">
         <span class="ctx">${CAT[p.id]} · ${p.company} · ${p.sector} · ${p.years}</span>
         <h1>${p.title}</h1>
