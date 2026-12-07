@@ -1631,6 +1631,43 @@ body .tl .tl-i.open .tl-pop{opacity:1!important;visibility:visible!important;poi
 
 body #study figure.fig.narrow{max-width:560px;margin-inline:auto}
 body #study figure.fig > img{box-shadow:0 0 0 1px var(--card-border)!important}
+/* Lecture du projet : un code couleur Enjeu (blanc) → Réponse (bleu) → Résultat (encre), repris du résumé jusqu'aux sections */
+body #study .tldr > div:nth-child(2){background:var(--hl-bg)!important;border-color:transparent!important}
+body #study .tldr > div:nth-child(2) dt{color:var(--hl-fg)!important}
+body #study .tldr > div:last-child{background:var(--ink)!important;border-color:var(--ink)!important}
+body #study .tldr > div:last-child dt{color:color-mix(in srgb,var(--bg) 65%,transparent)!important}
+body #study .tldr > div:last-child dd{color:var(--bg)!important;font-size:clamp(18px,1.6vw,21px)!important}
+body #study .tldr dd{font-size:clamp(17px,1.5vw,19px)!important}
+body #study :is(.tldr > div:last-child,#step-resultats) mark{background:#2C3BD6!important;color:#fff!important}
+body #study .step-c > .role{font:500 12px/1 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:-10px}
+body #study #step-probleme .step-c > .role,body #study #step-probleme .step-c > .role + .lead{background:var(--pc);border:1px solid var(--card-border);margin:0;max-width:none;padding-inline:clamp(20px,3vw,36px)}
+body #study #step-probleme .step-c > .role{border-bottom:0;border-radius:var(--r-lg) var(--r-lg) 0 0;padding-top:clamp(20px,3vw,32px);padding-bottom:12px}
+body #study #step-probleme .step-c > .role + .lead{border-top:0;border-radius:0 0 var(--r-lg) var(--r-lg);padding-bottom:clamp(24px,3vw,36px);margin-top:-22px;margin-bottom:6px}
+body #study #step-solution .step-c > .role,body #study #step-solution .step-c > .role + .lead{background:var(--hl-bg);margin:0;max-width:none;padding-inline:clamp(20px,3vw,36px)}
+body #study #step-solution .step-c > .role{color:var(--hl-fg);border-radius:var(--r-lg) var(--r-lg) 0 0;padding-top:clamp(20px,3vw,32px);padding-bottom:12px}
+body #study #step-solution .step-c > .role + .lead{border-radius:0 0 var(--r-lg) var(--r-lg);padding-bottom:clamp(24px,3vw,36px);margin-top:-22px;margin-bottom:6px}
+body #study #step-resultats{background:var(--ink);color:var(--bg);border-radius:var(--r-lg);padding:clamp(24px,4vw,56px)!important;margin-top:clamp(24px,3vw,40px)}
+body #study #step-resultats::before,body #study #step-resultats + .step::before{display:none}
+body #study #step-resultats :is(h2,.num){color:color-mix(in srgb,var(--bg) 70%,transparent)!important}
+body #study #step-resultats .step-c > .role{color:color-mix(in srgb,var(--bg) 65%,transparent)}
+body #study #step-resultats .step-c > .lead{color:var(--bg)!important;font-size:clamp(28px,3vw,44px)!important;max-width:30ch}
+body #study #step-resultats .step-c > p:not(.lead){color:color-mix(in srgb,var(--bg) 78%,transparent)!important}
+body #study #step-resultats .kpis > div{background:color-mix(in srgb,var(--bg) 9%,var(--ink))!important;border-color:color-mix(in srgb,var(--bg) 14%,var(--ink))!important}
+body #study #step-resultats .kpis b{color:var(--bg)!important;font-size:clamp(36px,3.4vw,52px)!important}
+body #study #step-resultats .kpis span{color:color-mix(in srgb,var(--bg) 72%,transparent)!important}
+body #study #step-resultats .takeaway{background:none!important;border:0!important;border-left:2px solid color-mix(in srgb,var(--bg) 40%,transparent)!important;border-radius:0!important;padding:4px 0 4px 20px!important;margin-top:8px}
+body #study #step-resultats .takeaway span{color:color-mix(in srgb,var(--bg) 65%,transparent)!important}
+body #study #step-resultats .takeaway p{color:var(--bg)!important}
+body #study #step-resultats :is(.fig,ul,li){color:inherit}
+body #study #step-resultats .bullets li{color:color-mix(in srgb,var(--bg) 82%,transparent)!important}
+body #study #step-resultats .bullets li::marker,body #study #step-resultats .bullets li::before{color:color-mix(in srgb,var(--bg) 50%,transparent)!important;background-color:color-mix(in srgb,var(--bg) 50%,transparent)}
+body #study #step-resultats figure.fig{background:color-mix(in srgb,var(--bg) 9%,var(--ink))!important;border-color:color-mix(in srgb,var(--bg) 14%,var(--ink))!important}
+body #study #step-resultats figure.fig figcaption{color:color-mix(in srgb,var(--bg) 72%,transparent)!important}
+body #study #step-resultats .step-k{position:static}
+/* Décisions clés : des cartes, pour rompre avec le texte courant */
+body #study #step-decisions .decisions{max-width:none;gap:clamp(12px,1.6vw,16px)}
+body #study #step-decisions .decisions li{background:var(--pc)!important;border:1px solid var(--card-border)!important;border-radius:var(--r-lg)!important;padding:20px 24px!important}
+@media (max-width:760px){body #study #step-resultats{margin-inline:-8px;padding:24px 20px!important}}
 </style>
 
 <div class="bg" aria-hidden="true"></div>
@@ -1816,7 +1853,7 @@ body #study figure.fig > img{box-shadow:0 0 0 1px var(--card-border)!important}
     <section class="band music" aria-labelledby="t-music">
       <h2 class="title" id="t-music">En dehors du travail</h2>
       <div class="ow">
-        <div><h3>Je fais de la musique.</h3><p>Depuis 2022, je co-dirige <a href="https://www.instagram.com/trfcjm/" target="_blank" rel="noopener" aria-label="@trfcjm sur Instagram (nouvel onglet)">@trfcjm</a>, un collectif créatif. La musique nourrit ma façon de concevoir : le rythme d'un parcours, la texture d'une interface.</p></div>
+        <div><h3>Je fais de la musique.</h3><p>Depuis 2022, je co-dirige <a href="https://trfcjm.com" target="_blank" rel="noopener" aria-label="trfcjm, le site du collectif (nouvel onglet)">trfcjm</a>, un collectif créatif. La musique nourrit ma façon de concevoir : le rythme d'un parcours, la texture d'une interface.</p></div>
         <div><h3>Et de la direction artistique.</h3><p>Pochettes, identité, images : au sein du collectif, je garde la main sur le graphisme qui m'a amené au design.</p></div>
       </div>
       <a class="btn trf-cta" href="https://trfcjm.com" target="_blank" rel="noopener">Découvrir trfcjm<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="sr"> (nouvel onglet)</span></a>
@@ -2235,14 +2272,14 @@ function block(b){
     return `<div class="compare">${col(b.compare.left,"before")}<span class="vs" aria-hidden="true">→</span>${col(b.compare.right,"pain")}</div>`; }
   if(b.users) return `<div class="users">${b.users.map(([t,d,badge,out])=>`<div><b>${t}</b><p>${d}</p><span class="state ${out?"":"ok"}">${badge}</span></div>`).join("")}</div>`;
   if(b.decisions) return `<ol class="decisions">${b.decisions.map(([t,d])=>`<li><b>${t}</b><p>${d}</p></li>`).join("")}</ol>`;
-  if(b.stats) return `<div class="kpis">${b.stats.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>`;
+  if(b.stats) return `<div class="kpis">${b.stats.map(([v,l])=>`<div><b>${v.replace(/ (%|M€)/g,"&nbsp;$1")}</b><span>${l}</span></div>`).join("")}</div>`;
   if(b.link) return `<a class="cta" href="${b.link[1]}">${b.link[0]} <span aria-hidden="true">→</span></a>`;
   if(b.shot) return `<div class="shot">${b.shot}</div>`;
   if(b.img) return `<figure class="fig${b.narrow?" narrow":""}"><img class="th-l" src="${ASSETS[b.img]}" alt="${b.cap||""}" loading="lazy">${b.imgD?`<img class="th-d" src="${ASSETS[b.imgD]}" alt="${b.cap||""}" loading="lazy">`:""}${b.cap?`<figcaption>${b.cap}</figcaption>`:""}</figure>`;
   if(b.video) return `<figure class="fig${b.narrow?" narrow":""}"><video src="${b.video}" ${b.poster?`poster="${ASSETS[b.poster]}"`:""} muted loop playsinline preload="none" controls></video>${b.cap?`<figcaption>${b.cap}</figcaption>`:""}</figure>`;
   if(b.slider) return `<figure class="fig"><div class="ba" style="--x:50%"><img src="${ASSETS[b.slider[0]]}" alt="Écran en mode clair"><img class="ba-top" src="${ASSETS[b.slider[1]]}" alt="Le même écran en mode sombre"><span class="ba-line" aria-hidden="true"><i></i></span><span class="ba-tag l" aria-hidden="true">Clair</span><span class="ba-tag r" aria-hidden="true">Sombre</span><input type="range" min="0" max="100" value="50" aria-label="Comparer le mode clair et le mode sombre"></div>${b.cap?`<figcaption>${b.cap}</figcaption>`:""}</figure>`;
   if(b.beforeAfter){ const ba=b.beforeAfter, id="ba"+Math.random().toString(36).slice(2,7);
-    const pane=(k,lab,o,on)=>`<div class="bav-pane" id="${id}-${k}" role="tabpanel" aria-label="${lab}" ${on?"":"hidden"}><img src="${ASSETS[o.img]}" alt="Page des opérations, ${lab.toLowerCase()}"><div class="bav-stats ${k}">${o.stats.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("")}</div></div>`;
+    const pane=(k,lab,o,on)=>`<div class="bav-pane" id="${id}-${k}" role="tabpanel" aria-label="${lab}" ${on?"":"hidden"}><img src="${ASSETS[o.img]}" alt="Page des opérations, ${lab.toLowerCase()}"><div class="bav-stats ${k}">${o.stats.map(([v,l])=>`<div><b>${v.replace(/ (%|M€)/g,"&nbsp;$1")}</b><span>${l}</span></div>`).join("")}</div></div>`;
     return `<div class="bav"><div class="bav-tabs" role="tablist"><span class="bav-pill" aria-hidden="true"></span><button type="button" role="tab" aria-selected="true" aria-controls="${id}-before" data-k="before">Avant</button><button type="button" role="tab" aria-selected="false" aria-controls="${id}-after" data-k="after">Après</button></div>${pane("before","Avant",ba.before,true)}${pane("after","Après",ba.after,false)}</div>`; }
   if(b.flow) return `<figure class="flow"><figcaption>${b.flow.t}</figcaption><ol>${b.flow.steps.map(([t,d,pain])=>`<li class="${pain?"pain":""}"><b>${t}</b><span>${d}</span></li>`).join("")}</ol></figure>`;
   const wb=t=>t.replace(/(\/|-(?!-))/g,"$1<wbr>");
@@ -2295,7 +2332,8 @@ function simSync(w){
 document.addEventListener("change",e=>{ const w=e.target.closest("[data-sim]"); if(w) simSync(w); });
 function stepBody(p,s){
   const c=p.steps?.[s.k];
-  if(c) return `<p class="lead">${c.lead}</p>${c.blocks.map(block).join("")}${c.takeaway?`<div class="takeaway"><span>À retenir</span><p>${c.takeaway}</p></div>`:""}`;
+  const role={probleme:"L'enjeu",solution:"La réponse",resultats:"Le résultat"}[s.k];
+  if(c) return `${role?`<span class="role">${role}</span>`:""}<p class="lead">${c.lead}</p>${c.blocks.map(block).join("")}${c.takeaway?`<div class="takeaway"><span>À retenir</span><p>${c.takeaway}</p></div>`:""}`;
   const leads={probleme:p.enjeu, exploration:p.demarche, solution:p.livre};
   return `<p class="lead">${leads[s.k] || '<em class="todo">L\'essentiel de cette étape en une phrase.</em>'}</p>
             <p class="txt">${s.hint}</p>
