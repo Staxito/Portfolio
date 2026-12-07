@@ -1026,6 +1026,65 @@ footer.site{border-top:1px solid var(--dash)}
 /* Case study: catalogue labels in mono */
 .tldr dt,.sheet span,.step .num,#sb-count,.tags li{font-family:var(--f-mono)!important;letter-spacing:0!important;font-size:12px!important;font-weight:400!important}
 .tags li{background:transparent!important;border:1px solid var(--dash)}
+
+/* ---------- Project cards: compact, impact-first, clearly clickable ---------- */
+.pcell .case.pcard{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,32%,360px);min-height:0;height:auto;background:var(--card)!important;border:1px solid var(--dash)!important;transition:border-color .2s}
+.pcard .body{display:flex;flex-direction:column;padding:clamp(20px,2.2vw,28px)!important;gap:0}
+.pcard .ctx{margin-bottom:10px!important}
+.pcard h3{font-size:clamp(22px,2.1vw,28px)!important;line-height:1.12!important;font-weight:500;max-width:24ch;margin-bottom:10px}
+.pcard .desc{font-size:15px!important;color:var(--text2);max-width:52ch;margin:0 0 22px}
+.pfoot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-top:16px;border-top:1px solid var(--dash)}
+.pk{display:flex;gap:clamp(16px,2.4vw,32px);margin:0}
+.pk dt{font:500 18px/1.1 var(--f-display);letter-spacing:-.03em}
+.pk dd{margin:4px 0 0;font:400 12px/1.35 var(--f-mono);color:var(--muted)}
+.pgo{display:inline-flex;align-items:center;gap:10px;flex:none;font:500 14px/1 var(--f-display);color:var(--ink);white-space:nowrap}
+.pgo svg{width:32px;height:32px;padding:7px;border:1px solid var(--ink);fill:none;stroke:currentColor;stroke-width:1.6;transition:background .2s,color .2s,transform .25s}
+.pcard:hover{border-color:var(--ink)!important}
+.pcard:hover .pgo svg,.pcard:focus-visible .pgo svg{background:var(--ink);color:var(--on-ink);transform:translateX(4px)}
+.pcard:hover .pgo{color:var(--ink)}
+.pcard .vis{position:relative;overflow:hidden;margin:0!important;border:0;border-left:1px solid var(--dash);background:var(--chip);min-height:clamp(220px,20vw,280px)}
+.pcard .vis > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover!important;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pcard:hover .vis > img{transform:scale(1.04)}
+.pcell{padding-block:clamp(12px,1.4vw,18px)}
+@media (max-width:900px){
+  .pcell .case.pcard{grid-template-columns:1fr}
+  .pcard .vis{order:-1;border-left:0;border-bottom:1px solid var(--dash);min-height:0;aspect-ratio:16/9}
+}
+@media (max-width:560px){ .pfoot{flex-direction:column;align-items:flex-start} }
+
+/* ---------- Method, real life: a patch bay (constraint -> response) ---------- */
+.real-lede{font:400 clamp(18px,1.8vw,22px)/1.45 var(--f-display);letter-spacing:-.02em;color:var(--text2);max-width:48ch;margin:0 0 clamp(28px,3vw,40px)}
+.patch{border-top:1px solid var(--ink)}
+.pc-head,.pc-row{display:grid;grid-template-columns:minmax(0,1fr) clamp(64px,12vw,180px) minmax(0,1fr);align-items:center;border-bottom:1px solid var(--dash)}
+.pc-head span{font:400 12px/1 var(--f-mono);color:var(--muted);padding:14px 0}
+.pc-row span{font:400 clamp(17px,1.6vw,21px)/1.35 var(--f-display);letter-spacing:-.02em;padding:clamp(18px,2vw,26px) 0}
+.pc-row span:first-child{color:var(--muted)}
+.pc-row i{position:relative;height:1px;margin-inline:12px;background:linear-gradient(var(--ink),var(--ink)) 0 0/0 100% no-repeat;transition:background-size .7s cubic-bezier(.6,0,.2,1)}
+.pc-row i::before,.pc-row i::after{content:"";position:absolute;top:-4px;width:9px;height:9px;border:1px solid var(--ink);background:var(--bg);border-radius:50%}
+.pc-row i::before{left:-4px}.pc-row i::after{right:-4px;background:var(--ink);opacity:0;transition:opacity .2s .6s}
+.patch.on .pc-row i{background-size:100% 100%}
+.patch.on .pc-row i::after{opacity:1}
+.patch.on .pc-row:nth-child(3) i{transition-delay:.15s}.patch.on .pc-row:nth-child(4) i{transition-delay:.3s}
+.constants{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;align-items:start;padding:clamp(20px,2.4vw,28px);border:1px solid var(--dash);
+  background-image:repeating-linear-gradient(-45deg,var(--hatch) 0 1px,transparent 1px 8px)}
+.constants h3{font:400 12px/1.4 var(--f-mono);color:var(--muted);letter-spacing:0!important}
+.constants ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.constants li{font:500 clamp(18px,1.7vw,22px)/1.3 var(--f-display);letter-spacing:-.02em}
+.real-cta{margin-top:clamp(28px,3vw,40px);font-size:17px;color:var(--text2)}
+.real-cta a{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){ .pc-row i{background-size:100% 100%} .pc-row i::after{opacity:1} }
+@media (max-width:700px){
+  .pc-head{display:none}
+  .pc-row{grid-template-columns:1fr;gap:6px;padding:16px 0}
+  .pc-row span{padding:0}
+  .pc-row i{display:none}
+  .pc-row span:last-child::before{content:"→ ";color:var(--muted)}
+  .constants{grid-template-columns:1fr}
+}
+
+.band > .title.split{display:block}
+.pfoot{width:100%}
+.pcard h3{font-weight:600!important}
 </style>
 
 <div class="bg" aria-hidden="true"></div>
@@ -1182,15 +1241,18 @@ footer.site{border-top:1px solid var(--dash)}
         <li><i aria-hidden="true"></i><small>04</small><h3>Mesurer, puis recommencer</h3><p>Je suis la mise en production, les chiffres et les retours, puis j'itère. La pré-affectation est ainsi passée de 86 à 97 % de précision.</p></li>
       </ol>
       <h2 class="title split real" id="t-real">Ma méthode, <span>dans la vraie vie</span></h2>
-      <figure class="squiggle" aria-hidden="true">
-        <svg viewBox="0 0 1200 160" preserveAspectRatio="none"><path pathLength="1" d="M8 80 C 180 80, 260 78, 330 76 C 420 70, 440 20, 400 14 C 350 8, 320 60, 360 110 C 400 150, 470 130, 520 90 C 570 50, 610 40, 620 70 C 630 110, 560 130, 545 100 C 530 70, 600 30, 700 30 C 800 30, 790 130, 840 140 C 900 150, 930 70, 970 50 C 1010 30, 1060 40, 1050 70 C 1040 90, 990 95, 1000 80 C 1010 70, 1060 72, 1192 80"/></svg>
-        <span class="sq-start"></span><span class="sq-end"></span>
-        <figcaption><span>Lancement</span><span>Livré quand même</span></figcaption>
-      </figure>
-      <div class="real-text">
-        <p>Dans la vraie vie, l'accès aux clients est restreint, les développeurs sont pris ailleurs et le périmètre bouge en cours de route. Alors j'adapte : j'interroge les experts métiers quand je ne peux pas voir les clients, je découpe le travail par lots, et je code moi-même un prototype quand il faut convaincre vite.</p>
-        <p>Ce que je ne lâche pas : partir du terrain, documenter chaque décision dans le design system et laisser le dernier mot à l'utilisateur. Vous cherchez quelqu'un qui avance vite sans sacrifier la qualité ? Parlons-en.</p>
+      <p class="real-lede">Dans la vraie vie, le plan idéal rencontre des contraintes. Je ne les subis pas : à chacune sa réponse.</p>
+      <div class="patch" role="table" aria-label="Contraintes et réponses">
+        <div class="pc-head" role="row"><span role="columnheader">Ce qui coince</span><span aria-hidden="true"></span><span role="columnheader">Ce que je fais</span></div>
+        <div class="pc-row" role="row"><span role="cell">L'accès aux clients est restreint</span><i aria-hidden="true"></i><span role="cell">J'interroge les experts métiers qui leur parlent chaque jour</span></div>
+        <div class="pc-row" role="row"><span role="cell">Les développeurs sont pris ailleurs</span><i aria-hidden="true"></i><span role="cell">Je découpe le travail en lots livrables un par un</span></div>
+        <div class="pc-row" role="row"><span role="cell">Le périmètre bouge en cours de route</span><i aria-hidden="true"></i><span role="cell">Je code un prototype pour trancher vite</span></div>
       </div>
+      <div class="constants">
+        <h3>Ce qui ne bouge pas</h3>
+        <ul><li>Partir du terrain</li><li>Documenter chaque décision dans le design system</li><li>Laisser le dernier mot à l'utilisateur</li></ul>
+      </div>
+      <p class="real-cta">Vous cherchez quelqu'un qui avance vite sans sacrifier la qualité ? <a href="mailto:antoine.stax@gmail.com">Parlons-en</a>.</p>
     </section>
 
 
@@ -1560,20 +1622,31 @@ const facts = p => `<ul class="facts">
 const tags = p => `<ul class="tags">${p.tags.map(t=>`<li>${t}</li>`).join("")}</ul>`;
 
 const statsOf = p => (p.steps?.resultats?.blocks||[]).find(b=>b.stats)?.stats || Object.values(p.steps||{}).flatMap(st=>st.blocks||[]).find(b=>b.stats)?.stats || [];
-const card = (p,feat,withStats=feat) => { const st = withStats ? statsOf(p).slice(0,3) : [];
+/* Home cards: the impact is the title. Context in one line, then the figures that prove it. */
+const CARD={
+  "projet-1":{t:"7 expertises réunies dans un seul portail client", sub:"Le portail des dirigeants du Groupe CF, et le back-office qui le fait vivre.", k:[["3","rôles internes autonomes"]]},
+  "projet-2":{t:"−40 % de temps de développement grâce au design system", sub:"Des tokens multi-marques, en clair et en sombre, documentés jusqu'au code.", k:[["34","composants documentés"],["0","valeur codée en dur"]]},
+  "projet-3":{t:"−80 % de saisie manuelle sur les opérations bancaires", sub:"Un algorithme propose l'affectation, le client n'a plus qu'à valider.", k:[["86 → 97 %","de précision en 3 mois"],["5","actions pour valider un mois"]]},
+  "projet-4":{t:"+23 % de dossiers traités par le support", sub:"La refonte du back-office des primes à la rénovation énergétique.", k:[["88 %","du support satisfait"]]},
+  "projet-5":{t:"Le dossier de primes bouclé sur le chantier, depuis un téléphone", sub:"Pactab, l'app de Consoneo pour les installateurs de pompes à chaleur.", k:[["12 000","installateurs partenaires"],["300 M€","de primes versées"]]}
+};
+const card = p => { const c=CARD[p.id]||{t:p.title,sub:p.subtitle,k:[]};
   return `
-    <a class="case${feat?" feat":""}" href="#${p.id}" style="--tint:${p.tint};--tintD:${p.tintD}" aria-label="Lire l'étude de cas : ${p.title}">
+    <a class="case pcard" href="#${p.id}" aria-label="Voir l'étude de cas : ${c.t}">
       <div class="body">
         <span class="ctx">${p.company} · ${p.sector}</span>
-        <h3>${p.title}</h3>
-        <p class="desc">${p.subtitle||p.enjeu}</p>
-        ${st.length?`<dl class="cstats">${st.map(([v,l])=>`<div><dt>${v}</dt><dd>${l}</dd></div>`).join("")}</dl>`:""}
+        <h3>${c.t}</h3>
+        <p class="desc">${c.sub}</p>
+        <div class="pfoot">
+          ${c.k.length?`<dl class="pk">${c.k.map(([v,l])=>`<div><dt>${v}</dt><dd>${l}</dd></div>`).join("")}</dl>`:"<span></span>"}
+          <span class="pgo">Voir l'étude de cas<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
       </div>
       <div class="vis">${visual(p)}</div>
     </a>`; };
 const CAT={"projet-1":"AS0005","projet-2":"AS0004","projet-3":"AS0003","projet-4":"AS0001","projet-5":"AS0002"};
 function renderHome(){
-  document.getElementById("cases").innerHTML = PROJECTS.map((p,i)=>`<div class="prow"><div class="pyear"><span><b>${CAT[p.id]}</b><i>${p.years.replace(/^(\d{4})–\d{2}(\d{2})$/,"$1–$2")}</i><i>${p.platform}</i></span></div><div class="pcell">${card(p,true,true)}</div></div>`).join("");
+  document.getElementById("cases").innerHTML = PROJECTS.map((p,i)=>`<div class="prow"><div class="pyear"><span><b>${CAT[p.id]}</b><i>${p.years.replace(/^(\d{4})–\d{2}(\d{2})$/,"$1–$2")}</i><i>${p.platform}</i></span></div><div class="pcell">${card(p)}</div></div>`).join("");
   document.getElementById("stack").innerHTML = (ASSETS.tools||[]).map((src,i)=>{ const n=["MCP","Claude","Cursor","Figma","Notion","Slack"][i]; return `<span class="tool" data-name="${n}"><img src="${src}" alt="${n}"></span>`; }).join("");
   if (ASSETS.avatar) document.getElementById("avatar").src = ASSETS.avatar;
   { const L=[["logo_cf","Groupe CF","Groupe CF"],["logo_consoneo","Consoneo"],["logo_skezi","Skezi"],["logo_trfcjm","TRFCJM"]];
@@ -1858,10 +1931,10 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches && !reduce){
     setTimeout(()=>b.textContent="Copier",1800); });
 }
 
-/* Method squiggle draws itself when it scrolls into view */
-{ const sq=document.querySelector(".squiggle");
-  if(sq && "IntersectionObserver" in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ sq.classList.add("drawn"); io.disconnect(); } }),{threshold:.4}); io.observe(sq); }
-  else sq?.classList.add("drawn"); }
+/* Patch bay: wires connect when the block scrolls into view */
+{ const pb=document.querySelector(".patch");
+  if(pb && "IntersectionObserver" in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ pb.classList.add("on"); io.disconnect(); } }),{threshold:.35}); io.observe(pb); }
+  else pb?.classList.add("on"); }
 
 /* Loader exit */
 { const ld=document.getElementById("loader"), root=document.documentElement;
