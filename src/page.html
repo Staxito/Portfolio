@@ -507,6 +507,81 @@ nav.dock .pill{position:absolute;z-index:0;top:4px;left:0;height:calc(100% - 8px
 .ba-tag.l{left:10px}.ba-tag.r{right:10px;background:rgba(20,20,26,.7);color:#fff}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .ba:has(input:focus-visible) .ba-line i{outline:2px solid var(--ink);outline-offset:2px}
+/* ---- Portail simulation (CFDS brand × theme) ---- */
+.sim{display:grid;gap:14px;margin:8px 0}
+.sim-ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:12px 14px;border:1px solid var(--card-border);background:var(--card)}
+.sim-grp{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sim-lab{font:500 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sim-seg{display:flex;border:1px solid var(--ink)}
+.sim-seg button,.sim-xp button{border:0;background:none;color:var(--ink);font:500 12px/1 var(--f-mono);letter-spacing:.02em;min-height:32px;padding:0 12px;cursor:pointer;transition:background .2s,color .2s}
+.sim-seg button+button{border-left:1px solid var(--ink)}
+.sim-seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.sim-xp{display:flex;flex-wrap:wrap;gap:6px}
+.sim-xp button{border:1px dashed var(--dash);display:inline-flex;align-items:center;gap:7px}
+.sim-xp button::before{content:"";width:8px;height:8px;border:1px solid currentColor;background:transparent;transition:background .2s}
+.sim-xp button[aria-pressed="true"]{border-style:solid;border-color:var(--ink)}
+.sim-xp button[aria-pressed="true"]::before{background:var(--sw)}
+.sim-xp button:focus-visible,.sim-seg button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sim-out{margin-left:auto;font:400 12px/1.4 var(--f-mono);color:var(--muted)}
+.sim-out b{color:var(--ink);font-weight:500}
+@media (max-width:720px){.sim-out{margin-left:0;flex-basis:100%}}
+/* the mock itself: real product radii, exempt from the site's square rule */
+.pm{--pm-b9:#0e0059;--pm-b5:#2f43ff;--pm-b2:#b3cbff;--pm-bg:#fcfcfd;--pm-side:#f9f9fb;--pm-card:#fff;--pm-line:#e8e8eb;--pm-t1:#181b23;--pm-t2:#3b3f49;--pm-t3:#9ba0ad;--pm-acc:var(--pm-b9);
+  container-type:inline-size;font:400 12px/1.35 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--pm-t1);background:var(--pm-bg);border:1px solid var(--card-border);display:grid;grid-template-columns:150px 1fr;min-height:420px;overflow:hidden;transition:background .4s,color .4s}
+.pm[data-theme="dark"]{--pm-bg:#181b23;--pm-side:#0a0b0f;--pm-card:#23262f;--pm-line:#2e313b;--pm-t1:#fff;--pm-t2:#d1d3d9;--pm-t3:#afb3be;--pm-acc:var(--pm-b2)}
+.pm[data-brand="audit"]{--pm-b9:#461702;--pm-b5:#ffb71e;--pm-b2:#ffe288}
+.pm[data-brand="advisory"]{--pm-b9:#012d1f;--pm-b5:#00ab68;--pm-b2:#a4f6c9}
+.pm[data-brand="rh"]{--pm-b9:#21184e;--pm-b5:#7776ff;--pm-b2:#c4caff}
+.pm[data-brand="ec"]{--pm-b9:#07284a;--pm-b5:#0071ce;--pm-b2:#b9defe}
+.pm *{transition:background-color .4s,color .4s,border-color .4s,fill .4s,stroke .4s}
+.pm-side{background:var(--pm-side);border-right:1px solid var(--pm-line);padding:14px 10px;display:flex;flex-direction:column;gap:3px}
+.pm-logo{width:22px;height:22px;margin:0 0 12px 6px;color:var(--pm-b5)}
+.pm-nav{display:flex;align-items:center;gap:8px;padding:6px;color:var(--pm-t2)}
+.pm-nav i{width:10px;height:10px;border:1.4px solid currentColor;opacity:.75}
+body .pm .pm-nav i{border-radius:3px!important}
+.pm-nav.on{color:var(--pm-t1);background:var(--pm-card);font-weight:600}
+body .pm .pm-nav.on{border-radius:6px!important}
+.pm-main{display:grid;grid-template-columns:1fr 190px;gap:14px;padding:16px;align-content:start}
+.pm-hi{grid-column:1/-1;font-size:16px;letter-spacing:-.01em;margin:0}
+.pm-col{display:grid;gap:14px;align-content:start;min-width:0}
+.pm-ban{background:var(--pm-b9);color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;min-height:84px;position:relative;overflow:hidden}
+body .pm .pm-ban{border-radius:10px!important}
+.pm-ban::after{content:"";position:absolute;right:-30px;top:-40px;width:160px;height:160px;background:radial-gradient(circle,color-mix(in srgb,var(--pm-b5) 55%,transparent),transparent 70%);opacity:.55;pointer-events:none}
+.pm-ban strong{font-size:15px;font-weight:500;line-height:1.2;max-width:14ch}
+.pm-ban small{display:block;font-size:9px;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:6px}
+.pm-ban span{font-size:10px;opacity:.85;text-align:right;max-width:24ch}
+.pm-h{display:flex;align-items:baseline;gap:8px;font-size:13px;margin:0 0 8px}
+.pm-h a{font-size:10px;color:var(--pm-acc);text-decoration:none}
+.pm-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pm-app{background:var(--pm-card);border:1px solid var(--pm-line);padding:10px 6px;display:grid;justify-items:center;gap:4px;font-size:10px;font-weight:600;color:var(--pm-acc)}
+body .pm .pm-app,body .pm .pm-svc,body .pm .pm-box{border-radius:8px!important}
+.pm-app em{width:16px;height:16px;background:var(--c)}
+body .pm .pm-app em{border-radius:50%!important}
+.pm-app small{font-weight:400;font-size:9px;color:var(--pm-t3)}
+.pm-svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pm-svc{padding:10px;display:grid;gap:4px;align-content:start;min-height:78px;background:var(--pm-sv);color:var(--pm-st)}
+.pm-svc b{font-size:11px}.pm-svc span{font-size:9.5px;color:var(--pm-t2)}
+.pm-svc u{text-decoration:none;font-size:9.5px;margin-top:auto}
+.pm-svc:nth-child(1){--pm-sv:linear-gradient(135deg,#eef0ff,#dfe3ff);--pm-st:#0e0059}
+.pm-svc:nth-child(2){--pm-sv:linear-gradient(135deg,#fff3ec,#ffe1d2);--pm-st:#8a2a06}
+.pm-svc:nth-child(3){--pm-sv:linear-gradient(135deg,#ecfbf7,#d5f5ee);--pm-st:#03302f}
+.pm[data-theme="dark"] .pm-svc:nth-child(1){--pm-sv:linear-gradient(135deg,#2a2d5a,#23264a);--pm-st:#c7d2ff}
+.pm[data-theme="dark"] .pm-svc:nth-child(2){--pm-sv:linear-gradient(135deg,#4a2c22,#3a241d);--pm-st:#ffc7a8}
+.pm[data-theme="dark"] .pm-svc:nth-child(3){--pm-sv:linear-gradient(135deg,#1d4a45,#173a37);--pm-st:#97f8e6}
+.pm-box{background:var(--pm-card);border:1px solid var(--pm-line);padding:12px;display:grid;gap:8px;align-content:start}
+.pm-who{display:flex;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--pm-line);animation:fadein .35s ease}
+.pm-who:first-of-type{border-top:0;padding-top:0}
+.pm-who i{flex:none;width:24px;height:24px;display:grid;place-items:center;font-weight:600;font-size:9px;line-height:1;font-style:normal;background:color-mix(in srgb,var(--pm-b5) 16%,var(--pm-card));color:var(--pm-acc)}
+body .pm .pm-who i{border-radius:50%!important}
+.pm-who b{display:block;font-size:10.5px}.pm-who span{font-size:9.5px;color:var(--pm-t3)}
+.pm-rdv{display:flex;gap:8px;align-items:center}
+.pm-rdv i{flex:none;width:30px;height:32px;display:grid;place-items:center;font-weight:600;font-size:13px;line-height:1;font-style:normal;color:var(--pm-acc);background:color-mix(in srgb,var(--pm-b5) 12%,var(--pm-card))}
+body .pm .pm-rdv i{border-radius:6px!important}
+.pm-rdv b{display:block;font-size:10.5px;color:var(--pm-acc)}.pm-rdv span{font-size:9.5px;color:var(--pm-t2)}
+.pm-btn{border:1px solid var(--pm-acc);color:var(--pm-acc);text-align:center;font-size:10.5px;font-weight:600;padding:7px}
+body .pm .pm-btn{border-radius:999px!important}
+@container (max-width:600px){.pm-main{grid-template-columns:1fr}.pm-svcs{grid-template-columns:1fr 1fr}.pm-svc:nth-child(3){display:none}}
+@media (max-width:640px){.pm{grid-template-columns:1fr}.pm-side{display:none}.pm-apps{grid-template-columns:repeat(2,1fr)}}
 .bav{display:grid;gap:12px}
 .bav-tabs{position:relative;justify-self:start;display:flex;padding:4px;border-radius:10px;background:var(--chip)}
 .bav-tabs button{position:relative;z-index:1;border:0;background:none;min-height:36px;padding:0 18px;border-radius:7px;font:500 15px/1 var(--f-display);color:var(--muted);cursor:pointer;transition:color .3s}
@@ -1485,6 +1560,9 @@ const PROJECTS = [
         ["Sémantiques","260 rôles d'usage : surface, interactif, feedback… La seule source de couleur des composants.","interactive/bg/primary/default"],
         ["Clair / sombre","Chaque token sémantique a une valeur par thème. Changer de thème ne touche à aucun composant.","light · dark"]],
         base:["Primitives","325 couleurs brutes, communes à tout le groupe.","base/blue/500"]},
+      {h:"À vous de jouer"},
+      {p:"Un client qui fait appel à plusieurs expertises voit la marque Compagnie Fiduciaire. S'il n'en a qu'une, le portail prend la couleur de cette expertise. Changez le thème et les expertises : seuls les tokens changent, les composants restent les mêmes."},
+      {sim:true, cap:"Simulation de l'accueil du portail, avec les couleurs de marque et les thèmes du design system."},
       {img:"ds_archi", cap:"L'architecture dans Figma : primitives, palettes de marque, tokens sémantiques en clair et en sombre."},
       {h:"Un nommage qui se lit comme une phrase"},
       {p:"<code>interactive/bg/primary/hover</code> se lit « fond d'un élément interactif primaire, au survol ». Le même nom devient une variable CSS et une classe Tailwind, sans renommage à la main."},
@@ -1732,9 +1810,62 @@ function block(b){
     const pane=(k,lab,o,on)=>`<div class="bav-pane" id="${id}-${k}" role="tabpanel" aria-label="${lab}" ${on?"":"hidden"}><img src="${ASSETS[o.img]}" alt="Page des opérations, ${lab.toLowerCase()}"><div class="bav-stats ${k}">${o.stats.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("")}</div></div>`;
     return `<div class="bav"><div class="bav-tabs" role="tablist"><span class="bav-pill" aria-hidden="true"></span><button type="button" role="tab" aria-selected="true" aria-controls="${id}-before" data-k="before">Avant</button><button type="button" role="tab" aria-selected="false" aria-controls="${id}-after" data-k="after">Après</button></div>${pane("before","Avant",ba.before,true)}${pane("after","Après",ba.after,false)}</div>`; }
   if(b.flow) return `<figure class="flow"><figcaption>${b.flow.t}</figcaption><ol>${b.flow.steps.map(([t,d,pain])=>`<li class="${pain?"pain":""}"><b>${t}</b><span>${d}</span></li>`).join("")}</ol></figure>`;
+  if(b.sim) return simBlock(b);
   if(b.layers) return `<div class="layers">${b.layers.map(([t,d,c],i)=>`<div class="layer"><i>${i+1}</i><div><b>${t}</b><p>${d}</p><code>${c}</code></div></div>`).join("")}${b.base?`<div class="layer base"><i>·</i><div><b>${b.base[0]}</b><p>${b.base[1]}</p><code>${b.base[2]}</code></div></div>`:""}</div>`;
   return "";
 }
+/* Portail simulation: theme × expertises. One expertise → its brand; several → the CF umbrella brand. */
+const SIM_XP=[
+  {k:"ec",   n:"Expertise comptable", sw:"#0071ce", brand:"Expertise Comptable", who:["SM","Sophie Martin","Expert-comptable"]},
+  {k:"audit",n:"Audit",               sw:"#ffb71e", brand:"Audit",               who:["CD","Claire Dubois","Commissaire aux comptes"]},
+  {k:"advisory",n:"Advisory",         sw:"#00ab68", brand:"Advisory",            who:["HL","Hugo Lefèvre","Conseil en financement"]},
+  {k:"rh",   n:"RH",                  sw:"#7776ff", brand:"RH",                  who:["TB","Thomas Bernard","Responsable social"]}];
+const simBlock=b=>{
+  const logo=`<svg class="pm-logo" viewBox="0 0 24 24" aria-hidden="true">${[0,45,90,135,180,225,270,315].map(a=>`<line x1="12" y1="${a%90?5.2:3}" x2="12" y2="${a%90?8.6:8.4}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" transform="rotate(${a} 12 12)"/>`).join("")}</svg>`;
+  const nav=["Accueil","Applications","Interlocuteurs","Être accompagné","Rendez-vous","Actualités"].map((t,i)=>`<span class="pm-nav${i?"":" on"}"><i></i>${t}</span>`).join("");
+  const apps=[["Pennylane","Comptabilité","#00a37b"],["Silae","Paie","#ee4b2b"],["O2S","Patrimoine","#33b56b"],["Environnement","Indicateurs RSE","#7fcf3a"]].map(([n,s,c])=>`<span class="pm-app" style="--c:${c}"><em></em>${n}<small>${s}</small></span>`).join("");
+  const svcs=[["Pilotage de votre activité","Tableaux de bord, prévisionnel"],["Patrimoine","Épargne, retraite du dirigeant"],["Transmission","Cession, donation, reprise"]].map(([t,d])=>`<span class="pm-svc"><b>${t}</b><span>${d}</span><u>Prendre rendez-vous</u></span>`).join("");
+  return `<figure class="fig sim" data-sim>
+    <div class="sim-ctl" role="group" aria-label="Paramètres de la simulation">
+      <div class="sim-grp"><span class="sim-lab" id="sim-th">Thème</span><div class="sim-seg" role="group" aria-labelledby="sim-th"><button type="button" data-th="light" aria-pressed="true">Clair</button><button type="button" data-th="dark" aria-pressed="false">Sombre</button></div></div>
+      <div class="sim-grp"><span class="sim-lab" id="sim-xp">Expertises du client</span><div class="sim-xp" role="group" aria-labelledby="sim-xp">${SIM_XP.map((x,i)=>`<button type="button" data-xp="${x.k}" style="--sw:${x.sw}" aria-pressed="${i<2}">${x.n}</button>`).join("")}</div></div>
+      <p class="sim-out" aria-live="polite"></p>
+    </div>
+    <div class="pm" data-brand="cf" data-theme="light" aria-label="Simulation de l'accueil du portail client">
+      <div class="pm-side">${logo}${nav}</div>
+      <div class="pm-main">
+        <p class="pm-hi">Bon retour, Laurent !</p>
+        <div class="pm-col">
+          <div class="pm-ban"><div><small class="pm-brand">Compagnie Fiduciaire</small><strong>Construire ensemble votre avenir</strong></div><span>Des expertises complémentaires pour vous accompagner durablement</span></div>
+          <div><p class="pm-h">Mes applications <a>Voir toutes ›</a></p><div class="pm-apps">${apps}</div></div>
+          <div><p class="pm-h">Besoin d'un spécialiste ? <a>Voir nos services ›</a></p><div class="pm-svcs">${svcs}</div></div>
+        </div>
+        <div class="pm-col">
+          <div class="pm-box"><p class="pm-h">Mes interlocuteurs</p><div class="pm-whos"></div></div>
+          <div class="pm-box"><p class="pm-h">Prochains rendez-vous</p><div class="pm-rdv"><i>12</i><div><b>Point trimestriel</b><span>14h avec Sophie Martin</span></div></div><span class="pm-btn">Prendre un rendez-vous</span></div>
+        </div>
+      </div>
+    </div>
+    ${b.cap?`<figcaption>${b.cap}</figcaption>`:""}
+  </figure>`; };
+function simSync(w){
+  const pm=w.querySelector(".pm"), on=SIM_XP.filter(x=>w.querySelector(`[data-xp="${x.k}"]`).getAttribute("aria-pressed")==="true");
+  const one=on.length===1?on[0]:null, brand=one?one.k:"cf", th=w.querySelector("[data-th][aria-pressed=true]").dataset.th;
+  pm.dataset.brand=brand; pm.dataset.theme=th;
+  pm.querySelector(".pm-brand").textContent=one?"CF "+one.brand:"Compagnie Fiduciaire";
+  pm.querySelector(".pm-whos").innerHTML=on.map(x=>`<div class="pm-who"><i>${x.who[0]}</i><div><b>${x.who[1]}</b><span>${x.who[2]}</span></div></div>`).join("");
+  pm.querySelector(".pm-rdv span").textContent="14h avec "+on[0].who[1];
+  w.querySelector(".sim-out").innerHTML=`${one?"1 expertise → marque <b>"+one.brand+"</b>":on.length+" expertises → marque <b>CF</b>"} · <b>data-brand="${brand}"</b> · <b>${th}</b>`;
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-sim] [data-th],[data-sim] [data-xp]"); if(!t) return;
+  const w=t.closest("[data-sim]");
+  if(t.dataset.th) w.querySelectorAll("[data-th]").forEach(x=>x.setAttribute("aria-pressed",String(x===t)));
+  else { const on=t.getAttribute("aria-pressed")==="true";
+    if(on && w.querySelectorAll('[data-xp][aria-pressed="true"]').length===1) return; // a client always has at least one expertise
+    t.setAttribute("aria-pressed",String(!on)); }
+  simSync(w);
+});
 function stepBody(p,s){
   const c=p.steps?.[s.k];
   if(c) return `<p class="lead">${c.lead}</p>${c.blocks.map(block).join("")}${c.takeaway?`<div class="takeaway"><span>À retenir</span><p>${c.takeaway}</p></div>`:""}`;
@@ -1802,6 +1933,7 @@ function renderStudy(p){
     document.getElementById("dk-list").innerHTML=PROJECTS.map(x=>`<li><a href="#${x.id}"${x===p?' aria-current="page"':""}><b>${CAT[x.id]}</b><span>${c(x)}</span><i class="eq" aria-hidden="true"><i></i><i></i><i></i></i></a></li>`).join(""); }
   document.querySelectorAll(".bav").forEach(w=>{ const tabs=[...w.querySelectorAll("[role=tab]")];
     tabs.forEach(t=>t.addEventListener("click",()=>{ tabs.forEach(x=>{ const on=x===t; x.setAttribute("aria-selected",on); document.getElementById(x.getAttribute("aria-controls")).hidden=!on; }); w.classList.toggle("is-after",t.dataset.k==="after"); })); });
+  document.querySelectorAll("[data-sim]").forEach(simSync);
   document.querySelectorAll(".ba").forEach(ba=>{ const inp=ba.querySelector("input"); inp.addEventListener("input",()=>ba.style.setProperty("--x",inp.value+"%")); });
   const vids=[...document.querySelectorAll(".fig video")];
   if(vids.length && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
