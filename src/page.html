@@ -383,7 +383,7 @@ nav.dock .pill{position:absolute;z-index:0;top:4px;left:0;height:calc(100% - 8px
 @keyframes reveal{from{clip-path:circle(0 at var(--cx,90%) var(--cy,60px))}to{clip-path:circle(var(--cr,150vmax) at var(--cx,90%) var(--cy,60px))}}
 
 /* ================= Case study ================= */
-#study.enter,#all.enter,#home.enter{animation:study-in .35s ease both}
+#study.enter,#all.enter,#home.enter,#about.enter{animation:study-in .35s ease both}
 @keyframes study-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .cs-head{padding:40px 20px 56px;display:grid;gap:18px}
 .back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--muted);font-size:15px;min-height:44px;justify-self:start}
@@ -507,6 +507,63 @@ nav.dock .pill{position:absolute;z-index:0;top:4px;left:0;height:calc(100% - 8px
 .ba-tag.l{left:10px}.ba-tag.r{right:10px;background:rgba(20,20,26,.7);color:#fff}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .ba:has(input:focus-visible) .ba-line i{outline:2px solid var(--ink);outline-offset:2px}
+/* ---- Home: soft "À propos" card ---- */
+.me-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:1fr auto;gap:12px;padding:12px;border:1px solid var(--card-border);background:var(--card)}
+.me-photo{grid-row:1/3;position:relative;overflow:hidden;background:var(--chip);min-height:320px}
+.me-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;filter:grayscale(1) contrast(1.05);transition:filter .5s}
+.me-card:hover .me-photo img{filter:grayscale(0)}
+.me-links{position:absolute;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--card-border);border-left:1px solid var(--card-border)}
+.me-links a{display:grid;place-items:center;width:44px;height:44px;color:var(--ink)}
+.me-links a+a{border-left:1px solid var(--dash)}
+.me-links svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.me-links a:hover{background:var(--chip)}
+.me-text{display:grid;gap:14px;align-content:start;padding:clamp(20px,2.6vw,36px);border:1px solid var(--card-border);background:var(--bg)}
+.me-text p{margin:0;font-size:17px;line-height:1.6;color:var(--text2);max-width:46ch}
+.me-text em{font-style:normal;color:var(--ink);font-weight:500}
+.me-hi{font:500 clamp(24px,2.4vw,30px)/1.15 var(--f-display)!important;letter-spacing:-.02em;color:var(--ink)!important}
+.me-sign{font:400 13px/1 var(--f-mono)!important;color:var(--muted)!important;padding-top:6px;letter-spacing:.02em}
+.me-sign::before{content:"— "}
+.me-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 18px;background:var(--ink);color:var(--bg);text-decoration:none;font:500 14px/1 var(--f-mono);letter-spacing:.02em}
+.me-cta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;transition:transform .25s}
+.me-cta:hover svg{transform:translateX(4px)}
+.me-cta:focus-visible,.me-links a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (max-width:760px){.me-card{grid-template-columns:1fr;grid-template-rows:auto}.me-photo{grid-row:auto;min-height:0;aspect-ratio:1}}
+
+/* ---- Home: testimonials, pick a face (desktop) or swipe (mobile) ---- */
+.tq-hint{margin:-8px 0 20px;font:400 13px/1.4 var(--f-mono);color:var(--muted)}
+.tq-hint .m-only-i{display:none}
+.tq{display:grid;gap:clamp(20px,3vw,32px);justify-items:center}
+.tq-faces{display:flex;gap:clamp(16px,3vw,40px);align-items:flex-end}
+.tq-faces button{position:relative;border:1px solid transparent;background:none;padding:5px;cursor:pointer;opacity:.4;transform:translateY(10px) scale(.86);transition:opacity .3s,transform .35s cubic-bezier(.3,1.3,.5,1),border-color .3s}
+.tq-faces button img,.tq-faces .q-av{display:block;width:72px;height:72px;object-fit:cover;background:var(--chip);filter:grayscale(1)}
+.tq-faces button[aria-selected="true"]{opacity:1;transform:none;border-color:var(--ink)}
+.tq-faces button[aria-selected="true"] img{filter:none}
+.tq-faces button:hover{opacity:.8}
+.tq-faces button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.tq-track{width:100%;display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.tq-track::-webkit-scrollbar{display:none}
+.tq-slide{scroll-snap-align:center;margin:0;display:grid;align-content:start;justify-items:center;gap:14px;text-align:center;padding:0 clamp(0px,6vw,96px)}
+.tq-mark{font:500 64px/.6 var(--f-display);color:var(--ink);height:28px}
+.tq-slide blockquote{margin:0;padding:0;border:0;background:none;box-shadow:none}
+.tq-slide blockquote p{margin:0;font:400 clamp(16px,1.4vw,18px)/1.7 var(--f-text);color:var(--text2);max-width:62ch}
+.tq-slide blockquote b{color:var(--ink);font-weight:600}
+.tq-slide figcaption{display:grid;gap:4px}
+.tq-slide figcaption b{font:500 20px/1.2 var(--f-display);color:var(--ink)}
+.tq-slide figcaption span{font:400 12px/1.4 var(--f-mono);color:var(--muted)}
+@media (min-width:761px){.tq-track{overflow-x:hidden}}
+@media (max-width:760px){.tq-hint .d-only{display:none}.tq-hint .m-only-i{display:inline}.tq-faces button img,.tq-faces .q-av{width:56px;height:56px}.tq-slide{padding:0 4px}}
+
+/* ---- About page ---- */
+.ab-hero{display:grid;gap:clamp(16px,2vw,24px);padding:clamp(28px,4vw,56px) 0 clamp(40px,5vw,72px)}
+.ab-hero h1{margin:0;font:500 clamp(40px,6vw,84px)/1 var(--f-display);letter-spacing:-.04em}
+.ab-story{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;padding:12px;border:1px solid var(--card-border);background:var(--card)}
+.ab-text{display:grid;gap:16px;align-content:start;padding:clamp(20px,3vw,40px);border:1px solid var(--card-border);background:var(--bg)}
+.ab-text p{margin:0;font-size:17px;line-height:1.65;color:var(--text2);max-width:60ch}
+.ab-text b{color:var(--ink);font-weight:600}
+.ab-quote{font:500 clamp(20px,2vw,26px)/1.25 var(--f-display)!important;letter-spacing:-.02em;color:var(--ink)!important;padding-top:12px;border-top:1px dashed var(--dash)}
+.ab-photo{position:relative;overflow:hidden;background:var(--chip);min-height:320px}
+.ab-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){.ab-story{grid-template-columns:1fr}.ab-photo{order:-1;min-height:0;aspect-ratio:1}}
 /* ---- Portail simulation: real screens in devices, brand × theme radios ---- */
 .sim{display:grid;gap:16px;margin:8px 0}
 .sim-ctl{display:grid;gap:14px;padding:14px 16px;border:1px solid var(--card-border);background:var(--card)}
@@ -1228,8 +1285,7 @@ footer.site{border-top:1px solid var(--dash)}
       <span class="pill" aria-hidden="true"></span>
       <a href="#accueil" data-nav="accueil" class="on m-only">Accueil</a>
       <a href="#projets" data-nav="projets">Projets</a>
-      <a href="#cv" data-nav="apropos">À propos</a>
-      <a href="#methode" data-nav="methode">Méthode</a>
+      <a href="#a-propos" data-nav="apropos">À propos</a>
       <a href="#contact" data-nav="contact" data-open="contact" class="m-only">Contact</a>
     </nav>
     <div class="actions">
@@ -1278,13 +1334,84 @@ footer.site{border-top:1px solid var(--dash)}
       <div class="cases" id="cases"></div>
     </section>
 
-    <section class="band music" aria-labelledby="t-music">
-      <h2 class="title" id="t-music">Musique<span class="tmeta" aria-hidden="true">trfcjm · depuis 2022</span></h2>
-      <p class="lede">Depuis 2022, je co-dirige <a href="https://www.instagram.com/trfcjm/" target="_blank" rel="noopener" aria-label="@trfcjm sur Instagram (nouvel onglet)">@trfcjm</a>, un collectif créatif : direction artistique, branding et musique, en toute liberté.</p>
-      <p class="lede lede-2">La musique n'est pas un à-côté : elle nourrit ma façon de concevoir. Le rythme d'un parcours, la texture d'une interface, et savoir quand enlever plutôt qu'ajouter.</p>
-      <div class="covers" id="covers"></div>
+
+
+
+
+
+
+    <section class="band" id="apropos" aria-labelledby="t-apropos">
+      <h2 class="title" id="t-apropos">À propos</h2>
+      <div class="me-card">
+        <div class="me-photo"><img data-asset="portrait" alt="Portrait d'Antoine Saint-Amaux" width="480" height="480" loading="lazy">
+          <span class="me-links"><a href="https://www.linkedin.com/in/antoine-s-0aa461179/" target="_blank" rel="noopener" aria-label="LinkedIn (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z" fill="currentColor" stroke="none"/></svg></a><a href="mailto:antoine.stax@gmail.com" aria-label="M'écrire un e-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></span></div>
+        <div class="me-text">
+          <p class="me-hi">Salut, moi c'est Antoine.</p>
+          <p>Avant de dessiner, je me pose une question : <em>qu'est-ce qui bloque vraiment ?</em> Depuis 5 ans, de l'e-santé à la fintech, je conçois des produits web et mobile qui simplifient le quotidien de ceux qui les utilisent.</p>
+          <p>Et quand je ne conçois pas d'interfaces, je fais de la musique.</p>
+          <p class="me-sign" aria-hidden="true">Antoine Saint-Amaux</p>
+        </div>
+        <a class="me-cta" href="#a-propos">En savoir plus sur moi <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
     </section>
 
+    <section class="band" id="temoignages" aria-labelledby="t-quote">
+      <h2 class="title" id="t-quote">Ils m'ont fait confiance</h2>
+      <p class="tq-hint"><span class="d-only">Cliquez sur une photo pour lire son témoignage.</span><span class="m-only-i">Faites glisser pour lire les témoignages.</span></p>
+      <div class="tq" data-tq>
+        <div class="tq-faces" role="tablist" aria-label="Choisir un témoignage">
+          <button type="button" role="tab" aria-selected="true" aria-controls="tq-1" id="tqb-1"><img id="avatar" alt=""><span class="sr">Marie-Agnès N., Lead Product</span></button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="tq-2" id="tqb-2" tabindex="-1"><span class="q-av" aria-hidden="true"></span><span class="sr">Second témoignage</span></button>
+        </div>
+        <div class="tq-track">
+          <figure class="tq-slide" id="tq-1" role="tabpanel" aria-labelledby="tqb-1">
+            <span class="tq-mark" aria-hidden="true">“</span>
+            <blockquote><p>Antoine a su s'adapter à l'environnement dynamique et complexe de notre entreprise, en gardant toujours une attitude positive. Il n'a jamais hésité à se porter volontaire et a toujours fait preuve d'une grande détermination quant à sa montée en compétences en tant que designer. Ses atouts cachés ? <b>Ses soft skills !</b> Il dispose d'une <b>très bonne capacité d'écoute</b>, tant avec ses managers qu'avec les utilisateurs de nos produits, et d'un bon esprit analytique. Designer passionné aux multiples talents, il saura apporter à vos produits la valeur ajoutée dont ils ont besoin.</p></blockquote>
+            <figcaption><b>Marie-Agnès N.</b><span>Lead Product</span></figcaption>
+          </figure>
+          <figure class="tq-slide" id="tq-2" role="tabpanel" aria-labelledby="tqb-2">
+            <span class="tq-mark" aria-hidden="true">“</span>
+            <blockquote><p><em class="todo">Second témoignage à ajouter : un manager, un développeur ou un PM avec qui vous avez travaillé.</em></p></blockquote>
+            <figcaption><b class="todo">Prénom N.</b><span class="todo">Rôle, entreprise</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band outro" aria-labelledby="t-outro">
+      <h2 class="title" id="t-outro">On fait connaissance ?</h2>
+      <div class="outro-links">
+        <a class="pill solid" href="mailto:antoine.stax@gmail.com">antoine.stax@gmail.com</a>
+        <a class="pill" href="https://www.linkedin.com/in/antoine-s-0aa461179/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="pill" href="#contact" data-open="contact">Mon CV</a>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site" id="contact">
+    <div class="in">
+      <span>© 2026<b>Antoine Saint-Amaux</b></span>
+      <span class="links"><a href="mailto:antoine.stax@gmail.com">E-mail</a><a href="https://www.linkedin.com/in/antoine-s-0aa461179/" target="_blank" rel="noopener">LinkedIn</a></span>
+    </div>
+  </footer>
+</div>
+
+
+<div id="about" class="frame" hidden>
+    <header class="ab-hero">
+      <a class="back" href="#apropos" aria-label="Retour à l'accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Retour</span></a>
+      <h1>À propos</h1>
+      <div class="ab-story">
+        <div class="ab-text">
+          <p>Je suis product designer chez <b>Groupe CF</b>. Depuis 5 ans, je conçois des produits web et mobile, de la recherche utilisateur au design system.</p>
+          <p>J'ai commencé par le graphisme à LISAA, puis je me suis tourné vers l'UX à l'ESD. J'ai conçu mes premiers MVP dans l'e-santé chez Skezi, puis simplifié les dossiers de primes de la rénovation énergétique chez Consoneo. Chez Groupe CF, je suis le seul designer face à 10 développeurs.</p>
+          <p>Ce qui me guide : comprendre ce qui bloque vraiment avant de dessiner, et prouver vite qu'une idée tient. Aujourd'hui, j'accélère tout le workflow avec l'IA, de la documentation au prototype codé.</p>
+          <p>À côté, je co-dirige le collectif trfcjm : musique, direction artistique et branding.</p>
+          <p class="ab-quote">« Savoir quand enlever plutôt qu'ajouter. »</p>
+        </div>
+        <div class="ab-photo"><img data-asset="portrait" alt="Portrait d'Antoine Saint-Amaux" width="480" height="480" loading="lazy"></div>
+      </div>
+    </header>
     <section class="band" id="cv" aria-labelledby="t-cv">
       <h2 class="title" id="t-cv">Parcours<span class="tmeta" aria-hidden="true">2019 – 2026</span></h2>
       <div class="cv">
@@ -1317,27 +1444,11 @@ footer.site{border-top:1px solid var(--dash)}
         </div>
       </div>
     </section>
-
     <section class="logos" aria-label="Entreprises avec lesquelles j'ai travaillé">
       <div class="logo-marquee"><ul class="logo-track" id="logos"></ul><ul class="logo-track" id="logos2" aria-hidden="true"></ul></div>
     </section>
-
-    <section class="band" aria-labelledby="t-quote">
-      <h2 class="title" id="t-quote">Ils m'ont fait confiance</h2>
-      <div class="quotes">
-        <figure class="q">
-          <figcaption><img id="avatar" alt=""><span><b>Marie-Agnès N.</b>Lead Product</span></figcaption>
-          <blockquote><p>« Antoine a su s'adapter à l'environnement dynamique et complexe de notre entreprise, en gardant toujours une attitude positive. Il n'a jamais hésité à se porter volontaire et a toujours fait preuve d'une grande détermination quant à sa montée en compétences en tant que designer. Ses atouts cachés ? Ses soft skills ! Il dispose d'une très bonne capacité d'écoute, tant avec ses managers qu'avec les utilisateurs de nos produits, et d'un bon esprit analytique. Designer passionné aux multiples talents, il saura apporter à vos produits la valeur ajoutée dont ils ont besoin. »</p></blockquote>
-        </figure>
-        <figure class="q">
-          <figcaption><span class="q-av" aria-hidden="true"></span><span><b class="todo">Prénom N.</b><em class="todo">Rôle, entreprise</em></span></figcaption>
-          <blockquote><p><em class="todo">Second témoignage à ajouter : un manager, un développeur ou un PM avec qui vous avez travaillé.</em></p></blockquote>
-        </figure>
-      </div>
-    </section>
-
-    <section class="band" id="apropos" aria-labelledby="t-apropos">
-      <h2 class="title" id="t-apropos">Compétences</h2>
+    <section class="band" id="competences" aria-labelledby="t-skills">
+      <h2 class="title" id="t-skills">Compétences</h2>
       <div class="skills">
         <div><h3>Figma et IA</h3><p>Figma au quotidien, à un niveau expert : variables, composants, prototypes. Aujourd'hui, je construis avec Claude pour optimiser tout le workflow, de la documentation au prototype codé.</p></div>
         <div><h3>Product design</h3><p>Une base de graphiste, puis une dizaine de produits conçus de bout en bout : 4 applications mobiles, 9 sites web et plusieurs outils internes.</p></div>
@@ -1345,12 +1456,16 @@ footer.site{border-top:1px solid var(--dash)}
         <div><h3>Organisation</h3><p>J'optimise les workflows : un brief par ticket, chaque décision documentée, et un prototype pour valider avant de développer.</p></div>
       </div>
     </section>
-
     <section class="band" aria-labelledby="t-stack">
       <h2 class="title" id="t-stack">Mes outils</h2>
       <div class="stack" id="stack"></div>
     </section>
-
+    <section class="band music" aria-labelledby="t-music">
+      <h2 class="title" id="t-music">Musique<span class="tmeta" aria-hidden="true">trfcjm · depuis 2022</span></h2>
+      <p class="lede">Depuis 2022, je co-dirige <a href="https://www.instagram.com/trfcjm/" target="_blank" rel="noopener" aria-label="@trfcjm sur Instagram (nouvel onglet)">@trfcjm</a>, un collectif créatif : direction artistique, branding et musique, en toute liberté.</p>
+      <p class="lede lede-2">La musique n'est pas un à-côté : elle nourrit ma façon de concevoir. Le rythme d'un parcours, la texture d'une interface, et savoir quand enlever plutôt qu'ajouter.</p>
+      <div class="covers" id="covers"></div>
+    </section>
     <section class="band" id="methode" aria-labelledby="t-method">
       <h2 class="title split" id="t-method">Ma méthode, <span>dans un monde idéal</span></h2>
       <ol class="method">
@@ -1373,27 +1488,15 @@ footer.site{border-top:1px solid var(--dash)}
       </div>
       <p class="real-cta">Vous cherchez quelqu'un qui avance vite sans sacrifier la qualité ? <a href="mailto:antoine.stax@gmail.com">Parlons-en</a>.</p>
     </section>
-
-
-    <section class="band outro" aria-labelledby="t-outro">
-      <h2 class="title" id="t-outro">On fait connaissance ?</h2>
+    <section class="band outro" aria-labelledby="t-outro2">
+      <h2 class="title" id="t-outro2">On fait connaissance ?</h2>
       <div class="outro-links">
         <a class="pill solid" href="mailto:antoine.stax@gmail.com">antoine.stax@gmail.com</a>
         <a class="pill" href="https://www.linkedin.com/in/antoine-s-0aa461179/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="pill" href="#contact" data-open="contact">Mon CV</a>
       </div>
     </section>
-  </div>
-
-  <footer class="site" id="contact">
-    <div class="in">
-      <span>© 2026<b>Antoine Saint-Amaux</b></span>
-      <span class="links"><a href="mailto:antoine.stax@gmail.com">E-mail</a><a href="https://www.linkedin.com/in/antoine-s-0aa461179/" target="_blank" rel="noopener">LinkedIn</a></span>
-    </div>
-  </footer>
 </div>
-
-
 <div id="study" class="frame" hidden></div>
 <nav class="deck" id="deck" aria-label="Changer de projet">
   <ol class="dk-list" id="dk-list" hidden></ol>
@@ -1761,6 +1864,7 @@ function renderHome(){
   document.getElementById("cases").innerHTML = PROJECTS.map((p,i)=>`<div class="prow"><div class="pyear"><span><b>${POS(p)}</b><i>${p.years.replace(/^(\d{4})–\d{2}(\d{2})$/,"$1–$2")}</i><i>${p.platform}</i></span></div><div class="pcell">${card(p)}</div></div>`).join("");
   document.getElementById("stack").innerHTML = (ASSETS.tools||[]).map((src,i)=>{ const n=["MCP","Claude","Cursor","Figma","Notion","Slack"][i]; return `<span class="tool" data-name="${n}"><img src="${src}" alt="${n}"></span>`; }).join("");
   if (ASSETS.avatar) document.getElementById("avatar").src = ASSETS.avatar;
+  document.querySelectorAll("img[data-asset]").forEach(i=>{ if(ASSETS[i.dataset.asset]) i.src=ASSETS[i.dataset.asset]; });
   { const L=[["logo_cf","Groupe CF","Groupe CF"],["logo_consoneo","Consoneo"],["logo_skezi","Skezi"],["logo_trfcjm","TRFCJM"]];
     const li=([k,n,word])=>`<li><span class="logo${word?" with-word":""}" role="img" aria-label="${n}"><span class="lm" style="--m:url('${ASSETS[k]}')"></span>${word?`<b>${word}</b>`:""}</span></li>`;
     const row=L.map(li).join(""); document.getElementById("logos").innerHTML=row+row; document.getElementById("logos2").innerHTML=row+row; }
@@ -1796,6 +1900,15 @@ function block(b){
   if(b.layers) return `<div class="layers">${b.layers.map(([t,d,c],i)=>`<div class="layer"><i>${i+1}</i><div><b>${t}</b><p>${d}</p><code>${c}</code></div></div>`).join("")}${b.base?`<div class="layer base"><i>·</i><div><b>${b.base[0]}</b><p>${b.base[1]}</p><code>${b.base[2]}</code></div></div>`:""}</div>`;
   return "";
 }
+/* Testimonials: faces act as tabs; the track scrolls (swipe on mobile) and keeps faces in sync */
+document.querySelectorAll("[data-tq]").forEach(w=>{
+  const tabs=[...w.querySelectorAll("[role=tab]")], track=w.querySelector(".tq-track"), slides=[...track.children];
+  const sel=i=>tabs.forEach((t,k)=>{ t.setAttribute("aria-selected",String(k===i)); t.tabIndex=k===i?0:-1; });
+  const go=i=>{ sel(i); track.scrollTo({left:slides[i].offsetLeft-track.offsetLeft,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); };
+  tabs.forEach((t,i)=>{ t.addEventListener("click",()=>go(i));
+    t.addEventListener("keydown",e=>{ const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0; if(!d) return; e.preventDefault(); const n=(i+d+tabs.length)%tabs.length; go(n); tabs[n].focus(); }); });
+  let raf; track.addEventListener("scroll",()=>{ cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>sel(Math.round(track.scrollLeft/track.clientWidth))); },{passive:true});
+});
 /* Portail simulation: real Figma screens (desktop + mobile) per brand × theme. */
 const SIM_BR=[
   {k:"cf",n:"Compagnie Fiduciaire",h:"plusieurs expertises",sw:"#2f43ff"},
@@ -1935,8 +2048,9 @@ document.addEventListener("click",e=>{ if(e.target.closest(".topbar a")) navInte
 function route(){
   if(location.hash==="#tous-les-projets"){ location.replace("#projets"); return; } // old page, now merged into the home
   const h=location.hash.slice(1), p=PROJECTS.find(x=>x.id===h), isAll=false;
-  const V={home:document.getElementById("home"),study:document.getElementById("study")};
-  const from=!V.study.hidden?"study":"home";
+  const V={home:document.getElementById("home"),about:document.getElementById("about"),study:document.getElementById("study")};
+  const from=!V.study.hidden?"study":!V.about.hidden?"about":"home";
+  const ABOUT_IDS=["a-propos","cv","methode"], inAbout=!p && (ABOUT_IDS.includes(h) || !!(h && V.about.querySelector("#"+CSS.escape(h))));
   if(from!=="study") saved[from]=scrollY; // remember the list position we are leaving
   const show=k=>{ for(const [n,el] of Object.entries(V)) el.hidden=n!==k; };
   document.documentElement.classList.toggle("in-study",!!p);
@@ -1948,6 +2062,11 @@ function route(){
       fb.setAttribute("aria-label","Retour à l'accueil"); } current=-1; jump(0);
     V.study.classList.remove("enter"); void V.study.offsetWidth; V.study.classList.add("enter");
     track(); document.title=p.company+" · Antoine Saint-Amaux";
+  } else if(inAbout){
+    show("about"); document.title="À propos · Antoine Saint-Amaux";
+    if(from!=="about"){ V.about.classList.remove("enter"); void V.about.offsetWidth; V.about.classList.add("enter"); }
+    const hh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h"))||0, t=h!=="a-propos"&&document.getElementById(h);
+    jump(t ? t.getBoundingClientRect().top+scrollY-hh-8 : 0);
   } else {
     show("home"); document.title="Antoine Saint-Amaux";
     if(from!=="home"){ V.home.classList.remove("enter"); void V.home.offsetWidth; V.home.classList.add("enter"); }
@@ -1955,8 +2074,8 @@ function route(){
     if(from!=="home" && saved.home!==null && !navIntent && (h==="projets"||h==="accueil"||!h)) jump(saved.home);
     else if(from!=="home"||!h||h==="accueil"){ const t=document.getElementById(h); jump(t&&h!=="accueil" ? t.getBoundingClientRect().top+scrollY-hh-8 : 0); }
   }
-  setNav(p||isAll ? "projets" : (["projets","apropos","methode","contact"].includes(h) ? h : h==="cv" ? "apropos" : "accueil"));
-  if(!p&&!isAll) requestAnimationFrame(onScroll);
+  setNav(p||isAll ? "projets" : inAbout ? "apropos" : (["projets","apropos","contact"].includes(h) ? h : "accueil"));
+  if(!p&&!inAbout) requestAnimationFrame(onScroll);
   navIntent=false;
 }
 addEventListener("hashchange",route);
@@ -2052,7 +2171,7 @@ function onScroll(){
     }
     const mid=vh*.4, top=id=>document.getElementById(id).getBoundingClientRect();
     let key="accueil";
-    for(const [id,k] of [["projets","projets"],["cv","apropos"],["methode","methode"]]) if(top(id).top<mid) key=k;
+    for(const [id,k] of [["projets","projets"],["apropos","apropos"]]) if(top(id).top<mid) key=k;
     if(innerHeight+scrollY>=document.documentElement.scrollHeight-4) key="contact";
     if(key!==navKey) setNav(key);
   }
