@@ -1617,6 +1617,17 @@ body #study .kpis span,body #study .bav-stats span{line-height:1.45!important}
 @media (max-width:700px){body #study .step-c .kpis > div,body #study .step-c .kpis > div + div,body #study .kpis > div,body #study .bav-stats > div{padding:20px!important}}
 body #study .kpis b,body #study .bav-stats b{font-family:var(--f-display)!important;font-variant-numeric:normal!important;font-feature-settings:normal!important;font-weight:500!important;line-height:1.05!important}
 @media (max-width:560px){body #study .kpis,body #study .step-c .kpis,body #study .bav-stats{grid-template-columns:1fr!important}}
+
+/* Parcours : popover au clic (plus d'accordéon, plus d'ouverture au survol) */
+body .tl-i{z-index:1}
+body .tl-i.open{z-index:30}
+body .tl .tl-i:not(.open) .tl-pop{opacity:0!important;visibility:hidden!important;pointer-events:none}
+body .tl .tl-i.open .tl-pop{opacity:1!important;visibility:visible!important;pointer-events:auto;transform:translate(0,-50%)!important}
+@media (max-width:900px){
+  body .tl .tl-pop,body .tl .tl-i.left .tl-pop{display:block!important;position:absolute!important;left:0!important;right:0!important;top:calc(100% + 8px)!important;width:auto!important;margin:0!important;transform:translateY(-6px)!important}
+  body .tl .tl-i.open .tl-pop{transform:translateY(0)!important}
+}
+@media (prefers-reduced-motion:reduce){body .tl .tl-pop{transition:none!important}}
 </style>
 
 <div class="bg" aria-hidden="true"></div>
@@ -1758,7 +1769,7 @@ body #study .kpis b,body #study .bav-stats b{font-family:var(--f-display)!import
     </section>
     <section class="band" id="cv" aria-labelledby="t-cv">
       <h2 class="title" id="t-cv">Mon parcours</h2>
-      <p class="real-lede">Trois entreprises, trois secteurs, une même question : qu'est-ce qui bloque vraiment ? <span class="tl-hint">Survolez une étape pour le détail.</span><span class="tl-hint-t">Touchez une étape pour le détail.</span></p>
+      <p class="real-lede">Trois entreprises, trois secteurs, une même question : qu'est-ce qui bloque vraiment ? <span class="tl-hint">Cliquez sur une étape pour le détail.</span><span class="tl-hint-t">Touchez une étape pour le détail.</span></p>
       <ol class="tl" style="--n:3">
         <li class="tl-i" style="--i:0">
           <button class="tl-pill" type="button" aria-expanded="false" aria-controls="tl-p1"><span class="tl-y">19 – 21</span><span class="tl-n"><b>Skezi</b><small>UI/UX & brand designer</small></span></button>
@@ -2570,10 +2581,14 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches && !reduce){
 
 
 /* Parcours : un clic ouvre l'étape (indispensable au tactile) */
-document.querySelectorAll(".tl-pill").forEach(b=>b.addEventListener("click",()=>{ const li=b.parentElement, o=!li.classList.contains("open");
+document.querySelectorAll(".tl-pill").forEach(b=>b.addEventListener("click",e=>{ e.stopPropagation(); const li=b.parentElement, o=!li.classList.contains("open");
   document.querySelectorAll(".tl-i.open").forEach(x=>{ x.classList.remove("open"); x.querySelector(".tl-pill").setAttribute("aria-expanded","false"); });
   li.classList.toggle("open",o); b.setAttribute("aria-expanded",String(o)); }));
-document.addEventListener("click",e=>{ if(!e.target.closest(".tl")) document.querySelectorAll(".tl-i.open").forEach(x=>{ x.classList.remove("open"); x.querySelector(".tl-pill").setAttribute("aria-expanded","false"); }); });
+const tlClose=()=>document.querySelectorAll(".tl-i.open").forEach(x=>{ x.classList.remove("open"); x.querySelector(".tl-pill").setAttribute("aria-expanded","false"); });
+document.addEventListener("click",e=>{ if(!e.target.closest(".tl-pill") && !e.target.closest(".tl-pop")) tlClose(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ const o=document.querySelector(".tl-i.open"); if(o){ tlClose(); o.querySelector(".tl-pill").focus(); } } });
+document.querySelectorAll(".tl-pop a").forEach(a=>a.addEventListener("click",tlClose));
+document.querySelectorAll(".tl-pill").forEach(b=>b.addEventListener("click",()=>{ const li=b.parentElement; if(li.classList.contains("open")){ const r=li.querySelector(".tl-pop").getBoundingClientRect(); if(r.bottom>innerHeight-100) scrollBy({top:r.bottom-innerHeight+110,behavior:reduce?"auto":"smooth"}); } }));
 /* Patch bay: wires connect when the block scrolls into view */
 { const pb=document.querySelector(".patch");
   if(pb && "IntersectionObserver" in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ pb.classList.add("on"); io.disconnect(); } }),{threshold:.35}); io.observe(pb); }
