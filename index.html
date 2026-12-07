@@ -1347,7 +1347,7 @@ footer.site{border-top:1px solid var(--dash)}
 
 /* ==== À propos, structure récit → formation → parcours → principes → hors travail ==== */
 .ab-hero h1{max-width:20ch;text-wrap:balance;line-height:1.05!important;font-size:clamp(34px,5.4vw,76px)!important}
-.ab-hero h1 span{color:var(--muted)}
+.ab-hero h1 span{color:var(--muted);line-height:1.05!important}
 .ab-actions{display:flex;flex-wrap:wrap;gap:10px;padding-top:8px}
 .edu2{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--dash)}
 .edu2 li{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,3fr);gap:4px clamp(16px,3vw,40px);padding:18px 0;border-bottom:1px solid var(--dash)}
@@ -1390,7 +1390,6 @@ footer.site{border-top:1px solid var(--dash)}
 
 /* ==== Menu : icône contact ; sur mobile, dock en bas, à portée de pouce ==== */
 nav.dock{align-items:center}
-@media (min-width:701px){nav.dock{position:fixed;z-index:30;top:calc(7px + env(safe-area-inset-top, 0px));left:50%;transform:translateX(-50%)}}
 .dock-ct{position:relative;z-index:1;display:inline-grid;place-items:center;width:40px;height:40px;margin-left:2px;border:0;border-left:1px solid var(--dash);background:none;color:var(--ink);cursor:pointer}
 .dock-ct svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
 .dock-ct:hover{background:var(--chip)}
@@ -1446,6 +1445,41 @@ body .jr-tags a{border-radius:8px!important}
   .tl-i:hover .tl-pop,.tl-i:focus-within .tl-pop{transform:none}
   .tl-i:not(.open):hover .tl-pop,.tl-i:not(.open):focus-within .tl-pop{display:none}
 }
+
+/* ==== En-tête non fixe, menu flottant en bas, CTA arrondis ==== */
+:root,:root.in-study{--header-h:0px}
+body .topbar,:root.in-study body .topbar{position:relative!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom:0!important;box-shadow:none!important}
+.topbar-in{display:flex!important;justify-content:space-between;align-items:center;gap:10px;min-height:76px}
+.hd-cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;background:var(--ink);color:var(--on-ink);font:500 15px/1 var(--f-display);cursor:pointer;transition:transform .2s}
+.hd-cta svg,.hd-ic svg{width:18px;height:18px}
+.hd-cta svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.hd-ic{display:grid;place-items:center;width:44px;height:44px;background:var(--ink);color:var(--on-ink)}
+.hd-ic svg{fill:currentColor}
+.hd-cta:hover,.hd-ic:hover{transform:translateY(-1px)}
+.hd-cta:focus-visible,.hd-ic:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+body .hd-cta,body .hd-ic,body .theme,body .btn,body .btn-r,body .outro-links .pill,body .ab-actions .pill,body .me-cta,body .back,body .cs-pn a,body .sim-opt,body .modal .btn,body .mail,body .mail button,body .cv-thumb{border-radius:12px!important}
+body .modal{border-radius:20px!important}
+nav.dock{display:flex!important;position:fixed!important;z-index:40;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom, 0px));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 32px -8px rgba(0,0,0,.25);padding:5px!important}
+body nav.dock .pill{top:0!important;padding:0!important;border:0!important;min-height:0!important;min-width:0!important;box-shadow:none!important}
+body{padding-bottom:calc(88px + env(safe-area-inset-bottom, 0px))}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(24px,3vw,36px)}
+.btn-r{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font:500 16px/1 var(--f-display);transition:background .2s,color .2s}
+.btn-r.solid,.btn-r:hover{background:var(--ink);color:var(--on-ink)}
+.btn-r.solid:hover{background:transparent;color:var(--ink)}
+@media (max-width:700px){
+  .topbar-in{min-height:68px}
+  .hd-cta span{display:none}.hd-cta{width:44px;padding:0;justify-content:center}
+  .hero-ctas{display:grid}.btn-r{width:100%}
+}
+
+/* ==== Rythme vertical de la page À propos : chaque bloc respire, y compris avant les bandeaux pleine largeur ==== */
+#about .band{padding-top:calc(var(--sec) * .7)!important;padding-bottom:calc(var(--sec) * .7)!important}
+#about .ab-hero{padding-bottom:calc(var(--sec) * .7)!important}
+#about .logos{margin:0}
+#about .music{padding-bottom:calc(var(--sec) * .7)!important}
+#about .outro{padding-bottom:var(--sec)!important}
+.tools{margin-top:clamp(56px,6vw,88px)}
+@media (max-width:700px){ #about .ab-hero{padding-inline:0} .ab-hero h1{margin-bottom:8px} }
 </style>
 
 <div class="bg" aria-hidden="true"></div>
@@ -1467,6 +1501,8 @@ body .jr-tags a{border-radius:8px!important}
   <div class="topbar-in">
     <a class="brand" href="#accueil"><span class="mark" aria-hidden="true"><img id="mark-img" alt="" width="36" height="36"></span><span class="brand-name">Antoine Saint-Amaux</span></a>
     <div class="actions">
+    <button class="hd-cta" type="button" data-open="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Me contacter</span></button>
+    <a class="hd-ic" href="https://www.linkedin.com/in/antoine-s-0aa461179/" target="_blank" rel="noopener" aria-label="LinkedIn (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
     <button class="theme" id="cord" type="button" aria-pressed="false" aria-label="Passer en mode sombre"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     </div>
   </div>
@@ -1485,6 +1521,7 @@ body .jr-tags a{border-radius:8px!important}
       <p class="status" style="--d:0"><i aria-hidden="true"></i>Disponible pour un nouveau poste</p>
       <h1 style="--d:1">Je <span class="rot" id="rot">conçois</span> des interfaces pour des produits innovants.</h1>
       <p class="intro" style="--d:2">Product designer chez <b>Groupe CF</b>. Depuis 5 ans, je conçois des produits web et mobile, de la recherche utilisateur au design system, et j'accélère la production avec l'IA.</p>
+      <div class="hero-ctas" style="--d:3"><a class="btn-r solid" href="#projets">Voir mes projets</a><a class="btn-r" href="#a-propos">En savoir plus sur moi</a></div>
     </header>
 
     <section class="figures band" aria-label="Chiffres clés">
@@ -1582,20 +1619,18 @@ body .jr-tags a{border-radius:8px!important}
         <div class="ab-photo"><img data-asset="portrait" alt="Portrait d'Antoine Saint-Amaux" width="480" height="480" loading="lazy"></div>
       </div>
     </header>
+    <section class="band" id="formation" aria-labelledby="t-edu">
+      <h2 class="title" id="t-edu">Formation</h2>
+      <ul class="edu2">
+        <li><time>2021 – 2023</time><b>ESD, École supérieure du digital</b><span>Mastère User Experience</span></li>
+        <li><time>2018 – 2021</time><b>LISAA, Institut supérieur des arts appliqués</b><span>Bachelor concepteur graphique</span></li>
+      </ul>
+    </section>
     <section class="band" id="cv" aria-labelledby="t-cv">
       <h2 class="title" id="t-cv">Mon parcours</h2>
-      <p class="real-lede">De l'école au poste actuel, une même question : qu'est-ce qui bloque vraiment ? <span class="tl-hint">Survolez une étape pour le détail.</span><span class="tl-hint-t">Touchez une étape pour le détail.</span></p>
-      <ol class="tl" style="--n:5">
-        <li class="tl-i tl-edu" style="--i:0">
-          <button class="tl-pill" type="button" aria-expanded="false" aria-controls="tl-p0"><span class="tl-y">18 – 21</span><span class="tl-n"><b>LISAA</b><small>Bachelor concepteur graphique</small></span></button>
-          <div class="tl-pop" id="tl-p0" role="region" aria-label="LISAA">
-            <p class="tl-m">Formation · 2018 – 2021</p>
-            <p class="tl-s">Institut supérieur des arts appliqués : la base graphique qui structure encore mon travail.</p>
-            <ul><li>Composition, typographie et hiérarchie de l'information.</li><li>Identité visuelle et direction artistique.</li></ul>
-            
-          </div>
-        </li>
-        <li class="tl-i" style="--i:1">
+      <p class="real-lede">Trois entreprises, trois secteurs, une même question : qu'est-ce qui bloque vraiment ? <span class="tl-hint">Survolez une étape pour le détail.</span><span class="tl-hint-t">Touchez une étape pour le détail.</span></p>
+      <ol class="tl" style="--n:3">
+        <li class="tl-i" style="--i:0">
           <button class="tl-pill" type="button" aria-expanded="false" aria-controls="tl-p1"><span class="tl-y">19 – 21</span><span class="tl-n"><b>Skezi</b><small>UI/UX & brand designer</small></span></button>
           <div class="tl-pop" id="tl-p1" role="region" aria-label="Skezi">
             <p class="tl-m">E-santé · 2019 – 2021</p>
@@ -1604,16 +1639,7 @@ body .jr-tags a{border-radius:8px!important}
             
           </div>
         </li>
-        <li class="tl-i tl-edu" style="--i:2">
-          <button class="tl-pill" type="button" aria-expanded="false" aria-controls="tl-p2"><span class="tl-y">21 – 23</span><span class="tl-n"><b>ESD</b><small>Mastère User Experience</small></span></button>
-          <div class="tl-pop" id="tl-p2" role="region" aria-label="ESD">
-            <p class="tl-m">Formation · 2021 – 2023</p>
-            <p class="tl-s">École supérieure du digital : le passage du graphisme à l'UX.</p>
-            <ul><li>Recherche utilisateur, tests et architecture de l'information.</li><li>Prototypage et conception de parcours.</li></ul>
-            
-          </div>
-        </li>
-        <li class="tl-i left" style="--i:3">
+        <li class="tl-i" style="--i:1">
           <button class="tl-pill" type="button" aria-expanded="false" aria-controls="tl-p3"><span class="tl-y">22 – 24</span><span class="tl-n"><b>Consoneo</b><small>UI/UX designer</small></span></button>
           <div class="tl-pop" id="tl-p3" role="region" aria-label="Consoneo">
             <p class="tl-m">Cleantech · 2022 – 2024</p>
@@ -1622,7 +1648,7 @@ body .jr-tags a{border-radius:8px!important}
             <div class="jr-tags"><a href="#projet-4">Back-office CEE</a><a href="#projet-5">Pactab</a></div>
           </div>
         </li>
-        <li class="tl-i left now" style="--i:4">
+        <li class="tl-i left now" style="--i:2">
           <button class="tl-pill" type="button" aria-expanded="false" aria-controls="tl-p4"><span class="tl-y">24 –</span><span class="tl-n"><b>Groupe CF</b><small>Product designer</small></span></button>
           <div class="tl-pop" id="tl-p4" role="region" aria-label="Groupe CF">
             <p class="tl-m">Fintech · depuis 2024</p>
@@ -2218,7 +2244,7 @@ addEventListener("resize",track);
 function jump(y){ scrollTo({top:y,left:0,behavior:"instant"}); }
 let lastList="home"; const saved={home:null,all:null};
 let navIntent=false; // a click in the top bar means "go there", not "go back where I was"
-document.addEventListener("click",e=>{ if(e.target.closest(".topbar a")) navIntent=true; },true);
+document.addEventListener("click",e=>{ const a=e.target.closest(".topbar a, nav.dock a, .hero-ctas a"); if(!a) return; navIntent=true; if(a.getAttribute("href")===location.hash){ e.preventDefault(); route(); } },true);
 function route(){
   if(location.hash==="#tous-les-projets"){ location.replace("#projets"); return; } // old page, now merged into the home
   const h=location.hash.slice(1), p=PROJECTS.find(x=>x.id===h), isAll=false;
@@ -2329,7 +2355,7 @@ function setNav(key){
   dock.querySelectorAll("a").forEach(a=>{ const on=a.dataset.nav===key; a.classList.toggle("on",on); on?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"); });
   placePill();
 }
-function placePill(){ const a=dock.querySelector("a.on"); pill.style.opacity=(a&&a.offsetWidth)?"1":"0"; if(!a||!a.offsetWidth) return; pill.style.width=a.offsetWidth+"px"; pill.style.transform=`translateX(${a.offsetLeft}px)`; }
+function placePill(){ const a=dock.querySelector("a.on"); pill.style.opacity=(a&&a.offsetWidth)?"1":"0"; if(!a||!a.offsetWidth) return; pill.style.width=a.offsetWidth+"px"; pill.style.height=a.offsetHeight+"px"; pill.style.transform=`translate(${a.offsetLeft}px,${a.offsetTop}px)`; }
 addEventListener("resize",placePill); document.fonts?.ready.then(placePill);
 
 
