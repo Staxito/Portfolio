@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#161718" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Antoine Saint-Amaux, product designer. Études de cas : portail client et back-office, design system, IA, applications mobiles.">
 <title>Antoine Saint-Amaux</title>
+<!-- FAVICON -->
 <meta name="claude:viewport-fit-sides" content="cover">
 
 <style>
@@ -1079,6 +1080,11 @@ footer.site{border-top:1px solid var(--dash)}
 .band > .title.split{display:block}
 .pfoot{width:100%}
 .pcard h3{font-weight:600!important}
+
+/* Brand mark: portrait, square like the rest of the DA */
+.mark{background:var(--chip)!important;overflow:hidden;padding:0}
+.mark img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05);transition:filter .3s}
+.brand:hover .mark img,.brand:focus-visible .mark img{filter:none}
 </style>
 
 <div class="bg" aria-hidden="true"></div>
@@ -1098,7 +1104,7 @@ footer.site{border-top:1px solid var(--dash)}
 </script>
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="#accueil"><span class="mark" aria-hidden="true">AS</span><span class="brand-name">Antoine Saint-Amaux</span></a>
+    <a class="brand" href="#accueil"><span class="mark" aria-hidden="true"><img id="mark-img" alt="" width="36" height="36"></span><span class="brand-name">Antoine Saint-Amaux</span></a>
     <nav class="dock" aria-label="Navigation principale">
       <span class="pill" aria-hidden="true"></span>
       <a href="#accueil" data-nav="accueil" class="on m-only">Accueil</a>
@@ -1639,6 +1645,7 @@ const card = p => { const c=CARD[p.id]||{t:p.title,sub:p.subtitle,k:[]};
       <div class="vis">${visual(p)}</div>
     </a>`; };
 const CAT={"projet-1":"AS0005","projet-2":"AS0004","projet-3":"AS0003","projet-4":"AS0001","projet-5":"AS0002"};
+{ const mi=document.getElementById("mark-img"); if(mi&&ASSETS.me) mi.src=ASSETS.me; }
 function renderHome(){
   document.getElementById("cases").innerHTML = PROJECTS.map((p,i)=>`<div class="prow"><div class="pyear"><span><b>${CAT[p.id]}</b><i>${p.years.replace(/^(\d{4})–\d{2}(\d{2})$/,"$1–$2")}</i><i>${p.platform}</i></span></div><div class="pcell">${card(p)}</div></div>`).join("");
   document.getElementById("stack").innerHTML = (ASSETS.tools||[]).map((src,i)=>{ const n=["MCP","Claude","Cursor","Figma","Notion","Slack"][i]; return `<span class="tool" data-name="${n}"><img src="${src}" alt="${n}"></span>`; }).join("");
