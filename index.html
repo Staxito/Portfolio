@@ -1322,11 +1322,6 @@ footer.site{border-top:1px solid var(--dash)}
   #study .step-c > .fig:not(.sim):not(.tokf):not(.phones):not(.flow){padding:6px;margin-inline:calc(-1 * min(var(--pad,16px),12px))}
 }
 
-/* ==== Immersive case studies: the page takes the colour of the project's main image ==== */
-:root.in-study:not(.imm-dark){--bg:var(--imm);--page:var(--imm);--study-bg:var(--imm);--pt-now:var(--imm);--foot:var(--imm);--nav:color-mix(in srgb,var(--imm) 86%,transparent);--muted:color-mix(in srgb,#111 64%,var(--imm));--card:color-mix(in srgb,#fff 30%,var(--imm));--chip:color-mix(in srgb,#000 8%,var(--imm));--white:color-mix(in srgb,#fff 45%,var(--imm));--dash:color-mix(in srgb,#000 22%,var(--imm));--card-border:color-mix(in srgb,#000 16%,var(--imm));--on-ink:var(--imm);}
-:root.in-study.imm-dark{--bg:var(--imm);--page:var(--imm);--study-bg:var(--imm);--pt-now:var(--imm);--foot:var(--imm);--nav:color-mix(in srgb,var(--imm) 86%,transparent);--ink:#F2F2EE;--muted:color-mix(in srgb,#F2F2EE 64%,var(--imm));--soft:color-mix(in srgb,#F2F2EE 45%,var(--imm));--text2:color-mix(in srgb,#F2F2EE 86%,var(--imm));--text3:color-mix(in srgb,#F2F2EE 86%,var(--imm));--card:color-mix(in srgb,#fff 7%,var(--imm));--chip:color-mix(in srgb,#fff 12%,var(--imm));--white:color-mix(in srgb,#fff 9%,var(--imm));--dash:color-mix(in srgb,#fff 22%,var(--imm));--card-border:color-mix(in srgb,#fff 17%,var(--imm));--on-ink:var(--imm);--hatch:rgba(255,255,255,.1);color-scheme:dark;}
-@media (prefers-color-scheme: dark){:root.in-study:not([data-theme="light"]):not([data-look="light"]){--bg:var(--immD);--page:var(--immD);--study-bg:var(--immD);--pt-now:var(--immD);--foot:var(--immD);--nav:color-mix(in srgb,var(--immD) 86%,transparent);--ink:#F2F2EE;--muted:color-mix(in srgb,#F2F2EE 64%,var(--immD));--soft:color-mix(in srgb,#F2F2EE 45%,var(--immD));--text2:color-mix(in srgb,#F2F2EE 86%,var(--immD));--text3:color-mix(in srgb,#F2F2EE 86%,var(--immD));--card:color-mix(in srgb,#fff 7%,var(--immD));--chip:color-mix(in srgb,#fff 12%,var(--immD));--white:color-mix(in srgb,#fff 9%,var(--immD));--dash:color-mix(in srgb,#fff 22%,var(--immD));--card-border:color-mix(in srgb,#fff 17%,var(--immD));--on-ink:var(--immD);--hatch:rgba(255,255,255,.1);color-scheme:dark;}}
-:root.in-study[data-theme="dark"]:not([data-look="light"]),:root.in-study[data-look="dark"]{--bg:var(--immD);--page:var(--immD);--study-bg:var(--immD);--pt-now:var(--immD);--foot:var(--immD);--nav:color-mix(in srgb,var(--immD) 86%,transparent);--ink:#F2F2EE;--muted:color-mix(in srgb,#F2F2EE 64%,var(--immD));--soft:color-mix(in srgb,#F2F2EE 45%,var(--immD));--text2:color-mix(in srgb,#F2F2EE 86%,var(--immD));--text3:color-mix(in srgb,#F2F2EE 86%,var(--immD));--card:color-mix(in srgb,#fff 7%,var(--immD));--chip:color-mix(in srgb,#fff 12%,var(--immD));--white:color-mix(in srgb,#fff 9%,var(--immD));--dash:color-mix(in srgb,#fff 22%,var(--immD));--card-border:color-mix(in srgb,#fff 17%,var(--immD));--on-ink:var(--immD);--hatch:rgba(255,255,255,.1);color-scheme:dark;}
 :root.in-study body{background:var(--page)}
 :root.in-study .topbar{background:color-mix(in srgb,var(--page) 86%,transparent)}
 
@@ -1337,13 +1332,7 @@ footer.site{border-top:1px solid var(--dash)}
 .tokf .tokf-ex{padding-top:8px!important}
 .fig figcaption,.tokf figcaption,.flow figcaption{font-family:var(--f-text)!important}
 /* Cartes projets sur mobile : la teinte du projet */
-@media (max-width:640px){
-  .pcell .case.pcard{background:var(--ct)!important}
-  .pcell .case.pcard .vis{background:color-mix(in srgb,#000 6%,var(--ct))!important}
-  :root[data-theme="dark"]:not([data-look="light"]) .pcell .case.pcard,:root[data-look="dark"] .pcell .case.pcard{background:var(--ctD)!important}
-  :root[data-theme="dark"]:not([data-look="light"]) .pcell .case.pcard .vis,:root[data-look="dark"] .pcell .case.pcard .vis{background:color-mix(in srgb,#fff 5%,var(--ctD))!important}
-}
-@media (max-width:640px) and (prefers-color-scheme: dark){:root:not([data-theme="light"]):not([data-look="light"]) .pcell .case.pcard{background:var(--ctD)!important}:root:not([data-theme="light"]):not([data-look="light"]) .pcell .case.pcard .vis{background:color-mix(in srgb,#fff 5%,var(--ctD))!important}}
+
 
 /* ==== À propos, structure récit → formation → parcours → principes → hors travail ==== */
 .ab-hero h1{max-width:20ch;text-wrap:balance;line-height:1.05!important;font-size:clamp(34px,5.4vw,76px)!important}
@@ -1492,29 +1481,29 @@ body .frame{border-inline:0!important}
 .prow{display:block!important;border:0!important;padding:0 0 clamp(16px,2vw,24px)!important}
 .pyear{display:none!important}
 .pcell{padding:0!important;border:0!important}
-body .pcell .case.pcard{border-radius:20px!important;overflow:hidden;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent)!important;background:var(--ct)!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important}
-:root[data-theme="dark"]:not([data-look="light"]) body .pcell .case.pcard{background:var(--ctD)!important}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not([data-look="light"]) body .pcell .case.pcard{background:var(--ctD)!important}}
-.pcell .case.pcard .vis{border:0!important;background:transparent!important;position:relative;align-self:stretch;min-height:100%;height:auto!important;aspect-ratio:auto!important}
+
+body::after{display:none!important}
+/* ==== Cartes projet neutres : fond blanc, image en tête, logo, phrase, étiquettes ==== */
+:root{--pc:#FFFFFF;--hl-bg:#E9ECFF;--hl-fg:#2C3BD6}
+:root[data-theme="dark"]{--pc:#1C1C1C;--hl-bg:#23284D;--hl-fg:#B4BDFF}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pc:#1C1C1C;--hl-bg:#23284D;--hl-fg:#B4BDFF}}
+#cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+#cases .prow{padding:0!important}
+body .pcell .case.pcard{display:flex!important;flex-direction:column;gap:0;height:100%;padding:12px!important;border-radius:22px!important;background:var(--pc)!important;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)!important;box-shadow:none!important;transition:border-color .2s}
+body .pcell .case.pcard:hover{border-color:color-mix(in srgb,var(--ink) 22%,transparent)!important}
+body .pcell .case.pcard .vis{position:relative;aspect-ratio:16/10;border-radius:14px!important;overflow:hidden;background:color-mix(in srgb,var(--ink) 5%,transparent)!important;border:0!important;min-height:0}
 .pcell .case.pcard .vis img{position:absolute;inset:0;width:100%;height:100%}
-@media (min-width:901px){.pcell .case.pcard{min-height:380px}}
-.pcell .case.pcard .body{display:flex;flex-direction:column;gap:18px;padding:clamp(24px,3vw,40px)!important}
-.pc-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.pcell .case.pcard .body{display:flex!important;flex-direction:column;gap:14px;padding:20px 8px 8px!important}
 .pc-co{display:inline-flex;align-items:center;gap:10px;color:var(--ink)}
-.pc-co .lm{display:inline-block;height:26px;width:26px;background:currentColor;-webkit-mask:var(--m) left center/contain no-repeat;mask:var(--m) left center/contain no-repeat}
-.pc-co b{font:500 17px/1 var(--f-display)}
-.pcell [href="#projet-4"] .pc-co .lm,.pcell [href="#projet-5"] .pc-co .lm{width:104px;height:22px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.pc-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-body .pc-tags li{font-size:13px;line-height:1;padding:6px 10px;border-radius:99px!important;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--text2)}
-.pcell .case.pcard h3{margin:0!important;max-width:24ch!important;font:500 clamp(24px,2.5vw,34px)/1.18 var(--f-display)!important;color:var(--ink)}
-.pc-did{margin:0;display:grid;gap:4px;max-width:52ch}
-.pc-did dt{font-size:14px;color:var(--muted)}
-.pc-did dd{margin:0;font-size:16px;line-height:1.55;color:var(--text2)}
-.pgo{margin-top:auto;font:500 15px/1 var(--f-display);color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
-.pcard:hover .pgo{text-decoration-thickness:2px}
+.pc-co .lm{display:inline-block;height:28px;width:28px;background:currentColor;-webkit-mask:var(--m) left center/contain no-repeat;mask:var(--m) left center/contain no-repeat}
+.pc-co .lm.wide{width:112px;height:24px}
+.pc-co b{font:500 22px/1 var(--f-display)}
+.pcell .case.pcard h3{margin:0!important;max-width:none!important;font:400 clamp(18px,1.6vw,21px)/1.45 var(--f-text)!important;letter-spacing:-.005em!important;color:var(--ink)}
+.pcell .case.pcard mark{background:var(--hl-bg);color:var(--hl-fg);padding:0 .15em;margin:0 -.05em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pc-tags{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+body .pc-tags li{font-size:14px;line-height:1;padding:8px 12px;border-radius:8px!important;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--text2)}
 .pcard:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-@media (max-width:900px){ body .pcell .case.pcard{grid-template-columns:1fr!important} .pcell .case.pcard .vis{order:-1;aspect-ratio:16/10!important;min-height:0} }
+@media (max-width:760px){ #cases{grid-template-columns:1fr} }
 </style>
 
 <div class="bg" aria-hidden="true"></div>
@@ -1555,7 +1544,7 @@ body .pc-tags li{font-size:13px;line-height:1;padding:6px 10px;border-radius:99p
     <header class="hero" id="accueil">
       <p class="status" style="--d:0"><i aria-hidden="true"></i>Disponible pour un nouveau poste</p>
       <h1 style="--d:1">Je <span class="rot" id="rot">conçois</span> des interfaces pour des produits innovants.</h1>
-      <p class="intro" style="--d:2">Product designer chez <b>Groupe CF</b>. Depuis 5 ans, je conçois des produits web et mobile, <mark>de la recherche utilisateur au design system</mark>, et j'accélère la production avec l'IA.</p>
+      <p class="intro" style="--d:2">Product designer chez <b>Groupe CF</b>. Depuis 5 ans, je conçois des produits web et mobile, de la recherche utilisateur au design system, et j'accélère la production avec l'IA.</p>
     </header>
 
 
@@ -1577,7 +1566,7 @@ body .pc-tags li{font-size:13px;line-height:1;padding:6px 10px;border-radius:99p
           <span class="me-links"><a href="https://www.linkedin.com/in/antoine-s-0aa461179/" target="_blank" rel="noopener" aria-label="LinkedIn (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z" fill="currentColor" stroke="none"/></svg></a><a href="mailto:antoine.stax@gmail.com" aria-label="M'écrire un e-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></span></div>
         <div class="me-text">
           <p class="me-hi">Salut, moi c'est Antoine.</p>
-          <p>Avant de dessiner, je me pose une question : <em>qu'est-ce qui bloque vraiment ?</em> De l'e-santé à la fintech, je conçois des produits qui <mark>simplifient le quotidien</mark> de ceux qui les utilisent.</p>
+          <p>Avant de dessiner, je me pose une question : <em>qu'est-ce qui bloque vraiment ?</em> De l'e-santé à la fintech, je conçois des produits qui simplifient le quotidien de ceux qui les utilisent.</p>
           <p>Le reste du temps, je fais de la musique avec mon collectif.</p>
           <p class="me-sign" aria-hidden="true">Antoine Saint-Amaux</p>
         </div>
@@ -1634,11 +1623,11 @@ body .pc-tags li{font-size:13px;line-height:1;padding:6px 10px;border-radius:99p
       <div class="ab-story">
         <div class="ab-text">
           <p>J'ai commencé par le graphisme. À LISAA, j'ai appris à composer une page, à hiérarchiser une information et à faire passer un message en un coup d'œil.</p>
-          <p>En chemin, j'ai compris que ce qui m'intéressait, ce n'était pas seulement ce qu'on voit d'un produit, mais <mark>ce qu'on y vit</mark> : là où l'on bloque, ce qui rend une interface évidente.</p>
+          <p>En chemin, j'ai compris que ce qui m'intéressait, ce n'était pas seulement ce qu'on voit d'un produit, mais ce qu'on y vit : là où l'on bloque, ce qui rend une interface évidente.</p>
           <p>Cette curiosité m'a mené vers l'UX, avec un Mastère à l'ESD. Mais ce qui m'a fait rester, c'est de concevoir des produits et de les voir utilisés.</p>
           <p>Chez Skezi, j'ai conçu mes premiers MVP dans l'e-santé. Chez Consoneo, j'ai simplifié les dossiers de primes de la rénovation énergétique, du back-office du support jusqu'à l'app des installateurs sur le chantier. J'y ai appris à avancer avec de vraies contraintes : réglementation, terrain, équipes réduites.</p>
           <p>Ma base de graphiste façonne encore ma façon de travailler. Pour moi, un bon produit naît de la collaboration, de l'expérimentation et de la preuve : j'écoute le terrain, je prototype vite, souvent en code avec Claude, et je documente chaque décision.</p>
-          <p>Aujourd'hui, je suis product designer chez <b>Groupe CF</b>, seul designer face à 10 développeurs. L'essentiel de mon travail : rendre des produits complexes <mark>plus simples à comprendre, à adopter et à utiliser</mark> au quotidien.</p>
+          <p>Aujourd'hui, je suis product designer chez <b>Groupe CF</b>, seul designer face à 10 développeurs. L'essentiel de mon travail : rendre des produits complexes plus simples à comprendre, à adopter et à utiliser au quotidien.</p>
           <div class="ab-actions">
             <a class="pill solid" href="#contact" data-open="contact">Voir mon CV</a>
             <a class="pill" href="https://www.linkedin.com/in/antoine-s-0aa461179/" target="_blank" rel="noopener">LinkedIn</a>
@@ -2061,14 +2050,13 @@ const CARD={
 };
 const card = p => { const c=CARD[p.id];
   return `
-    <a class="case pcard" style="--ct:${(IMM[p.id]||[p.tint])[0]};--ctD:${(IMM[p.id]||[0,p.tintD])[1]}" href="#${p.id}" aria-label="${NAME[p.id]}, ${c.co} : lire l'étude de cas">
-      <div class="body">
-        <div class="pc-top"><span class="pc-co"><span class="lm" style="--m:url('${ASSETS[c.logo]}')" aria-hidden="true"></span>${c.word===false?`<span class="sr">${c.co}</span>`:`<b>${c.co}</b>`}</span><ul class="pc-tags">${c.tags.map(t=>`<li>${t}</li>`).join("")}</ul></div>
-        <h3>${c.t}</h3>
-        <dl class="pc-did"><dt>Ma contribution</dt><dd>${c.did}</dd></dl>
-        <span class="pgo">Lire l'étude de cas ${NAME[p.id]}</span>
-      </div>
+    <a class="case pcard" href="#${p.id}" aria-label="${NAME[p.id]}, ${c.co} : lire l'étude de cas">
       <div class="vis">${visual(p)}</div>
+      <div class="body">
+        <span class="pc-co"><span class="lm${c.word===false?" wide":""}" style="--m:url('${ASSETS[c.logo]}')" aria-hidden="true"></span>${c.word===false?`<span class="sr">${c.co}</span>`:`<b>${c.co}</b>`}</span>
+        <h3>${c.t}</h3>
+        <ul class="pc-tags">${c.tags.map(t=>`<li>${t}</li>`).join("")}</ul>
+      </div>
     </a>`; };
 /* Case-study background, sampled from each project's main image: light mode, dark mode, and whether the light-mode colour is dark */
 const IMM={"projet-1":["#D5DCDE","#1C2224",0],"projet-2":["#E3E5F6","#1B1C26",0],"projet-3":["#CFC3B6","#2A251F",0],"projet-4":["#DEEDE8","#1C2A26",0],"projet-5":["#A9B7B8","#1E2628",0]};
