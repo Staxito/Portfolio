@@ -1628,6 +1628,9 @@ body .tl .tl-i.open .tl-pop{opacity:1!important;visibility:visible!important;poi
 .todo{background:none!important;color:inherit!important;padding:0!important}
 /* Un seul témoignage pour l'instant : pas de sélecteur ni de consigne */
 .tq-hint{display:none!important}
+
+body #study figure.fig.narrow{max-width:560px;margin-inline:auto}
+body #study figure.fig > img{box-shadow:0 0 0 1px var(--card-border)!important}
 </style>
 
 <div class="bg" aria-hidden="true"></div>
@@ -1871,7 +1874,7 @@ const STEPS = [
 ];
 const TODO = '<em class="todo">à renseigner</em>';
 const PROJECTS = [
-  {id:"projet-1", tint:"#B9C9CB", tintD:"#22302F", vis:"phone", img:"p1", heroImg:"hub_hero",
+  {id:"projet-1", stepList:[{k:"contexte",t:"Contexte"},{k:"probleme",t:"Problème"},{k:"utilisateurs",t:"Utilisateurs"},{k:"exploration",t:"Exploration"},{k:"solution",t:"Solution"},{k:"administration",t:"Administration"},{k:"decisions",t:"Décisions clés"},{k:"resultats",t:"Résultats"}], tint:"#B9C9CB", tintD:"#22302F", vis:"phone", img:"p1", heroImg:"hub_hero",
    company:"Groupe CF", sector:"Fintech", years:"2026", role:"Founding designer", platform:"Portail desktop & mobile",
    period:"Févr. – nov. 2026", team:"Designer, PO, 10 devs, équipe engineering, experts métiers",
    tags:["Product design","B2C","Mobile","IA","Design system"],
@@ -1914,10 +1917,41 @@ const PROJECTS = [
       {img:"hub_dash2", cap:"Le dashboard sur desktop et mobile : modules métiers, contacts favoris et repères clés."},
       {img:"hub_msg2", cap:"La messagerie du prototype : une ligne directe entre le dirigeant et ses experts."},
       {h:"Et côté équipe interne"},
-      {p:"Le portail se pilote depuis une administration que j'ai aussi conçue : le Marketing y publie les contenus, le Support y suit les comptes clients, sans passer par l'IT."},
+      {p:"Le portail se pilote depuis une administration que j'ai aussi conçue : le Marketing y publie les contenus, le Support y suit les comptes clients, sans passer par l'IT. Elle est détaillée dans l'étape suivante."},
       {h:"Design system et suivi du développement"},
       {p:"J'ai décliné la marque existante en un langage UI cohérent. Le design system a été construit en amont avec les développeurs front : le portail desktop, l'app mobile et l'administration partagent les mêmes composants et les mêmes tokens."},
       {link:["Voir l'étude de cas du design system","#projet-2"]}
+    ]},
+    administration:{lead:"Une administration pour que chaque équipe pilote le portail <mark>sans passer par l'IT</mark>.", blocks:[
+      {p:"Le portail vit de contenus, de comptes clients et d'accès internes. Sans outil dédié, chaque mise à jour remontait aux développeurs. J'ai conçu l'administration qui rend ces équipes autonomes, sur le même design system que le portail."},
+      {h:"Ce dont les équipes avaient besoin"},
+      {decisions:[
+        ["Voir d'abord ce qui demande une action","Une revue de droits en retard, une invitation expirée, un contenu qui part en ligne."],
+        ["Ne voir que son périmètre","Le Marketing publie, le Support accompagne les clients, l'Admin gère les accès."],
+        ["Publier sans risque d'erreur","Programmer, vérifier et retirer un contenu sans casser le portail."],
+        ["Aider un client sans chercher partout","Retrouver un compte, comprendre sa situation et agir depuis une seule page."],
+        ["Garder la main sur les accès et le système","Revoir les droits et suivre les tâches automatiques."]
+      ]},
+      {h:"1. Un accueil qui commence par ce qui bloque"},
+      {p:"L'accueil liste d'abord les points à traiter, puis les contenus en ligne et programmés. L'équipe sait en un coup d'œil ce qui attend une action, et ce qui va changer côté client."},
+      {img:"adm_home", cap:"L'accueil de l'administration : les points à traiter, puis le calendrier des contenus."},
+      {h:"2. Une navigation qui suit le rôle"},
+      {p:"Le menu se compose selon le rôle : Admin, Marketing ou Support. Chacun ne voit que les espaces qui le concernent, ce qui limite les erreurs et simplifie la prise en main."},
+      {img:"adm_roles", narrow:1, cap:"Le même menu, décliné pour trois rôles."},
+      {h:"3. Publier, programmer, vérifier"},
+      {p:"Une actualité se rédige à gauche et se publie à droite : statut, période, ciblage par métier et par type de client, notification par e-mail. Une phrase résume en clair quand elle sera visible."},
+      {img:"adm_news", cap:"L'édition d'une actualité : contenu, visuel, publication, ciblage et historique."},
+      {p:"Les actions changent selon le statut. Dépublier ou déprogrammer est immédiat et réversible, avec un bouton « Annuler ». Supprimer est définitif et demande toujours une confirmation."},
+      {img:"adm_status", cap:"Les actions selon le statut, et leurs retours : un toast réversible ou une confirmation."},
+      {p:"Avant de publier, la prévisualisation montre le portail comme un client le verra, avec un profil fictif et une date simulée."},
+      {img:"adm_preview", cap:"La prévisualisation : un profil client fictif et une date simulée pour vérifier une programmation."},
+      {h:"4. Un client, une fiche"},
+      {p:"Le Support retrouve un client par son nom, son e-mail, son entreprise ou son SIREN. La fiche réunit ses entreprises synchronisées depuis HubSpot, son statut et son journal, avec les actions utiles : renvoyer l'invitation ou suspendre le compte."},
+      {img:"adm_account", cap:"La fiche d'un compte client : entreprises rattachées, informations et journal des actions."},
+      {h:"5. Des accès revus, un système suivi"},
+      {p:"Chaque accès interne est revu tous les six mois, et les retards remontent sur l'accueil. Côté exploitation, une vue d'ensemble montre les dernières exécutions des tâches automatiques et signale les échecs."},
+      {img:"adm_access", cap:"Les accès internes : rôles, dernière revue et actions selon le statut."},
+      {img:"adm_ops", cap:"Les opérations : les dernières exécutions de chaque tâche et leur déroulé sur la période."}
     ]},
     decisions:{lead:"Trois arbitrages ont façonné le produit.", blocks:[
       {decisions:[
@@ -2204,7 +2238,7 @@ function block(b){
   if(b.stats) return `<div class="kpis">${b.stats.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>`;
   if(b.link) return `<a class="cta" href="${b.link[1]}">${b.link[0]} <span aria-hidden="true">→</span></a>`;
   if(b.shot) return `<div class="shot">${b.shot}</div>`;
-  if(b.img) return `<figure class="fig"><img class="th-l" src="${ASSETS[b.img]}" alt="${b.cap||""}" loading="lazy">${b.imgD?`<img class="th-d" src="${ASSETS[b.imgD]}" alt="${b.cap||""}" loading="lazy">`:""}${b.cap?`<figcaption>${b.cap}</figcaption>`:""}</figure>`;
+  if(b.img) return `<figure class="fig${b.narrow?" narrow":""}"><img class="th-l" src="${ASSETS[b.img]}" alt="${b.cap||""}" loading="lazy">${b.imgD?`<img class="th-d" src="${ASSETS[b.imgD]}" alt="${b.cap||""}" loading="lazy">`:""}${b.cap?`<figcaption>${b.cap}</figcaption>`:""}</figure>`;
   if(b.video) return `<figure class="fig${b.narrow?" narrow":""}"><video src="${b.video}" ${b.poster?`poster="${ASSETS[b.poster]}"`:""} muted loop playsinline preload="none" controls></video>${b.cap?`<figcaption>${b.cap}</figcaption>`:""}</figure>`;
   if(b.slider) return `<figure class="fig"><div class="ba" style="--x:50%"><img src="${ASSETS[b.slider[0]]}" alt="Écran en mode clair"><img class="ba-top" src="${ASSETS[b.slider[1]]}" alt="Le même écran en mode sombre"><span class="ba-line" aria-hidden="true"><i></i></span><span class="ba-tag l" aria-hidden="true">Clair</span><span class="ba-tag r" aria-hidden="true">Sombre</span><input type="range" min="0" max="100" value="50" aria-label="Comparer le mode clair et le mode sombre"></div>${b.cap?`<figcaption>${b.cap}</figcaption>`:""}</figure>`;
   if(b.beforeAfter){ const ba=b.beforeAfter, id="ba"+Math.random().toString(36).slice(2,7);
