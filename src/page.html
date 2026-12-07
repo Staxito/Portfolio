@@ -1369,6 +1369,7 @@ footer.site{border-top:1px solid var(--dash)}
 <script>
 const ASSETS = /*ASSETS*/{};
 
+let CUR_STEPS;
 const STEPS = [
   {k:"contexte",    t:"Contexte",       hint:"L'entreprise, le produit et la situation à ton arrivée. Qui fait quoi, et pourquoi ce projet maintenant."},
   {k:"probleme",    t:"Problème",       hint:"Le problème en une phrase, puis ce qu'il coûte aux utilisateurs et à l'entreprise (temps perdu, erreurs, churn)."},
@@ -1464,59 +1465,43 @@ const PROJECTS = [
    enjeu:"Porter toutes les marques du groupe dans un seul produit cohérent.",
    demarche:"Des fondations en 4 collections de tokens, puis 34 composants documentés avec les développeurs.",
    livre:"Une librairie unique, un mode sombre natif et la parité Figma ↔ code.",
+   stepList:[{k:"contexte",t:"Le contexte"},{k:"probleme",t:"Le problème"},{k:"fondations",t:"Les fondations"},{k:"composants",t:"Les composants"},{k:"resultats",t:"Le résultat"}],
    steps:{
-    contexte:{lead:"Sept expertises, chacune avec sa marque, réunies sur une seule plateforme.", blocks:[
-      {p:"Le Groupe CF réunit sept expertises au service des dirigeants d'entreprise. Fin 2025, il ouvre son outil historique, centré sur la comptabilité, à toutes ses expertises."},
-      {p:"Chaque expertise a sa propre identité : Compagnie Fiduciaire, Audit, Avocats… Toutes se retrouvent dans le même portail. Pour qu'il reste cohérent d'une marque à l'autre, il fallait un socle commun."},
+    contexte:{lead:"Sept expertises, sept marques, un seul portail.", blocks:[
+      {p:"Fin 2025, le Groupe CF ouvre son portail client à ses sept expertises : comptabilité, audit, avocats… Chacune garde sa marque. Pour que le portail reste cohérent, il fallait un socle commun."},
+      {p:"Seul designer, j'ai conçu ce socle pour deux publics : les développeurs front, qui codent avec, et les designers, qui conçoivent avec."},
       {link:["Voir l'étude de cas HubCF","#projet-1"]}
     ]},
     probleme:{lead:"Chaque écran réinventait ses couleurs et ses composants.", blocks:[
-      {p:"Le design system naît d'un problème rencontré sur HubCF. L'interface se construisait au fil de l'eau, avec des valeurs codées en dur. À chaque nouvelle marque, la dette grossissait :"},
+      {p:"L'interface se construisait au fil de l'eau, avec des valeurs codées en dur. À chaque nouvelle marque, la dette grossissait :"},
       {list:["Des couleurs et des composants dupliqués d'un écran à l'autre.","Des écarts entre Figma et la production, repérés tard, en QA.","Un mode sombre impossible à déployer, malgré des demandes répétées."]},
-      {h:"Objectifs"},
-      {plist:[["Une seule librairie pour toutes les marques","Changer de marque ne doit jamais demander de dupliquer un composant."],["Un mode sombre natif","Le thème se règle dans les tokens, pas écran par écran."],["Un seul langage entre design et code","Le nom d'un token dans Figma est le même dans le CSS."]]}
+      {h:"Trois objectifs"},
+      {plist:[["Une seule librairie pour toutes les marques","Changer de marque ne demande jamais de dupliquer un composant."],["Un mode sombre natif","Le thème se règle dans les tokens, pas écran par écran."],["Un seul langage entre design et code","Le nom d'un token dans Figma est le même dans le CSS."]]}
     ]},
-    utilisateurs:{lead:"Les utilisateurs d'un design system, c'est l'équipe produit elle-même.", blocks:[
-      {users:[["Développeurs front","Ils construisent les écrans à partir des composants et des tokens documentés.","Storybook et Tailwind"],["Designers de la guild UI/UX","Ils conçoivent avec la même source de vérité que le code.","Figma"]]}
-    ]},
-    exploration:{lead:"Poser les fondations avant le moindre composant.", blocks:[
-      {p:"Seul product et brand designer sur ce socle, j'ai pris l'initiative de remplacer les valeurs en dur par une architecture de tokens. J'ai conçu cette architecture, puis piloté son intégration au sein de la guild UI/UX, avec les développeurs chargés de la mise en production."},
-      {img:"ds_hero", cap:"Le principe de départ : chaque propriété d'un composant appelle un token, jamais une valeur brute."},
-      {h:"Un nommage qui se lit comme une phrase"},
-      {p:"Chaque token suit le même ordre : catégorie, propriété, intention, variante. <code>interactive/bg/primary/hover</code> se lit « fond d'un élément interactif primaire, au survol ». Le nom Figma se convertit mécaniquement en variable CSS et en classe Tailwind, sans renommage à la main."},
-      {img:"ds_naming", cap:"Du nom Figma à la variable CSS et à l'utilitaire Tailwind : la même clé partout."}
-    ]},
-    solution:{lead:"Quatre collections de tokens, et des composants qui ne voient jamais les valeurs brutes.", blocks:[
-      {img:"ds_archi", cap:"L'architecture dans Figma : 325 primitives, une palette par marque, 260 tokens sémantiques en clair et en sombre, 81 dimensions."},
+    fondations:{lead:"D'abord les tokens, ensuite les composants.", blocks:[
+      {p:"J'ai remplacé les valeurs en dur par quatre couches de tokens. Chaque couche ne parle qu'à la suivante : un composant ne voit jamais une couleur brute."},
       {layers:[
         ["Marques","Une palette de 15 nuances par marque. Changer de marque change la source, pas les composants.","data-brand=\"audit\""],
-        ["Sémantiques","260 rôles d'usage : surface, interactive, feedback, modal, overlay. La seule source de couleur des composants.","interactive/bg/primary/default"],
-        ["Clair / sombre","Chaque token sémantique a une valeur par thème. Basculer de thème ne touche à aucun composant.","light · dark"]],
-        base:["Primitives","325 couleurs brutes, communes à tout le groupe. Jamais utilisées directement dans un composant.","base/blue/500"]},
-      {video:"media/ds-tokens.mp4", poster:"ds_poster", cap:"Les collections de variables dans Figma : primitives, marques, puis thème clair et sombre."},
-      {img:"ds_brand", cap:"La palette de la marque Compagnie Fiduciaire, de 50 à 950, avec ses transparences."},
-      {img:"ds_inter", cap:"Un extrait des tokens interactifs : chaque intention a ses états (défaut, survol, pressé, désactivé) et sa valeur en clair et en sombre."},
-      {h:"34 composants, documentés pour être utilisés"},
-      {p:"Sur ces fondations, la librairie compte 34 composants, du bouton au tableau. Chaque page suit la même trame : anatomie, propriétés, rendu clair et sombre, règles d'usage et d'accessibilité."},
+        ["Sémantiques","260 rôles d'usage : surface, interactif, feedback… La seule source de couleur des composants.","interactive/bg/primary/default"],
+        ["Clair / sombre","Chaque token sémantique a une valeur par thème. Changer de thème ne touche à aucun composant.","light · dark"]],
+        base:["Primitives","325 couleurs brutes, communes à tout le groupe.","base/blue/500"]},
+      {img:"ds_archi", cap:"L'architecture dans Figma : primitives, palettes de marque, tokens sémantiques en clair et en sombre."},
+      {h:"Un nommage qui se lit comme une phrase"},
+      {p:"<code>interactive/bg/primary/hover</code> se lit « fond d'un élément interactif primaire, au survol ». Le même nom devient une variable CSS et une classe Tailwind, sans renommage à la main."},
+      {img:"ds_naming", cap:"Du nom Figma à la variable CSS et à l'utilitaire Tailwind : la même clé partout."},
+      {video:"media/ds-tokens.mp4", poster:"ds_poster", cap:"Les collections de variables dans Figma, de la primitive au thème."}
+    ]},
+    composants:{lead:"34 composants, documentés jusqu'au code.", blocks:[
       {img:"ds_index", cap:"L'index des composants, le point d'entrée de la librairie."},
-      {img:"ds_popover", cap:"La documentation d'un composant : anatomie annotée en clair et en sombre, puis le tableau des propriétés."},
-      {p:"La documentation dit aussi quand utiliser un composant, et quand ne pas l'utiliser. Le toast, par exemple, a ses règles de déclenchement, de durée et d'annonce aux lecteurs d'écran."},
-      {img:"ds_toast", cap:"Quand afficher un toast, et quand préférer un message sous le champ ou une modale."},
-      {h:"De Figma au code"},
-      {p:"Les variables Figma sont exportées en JSON, puis transformées en CSS par Style Dictionary. Les composants du code, construits sur shadcn/ui et Tailwind, lisent directement ces variables. Storybook documente chaque composant côté code."}
+      {p:"Chaque composant a sa page, avec la même trame : anatomie, propriétés, rendu clair et sombre, règles d'usage et d'accessibilité."},
+      {img:"ds_popover", cap:"La page d'un composant : anatomie annotée en clair et en sombre, puis ses propriétés."},
+      {p:"Côté code, les variables Figma sont exportées en JSON puis converties en CSS. Les composants, construits sur shadcn/ui et Tailwind, lisent directement ces variables, et Storybook les documente."}
     ]},
-    decisions:{lead:"Quatre choix ont rendu le système durable.", blocks:[
-      {decisions:[
-        ["Les composants ne lisent jamais une primitive","Ils passent toujours par un token sémantique. C'est ce qui rend les marques et le mode sombre possibles sans toucher aux composants."],
-        ["Le nom Figma est la clé","La conversion vers le CSS est mécanique. Renommer un token demande une modification côté code : le design et le code ne peuvent plus diverger en silence."],
-        ["S'aligner sur les outils des développeurs","Tailwind et shadcn/ui lisent directement les tokens. Les développeurs gardent leurs outils, le design system s'y branche."],
-        ["Documenter l'usage, pas seulement le rendu","Chaque composant dit quand l'utiliser, comment il se comporte et comment il est annoncé aux lecteurs d'écran."]]}
-    ]},
-    resultats:{lead:"Toutes les marques du groupe dans une seule librairie, sans duplication.", blocks:[
+    resultats:{lead:"Toutes les marques dans une seule librairie, et un mode sombre natif.", blocks:[
       {stats:[["−40 %","de temps de développement"],["34","composants documentés"],["0","valeur codée en dur"]]},
-      {slider:["hub_dash_l","hub_dash_d"], cap:"Le mode sombre, natif grâce aux tokens. Faites glisser pour comparer."},
-      {list:["Un mode sombre natif, réglé une fois dans les tokens.","Ajouter une marque ne demande plus de développement : une nouvelle palette suffit.","Le même nom de token dans Figma et dans le code : les allers-retours en QA ont presque disparu."]}
-    ]}
+      {slider:["ds_hub_l","ds_hub_d"], cap:"L'accueil du portail HubCF en clair et en sombre : les mêmes composants, deux thèmes. Faites glisser pour comparer."},
+      {list:["Le mode sombre se règle une fois, dans les tokens.","Ajouter une marque ne demande plus de développement : une nouvelle palette suffit.","Le même nom de token dans Figma et dans le code : les allers-retours en QA ont presque disparu."]}
+    ], takeaway:"Un design system se juge à ce qu'il évite : aucune duplication quand une marque arrive, aucun écran à reprendre quand le thème change."}
    }},
   {id:"projet-3", tint:"#D9CBBB", tintD:"#2A251F", vis:"laptop", img:"it3_card", heroImg:"it3_hero",
    company:"Groupe CF", sector:"Fintech", years:"2025", role:"Founding designer", platform:"Web & mobile",
@@ -1763,7 +1748,8 @@ function stepBody(p,s){
 const tldr = p => { const st=p.steps||{}; const rows=[["Le problème",st.probleme?.lead||p.enjeu],["Ce que j'ai fait",p.demarche],["Le résultat",st.resultats?.lead||p.livre]].filter(r=>r[1]);
   return `<dl class="tldr" aria-label="En bref">${rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`; };
 function renderStudy(p){
-  const i=PROJECTS.indexOf(p), prev=PROJECTS[(i-1+PROJECTS.length)%PROJECTS.length], next=PROJECTS[(i+1)%PROJECTS.length], n=STEPS.length;
+  CUR_STEPS=p.stepList||STEPS; const STEPS_=CUR_STEPS;
+  const i=PROJECTS.indexOf(p), prev=PROJECTS[(i-1+PROJECTS.length)%PROJECTS.length], next=PROJECTS[(i+1)%PROJECTS.length], n=STEPS_.length;
   document.getElementById("study").innerHTML = `
     <header class="cs-head">
       <a class="back" href="#projets" aria-label="Retour à l'accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Retour</span></a>
@@ -1784,17 +1770,17 @@ function renderStudy(p){
       </div>
     </header>
     <div class="stepbar" id="stepbar">
-      <button type="button" aria-expanded="false" aria-controls="steplist"><span id="sb-name">${STEPS[0].t}</span><small id="sb-count">Étape 1 / ${n}</small></button>
-      <div class="dots" aria-hidden="true">${STEPS.map(()=>"<i></i>").join("")}</div>
-      <ol id="steplist" hidden><li><a class="sb-back" href="#projets"><i>←</i>Retour à l'accueil</a></li>${STEPS.map((s,j)=>`<li><a href="#${p.id}" data-go="${s.k}"><i>${j+1}</i>${s.t}</a></li>`).join("")}</ol>
+      <button type="button" aria-expanded="false" aria-controls="steplist"><span id="sb-name">${STEPS_[0].t}</span><small id="sb-count">Étape 1 / ${n}</small></button>
+      <div class="dots" aria-hidden="true">${STEPS_.map(()=>"<i></i>").join("")}</div>
+      <ol id="steplist" hidden><li><a class="sb-back" href="#projets"><i>←</i>Retour à l'accueil</a></li>${STEPS_.map((s,j)=>`<li><a href="#${p.id}" data-go="${s.k}"><i>${j+1}</i>${s.t}</a></li>`).join("")}</ol>
     </div>
     <div class="cs-body">
       <nav class="rail" aria-label="Déroulé du projet">
         <span>Déroulé du projet</span>
-        <ol><div class="fill" id="fill"></div>${STEPS.map((s,j)=>`<li><a href="#${p.id}" data-go="${s.k}"><i>${j+1}</i>${s.t}</a></li>`).join("")}</ol>
+        <ol><div class="fill" id="fill"></div>${STEPS_.map((s,j)=>`<li><a href="#${p.id}" data-go="${s.k}"><i>${j+1}</i>${s.t}</a></li>`).join("")}</ol>
       </nav>
       <article id="steps">
-        ${STEPS.map((s,j)=>`
+        ${STEPS_.map((s,j)=>`
           <section class="step" id="step-${s.k}" aria-labelledby="h-${s.k}">
             <span class="num">Étape ${j+1} sur ${n}</span>
             <h2 id="h-${s.k}">${s.t}</h2>
@@ -1844,8 +1830,8 @@ function track(){
   items.forEach((li,i)=>{li.classList.toggle("on",i===a);li.classList.toggle("done",i<a);
     const l=li.querySelector("a"); i===a?l.setAttribute("aria-current","step"):l.removeAttribute("aria-current");});
   document.querySelectorAll(".stepbar .dots i").forEach((d,i)=>d.classList.toggle("done",i<=a));
-  document.getElementById("sb-name").textContent=STEPS[a].t;
-  document.getElementById("sb-count").textContent=`Étape ${a+1} / ${STEPS.length}`;
+  document.getElementById("sb-name").textContent=CUR_STEPS[a].t;
+  document.getElementById("sb-count").textContent=`Étape ${a+1} / ${CUR_STEPS.length}`;
 }
 addEventListener("scroll",()=>requestAnimationFrame(track),{passive:true});
 addEventListener("resize",track);
@@ -1898,18 +1884,29 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
 { const mq=document.querySelector(".marquee");
   if(mq && !matchMedia("(prefers-reduced-motion: reduce)").matches){
     const tracks=[...mq.querySelectorAll(".track")]; mq.classList.add("draggable");
-    let x=0, W=0, last=performance.now(), drag=null, hover=false, rest=0;
+    /* Velocity model: the strip cruises at AUTO px/ms; a drag sets the velocity directly, and on release
+       it glides with friction, then eases back to cruising speed. */
+    const AUTO=.045; let x=0, W=0, v=AUTO, last=performance.now(), drag=null, hover=false;
     const measure=()=>{ W=tracks[0].getBoundingClientRect().width; }; measure(); addEventListener("resize",measure);
     const norm=()=>{ if(!W) return; while(x>0) x-=W; while(x<=-W) x+=W; };
     const paint=()=>tracks.forEach(t=>t.style.transform=`translate3d(${x}px,0,0)`);
-    const tick=now=>{ const dt=Math.min(64,now-last); last=now;
-      if(!drag && !hover && now>rest) x+=dt*.045; norm(); paint(); requestAnimationFrame(tick); };
+    const tick=now=>{ const dt=Math.min(48,now-last); last=now;
+      if(!drag){ const target=hover?0:AUTO;
+        if(Math.abs(v)>Math.abs(AUTO)*1.05 && Math.sign(v)===Math.sign(target||v)) v*=Math.pow(.94,dt/16);  // glide: friction
+        else v+=(target-v)*(1-Math.pow(.96,dt/16));                                                          // ease back to cruise
+        x+=v*dt; }
+      norm(); paint(); requestAnimationFrame(tick); };
     requestAnimationFrame(tick);
     mq.addEventListener("pointerenter",e=>{ if(e.pointerType==="mouse") hover=true; });
     mq.addEventListener("pointerleave",()=>{ hover=false; });
-    mq.addEventListener("pointerdown",e=>{ drag={sx:e.clientX,x0:x,id:e.pointerId,moved:false}; mq.setPointerCapture(e.pointerId); mq.classList.add("grabbing"); });
-    mq.addEventListener("pointermove",e=>{ if(!drag||e.pointerId!==drag.id) return; const dx=e.clientX-drag.sx; if(Math.abs(dx)>3) drag.moved=true; x=drag.x0+dx; });
-    const end=e=>{ if(!drag||e.pointerId!==drag.id) return; drag=null; rest=performance.now()+1200; mq.classList.remove("grabbing"); };
+    mq.addEventListener("pointerdown",e=>{ drag={sx:e.clientX,x0:x,id:e.pointerId,lx:e.clientX,lt:e.timeStamp,vel:0}; mq.setPointerCapture(e.pointerId); mq.classList.add("grabbing"); });
+    mq.addEventListener("pointermove",e=>{ if(!drag||e.pointerId!==drag.id) return;
+      const dt=Math.max(1,e.timeStamp-drag.lt), inst=(e.clientX-drag.lx)/dt;
+      drag.vel=drag.vel*.75+inst*.25; drag.lx=e.clientX; drag.lt=e.timeStamp;
+      x=drag.x0+(e.clientX-drag.sx); });
+    const end=e=>{ if(!drag||e.pointerId!==drag.id) return;
+      v=(e.timeStamp-drag.lt>90)?0:Math.max(-3,Math.min(3,drag.vel)); // a still finger means no throw
+      drag=null; mq.classList.remove("grabbing"); };
     mq.addEventListener("pointerup",end); mq.addEventListener("pointercancel",end);
   } }
 
