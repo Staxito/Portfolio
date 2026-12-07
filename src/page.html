@@ -1573,6 +1573,12 @@ body .cv-dl:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 body .modal .modal-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0}
 @media (max-width:700px){body .modal .modal-grid{padding:20px!important;gap:16px}body .modal .modal-grid h2{font-size:24px}body .cv-well{padding:16px}body .cv-well .cv-thumb img{max-height:46dvh}body .modal .modal-actions .btn{flex:1 1 100%;justify-content:center}}
 body .modal .modal-actions .btn.primary{background:var(--ink)!important;color:var(--on-ink)!important;border-color:var(--ink)!important}
+
+/* Modale : sortie symétrique à l'entrée */
+@keyframes modal-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(14px) scale(.98)}}
+@keyframes backdrop-out{from{opacity:1}to{opacity:0}}
+.modal[open].closing{animation:modal-out .3s cubic-bezier(.4,0,.6,1) forwards}
+.modal[open].closing::backdrop{animation:backdrop-out .3s ease forwards}
 </style>
 
 <div class="bg" aria-hidden="true"></div>
@@ -2485,7 +2491,17 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
 const modal=document.getElementById("contact-modal");
 document.getElementById("cv-preview").src=ASSETS.cv_preview;
 document.addEventListener("click",e=>{ const t=e.target.closest("[data-open=contact]"); if(t){ e.preventDefault(); modal.showModal(); } });
-modal.addEventListener("click",e=>{ if(e.target===modal||e.target.closest("[data-close]")) modal.close(); });
+/* Fermeture animée : même fondu et même flou qu'à l'ouverture, joués à l'envers */
+const closeModal=()=>{
+  if(!modal.open||modal.classList.contains("closing")) return;
+  if(reduce){ modal.close(); return; }
+  modal.classList.add("closing");
+  let done=false; const end=()=>{ if(done) return; done=true; modal.classList.remove("closing"); modal.close(); };
+  modal.addEventListener("animationend",e=>{ if(e.target===modal) end(); },{once:true});
+  setTimeout(end,400);
+};
+modal.addEventListener("click",e=>{ if(e.target===modal||e.target.closest("[data-close]")) closeModal(); });
+modal.addEventListener("cancel",e=>{ e.preventDefault(); closeModal(); });
 
 /* Smooth wheel scrolling with a little inertia (mouse and trackpad only; touch keeps native scrolling) */
 if(matchMedia("(hover:hover) and (pointer:fine)").matches && !reduce){
