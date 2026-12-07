@@ -1310,6 +1310,14 @@ footer.site{border-top:1px solid var(--dash)}
   .cs-pn{grid-template-columns:1fr}.cs-pn a + a{border-left:0;border-top:1px solid var(--ink)}
   #study .step-c .kpis > div + div{padding-left:0!important;border-left:0!important;border-top:1px dashed var(--dash)!important}
 }
+
+/* ==== Immersive case studies: the page takes the colour of the project's main image ==== */
+:root.in-study:not(.imm-dark){--bg:var(--imm);--page:var(--imm);--study-bg:var(--imm);--pt-now:var(--imm);--foot:var(--imm);--nav:color-mix(in srgb,var(--imm) 86%,transparent);--muted:color-mix(in srgb,#111 64%,var(--imm));--card:color-mix(in srgb,#fff 30%,var(--imm));--chip:color-mix(in srgb,#000 8%,var(--imm));--white:color-mix(in srgb,#fff 45%,var(--imm));--dash:color-mix(in srgb,#000 22%,var(--imm));--card-border:color-mix(in srgb,#000 16%,var(--imm));--on-ink:var(--imm);}
+:root.in-study.imm-dark{--bg:var(--imm);--page:var(--imm);--study-bg:var(--imm);--pt-now:var(--imm);--foot:var(--imm);--nav:color-mix(in srgb,var(--imm) 86%,transparent);--ink:#F2F2EE;--muted:color-mix(in srgb,#F2F2EE 64%,var(--imm));--soft:color-mix(in srgb,#F2F2EE 45%,var(--imm));--text2:color-mix(in srgb,#F2F2EE 86%,var(--imm));--text3:color-mix(in srgb,#F2F2EE 86%,var(--imm));--card:color-mix(in srgb,#fff 7%,var(--imm));--chip:color-mix(in srgb,#fff 12%,var(--imm));--white:color-mix(in srgb,#fff 9%,var(--imm));--dash:color-mix(in srgb,#fff 22%,var(--imm));--card-border:color-mix(in srgb,#fff 17%,var(--imm));--on-ink:var(--imm);--hatch:rgba(255,255,255,.1);color-scheme:dark;}
+@media (prefers-color-scheme: dark){:root.in-study:not([data-theme="light"]):not([data-look="light"]){--bg:var(--immD);--page:var(--immD);--study-bg:var(--immD);--pt-now:var(--immD);--foot:var(--immD);--nav:color-mix(in srgb,var(--immD) 86%,transparent);--ink:#F2F2EE;--muted:color-mix(in srgb,#F2F2EE 64%,var(--immD));--soft:color-mix(in srgb,#F2F2EE 45%,var(--immD));--text2:color-mix(in srgb,#F2F2EE 86%,var(--immD));--text3:color-mix(in srgb,#F2F2EE 86%,var(--immD));--card:color-mix(in srgb,#fff 7%,var(--immD));--chip:color-mix(in srgb,#fff 12%,var(--immD));--white:color-mix(in srgb,#fff 9%,var(--immD));--dash:color-mix(in srgb,#fff 22%,var(--immD));--card-border:color-mix(in srgb,#fff 17%,var(--immD));--on-ink:var(--immD);--hatch:rgba(255,255,255,.1);color-scheme:dark;}}
+:root.in-study[data-theme="dark"]:not([data-look="light"]),:root.in-study[data-look="dark"]{--bg:var(--immD);--page:var(--immD);--study-bg:var(--immD);--pt-now:var(--immD);--foot:var(--immD);--nav:color-mix(in srgb,var(--immD) 86%,transparent);--ink:#F2F2EE;--muted:color-mix(in srgb,#F2F2EE 64%,var(--immD));--soft:color-mix(in srgb,#F2F2EE 45%,var(--immD));--text2:color-mix(in srgb,#F2F2EE 86%,var(--immD));--text3:color-mix(in srgb,#F2F2EE 86%,var(--immD));--card:color-mix(in srgb,#fff 7%,var(--immD));--chip:color-mix(in srgb,#fff 12%,var(--immD));--white:color-mix(in srgb,#fff 9%,var(--immD));--dash:color-mix(in srgb,#fff 22%,var(--immD));--card-border:color-mix(in srgb,#fff 17%,var(--immD));--on-ink:var(--immD);--hatch:rgba(255,255,255,.1);color-scheme:dark;}
+:root.in-study body{background:var(--page)}
+:root.in-study .topbar{background:color-mix(in srgb,var(--page) 86%,transparent)}
 </style>
 
 <div class="bg" aria-hidden="true"></div>
@@ -1906,6 +1914,8 @@ const card = p => { const c=CARD[p.id]||{t:p.title,sub:p.subtitle,k:[]};
       </div>
       <div class="vis">${visual(p)}</div>
     </a>`; };
+/* Case-study background, sampled from each project's main image: light mode, dark mode, and whether the light-mode colour is dark */
+const IMM={"projet-1":["#0A0B5D","#0A0B5D",1],"projet-2":["#151A94","#151A94",1],"projet-3":["#CFC3B6","#2A251F",0],"projet-4":["#DEEDE8","#1C2A26",0],"projet-5":["#A9B7B8","#1E2628",0]};
 const NAME={"projet-1":"HubCF","projet-2":"CFDS","projet-3":"iZzy","projet-4":"Back-office CEE","projet-5":"Pactab"};
 const POS=p=>`${PROJECTS.indexOf(p)+1}/${PROJECTS.length}`;
 { const mi=document.getElementById("mark-img"); if(mi&&ASSETS.me) mi.src=ASSETS.me; }
@@ -2113,9 +2123,10 @@ function route(){
   if(from!=="study") saved[from]=scrollY; // remember the list position we are leaving
   const show=k=>{ for(const [n,el] of Object.entries(V)) el.hidden=n!==k; };
   document.documentElement.classList.toggle("in-study",!!p);
+  if(!p) document.documentElement.classList.remove("imm-dark");
   if(p){
     if(from!=="study") lastList=from;
-    document.documentElement.style.setProperty("--pt",p.tint); document.documentElement.style.setProperty("--ptD",p.tintD);
+    document.documentElement.style.setProperty("--pt",p.tint); document.documentElement.style.setProperty("--ptD",p.tintD); { const r=document.documentElement, c=IMM[p.id]||[p.tint,p.tintD,0]; r.style.setProperty("--imm",c[0]); r.style.setProperty("--immD",c[1]); r.classList.toggle("imm-dark",!!c[2]); }
     renderStudy(p); show("study");
     { const fb=document.getElementById("float-back"); fb.href="#projets";
       fb.setAttribute("aria-label","Retour à l'accueil"); } current=-1; jump(0);
