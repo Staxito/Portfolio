@@ -1586,6 +1586,13 @@ body .modal .modal-actions .btn.primary{background:var(--ink)!important;color:va
 @keyframes backdrop-out{from{opacity:1}to{opacity:0}}
 .modal[open].closing{animation:modal-out .3s cubic-bezier(.4,0,.6,1) forwards}
 .modal[open].closing::backdrop{animation:backdrop-out .3s ease forwards}
+
+/* CTA simples : aplat + contour, pas de reflet, pas de flou, pas d'ombre, pas de déplacement */
+body :is(.btn,.btn-r,a.pill,.hd-cta,.hd-ic,.theme,.me-cta,.back,.tl-pill,.cv-dl,.dock-ct,.outro-links .pill,.ab-actions .pill,.cm-trigger){box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background-image:none!important;transform:none!important}
+body :is(.btn,.btn-r,a.pill,.hd-cta,.hd-ic,.me-cta,.back,.cv-dl,.cta):hover svg,body :is(.btn,.btn-r,a.pill,.hd-cta,.me-cta,.cta):hover span{transform:none!important}
+body :is(.btn,.outro-links .pill,.ab-actions .pill,.btn-r,.back,.theme):not(.primary):not(.solid):hover{background:var(--chip)!important;color:var(--ink)!important}
+body :is(.btn.primary,.pill.solid,.btn-r.solid,.hd-cta,.hd-ic,.cv-dl):hover{background:color-mix(in srgb,var(--ink) 86%,var(--bg))!important;color:var(--on-ink)!important}
+body .tl-pill:hover,body .tl-pill[aria-expanded="true"]{background:color-mix(in srgb,var(--ink) 86%,var(--bg))!important}
 </style>
 
 <div class="bg" aria-hidden="true"></div>
