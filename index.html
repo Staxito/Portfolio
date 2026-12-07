@@ -1338,10 +1338,12 @@ footer.site{border-top:1px solid var(--dash)}
 .fig figcaption,.tokf figcaption,.flow figcaption{font-family:var(--f-text)!important}
 /* Cartes projets sur mobile : la teinte du projet */
 @media (max-width:640px){
-  .case.pcard{background:var(--ct)!important}
-  :root[data-theme="dark"]:not([data-look="light"]) .case.pcard,:root[data-look="dark"] .case.pcard{background:var(--ctD)!important}
+  .pcell .case.pcard{background:var(--ct)!important}
+  .pcell .case.pcard .vis{background:color-mix(in srgb,#000 6%,var(--ct))!important}
+  :root[data-theme="dark"]:not([data-look="light"]) .pcell .case.pcard,:root[data-look="dark"] .pcell .case.pcard{background:var(--ctD)!important}
+  :root[data-theme="dark"]:not([data-look="light"]) .pcell .case.pcard .vis,:root[data-look="dark"] .pcell .case.pcard .vis{background:color-mix(in srgb,#fff 5%,var(--ctD))!important}
 }
-@media (max-width:640px) and (prefers-color-scheme: dark){:root:not([data-theme="light"]):not([data-look="light"]) .case.pcard{background:var(--ctD)!important}}
+@media (max-width:640px) and (prefers-color-scheme: dark){:root:not([data-theme="light"]):not([data-look="light"]) .pcell .case.pcard{background:var(--ctD)!important}:root:not([data-theme="light"]):not([data-look="light"]) .pcell .case.pcard .vis{background:color-mix(in srgb,#fff 5%,var(--ctD))!important}}
 
 /* ==== À propos, structure récit → formation → parcours → principes → hors travail ==== */
 .ab-hero h1{max-width:20ch;text-wrap:balance;line-height:1.05!important;font-size:clamp(34px,5.4vw,76px)!important}
