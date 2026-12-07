@@ -507,81 +507,69 @@ nav.dock .pill{position:absolute;z-index:0;top:4px;left:0;height:calc(100% - 8px
 .ba-tag.l{left:10px}.ba-tag.r{right:10px;background:rgba(20,20,26,.7);color:#fff}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .ba:has(input:focus-visible) .ba-line i{outline:2px solid var(--ink);outline-offset:2px}
-/* ---- Portail simulation (CFDS brand × theme) ---- */
-.sim{display:grid;gap:14px;margin:8px 0}
-.sim-ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:12px 14px;border:1px solid var(--card-border);background:var(--card)}
-.sim-grp{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.sim-lab{font:500 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.sim-seg{display:flex;border:1px solid var(--ink)}
-.sim-seg button,.sim-xp button{border:0;background:none;color:var(--ink);font:500 12px/1 var(--f-mono);letter-spacing:.02em;min-height:32px;padding:0 12px;cursor:pointer;transition:background .2s,color .2s}
-.sim-seg button+button{border-left:1px solid var(--ink)}
-.sim-seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-.sim-xp{display:flex;flex-wrap:wrap;gap:6px}
-.sim-xp button{border:1px dashed var(--dash);display:inline-flex;align-items:center;gap:7px}
-.sim-xp button::before{content:"";width:8px;height:8px;border:1px solid currentColor;background:transparent;transition:background .2s}
-.sim-xp button[aria-pressed="true"]{border-style:solid;border-color:var(--ink)}
-.sim-xp button[aria-pressed="true"]::before{background:var(--sw)}
-.sim-xp button:focus-visible,.sim-seg button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.sim-out{margin-left:auto;font:400 12px/1.4 var(--f-mono);color:var(--muted)}
+/* ---- Portail simulation: real screens in devices, brand × theme radios ---- */
+.sim{display:grid;gap:16px;margin:8px 0}
+.sim-ctl{display:grid;gap:14px;padding:14px 16px;border:1px solid var(--card-border);background:var(--card)}
+.sim-ctl fieldset{border:0;margin:0;padding:0;display:grid;gap:8px;min-width:0}
+.sim-ctl legend{padding:0;margin-bottom:8px;font:500 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sim-opts{display:flex;flex-wrap:wrap;gap:6px}
+.sim-opt{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border:1px dashed var(--dash);font:500 12px/1.2 var(--f-mono);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
+.sim-opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.sim-opt i{flex:none;width:12px;height:12px;border:1px solid var(--ink);border-radius:50%!important;display:grid;place-items:center}
+.sim-opt i::after{content:"";width:6px;height:6px;border-radius:50%!important;background:var(--sw,var(--ink));transform:scale(0);transition:transform .2s}
+.sim-opt small{font-size:10.5px;color:var(--muted)}
+.sim-opt:has(input:checked){border-style:solid;border-color:var(--ink)}
+.sim-opt:has(input:checked) i::after{transform:scale(1)}
+.sim-opt:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.sim-out{margin:0;font:400 12px/1.4 var(--f-mono);color:var(--muted)}
 .sim-out b{color:var(--ink);font-weight:500}
-@media (max-width:720px){.sim-out{margin-left:0;flex-basis:100%}}
-/* the mock itself: real product radii, exempt from the site's square rule */
-.pm{--pm-b9:#0e0059;--pm-b5:#2f43ff;--pm-b2:#b3cbff;--pm-bg:#fcfcfd;--pm-side:#f9f9fb;--pm-card:#fff;--pm-line:#e8e8eb;--pm-t1:#181b23;--pm-t2:#3b3f49;--pm-t3:#9ba0ad;--pm-acc:var(--pm-b9);
-  container-type:inline-size;font:400 12px/1.35 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--pm-t1);background:var(--pm-bg);border:1px solid var(--card-border);display:grid;grid-template-columns:150px 1fr;min-height:420px;overflow:hidden;transition:background .4s,color .4s}
-.pm[data-theme="dark"]{--pm-bg:#181b23;--pm-side:#0a0b0f;--pm-card:#23262f;--pm-line:#2e313b;--pm-t1:#fff;--pm-t2:#d1d3d9;--pm-t3:#afb3be;--pm-acc:var(--pm-b2)}
-.pm[data-brand="audit"]{--pm-b9:#461702;--pm-b5:#ffb71e;--pm-b2:#ffe288}
-.pm[data-brand="advisory"]{--pm-b9:#012d1f;--pm-b5:#00ab68;--pm-b2:#a4f6c9}
-.pm[data-brand="rh"]{--pm-b9:#21184e;--pm-b5:#7776ff;--pm-b2:#c4caff}
-.pm[data-brand="ec"]{--pm-b9:#07284a;--pm-b5:#0071ce;--pm-b2:#b9defe}
-.pm *{transition:background-color .4s,color .4s,border-color .4s,fill .4s,stroke .4s}
-.pm-side{background:var(--pm-side);border-right:1px solid var(--pm-line);padding:14px 10px;display:flex;flex-direction:column;gap:3px}
-.pm-logo{width:22px;height:22px;margin:0 0 12px 6px;color:var(--pm-b5)}
-.pm-nav{display:flex;align-items:center;gap:8px;padding:6px;color:var(--pm-t2)}
-.pm-nav i{width:10px;height:10px;border:1.4px solid currentColor;opacity:.75}
-body .pm .pm-nav i{border-radius:3px!important}
-.pm-nav.on{color:var(--pm-t1);background:var(--pm-card);font-weight:600}
-body .pm .pm-nav.on{border-radius:6px!important}
-.pm-main{display:grid;grid-template-columns:1fr 190px;gap:14px;padding:16px;align-content:start}
-.pm-hi{grid-column:1/-1;font-size:16px;letter-spacing:-.01em;margin:0}
-.pm-col{display:grid;gap:14px;align-content:start;min-width:0}
-.pm-ban{background:var(--pm-b9);color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;min-height:84px;position:relative;overflow:hidden}
-body .pm .pm-ban{border-radius:10px!important}
-.pm-ban::after{content:"";position:absolute;right:-30px;top:-40px;width:160px;height:160px;background:radial-gradient(circle,color-mix(in srgb,var(--pm-b5) 55%,transparent),transparent 70%);opacity:.55;pointer-events:none}
-.pm-ban strong{font-size:15px;font-weight:500;line-height:1.2;max-width:14ch}
-.pm-ban small{display:block;font-size:9px;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:6px}
-.pm-ban span{font-size:10px;opacity:.85;text-align:right;max-width:24ch}
-.pm-h{display:flex;align-items:baseline;gap:8px;font-size:13px;margin:0 0 8px}
-.pm-h a{font-size:10px;color:var(--pm-acc);text-decoration:none}
-.pm-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.pm-app{background:var(--pm-card);border:1px solid var(--pm-line);padding:10px 6px;display:grid;justify-items:center;gap:4px;font-size:10px;font-weight:600;color:var(--pm-acc)}
-body .pm .pm-app,body .pm .pm-svc,body .pm .pm-box{border-radius:8px!important}
-.pm-app em{width:16px;height:16px;background:var(--c)}
-body .pm .pm-app em{border-radius:50%!important}
-.pm-app small{font-weight:400;font-size:9px;color:var(--pm-t3)}
-.pm-svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.pm-svc{padding:10px;display:grid;gap:4px;align-content:start;min-height:78px;background:var(--pm-sv);color:var(--pm-st)}
-.pm-svc b{font-size:11px}.pm-svc span{font-size:9.5px;color:var(--pm-t2)}
-.pm-svc u{text-decoration:none;font-size:9.5px;margin-top:auto}
-.pm-svc:nth-child(1){--pm-sv:linear-gradient(135deg,#eef0ff,#dfe3ff);--pm-st:#0e0059}
-.pm-svc:nth-child(2){--pm-sv:linear-gradient(135deg,#fff3ec,#ffe1d2);--pm-st:#8a2a06}
-.pm-svc:nth-child(3){--pm-sv:linear-gradient(135deg,#ecfbf7,#d5f5ee);--pm-st:#03302f}
-.pm[data-theme="dark"] .pm-svc:nth-child(1){--pm-sv:linear-gradient(135deg,#2a2d5a,#23264a);--pm-st:#c7d2ff}
-.pm[data-theme="dark"] .pm-svc:nth-child(2){--pm-sv:linear-gradient(135deg,#4a2c22,#3a241d);--pm-st:#ffc7a8}
-.pm[data-theme="dark"] .pm-svc:nth-child(3){--pm-sv:linear-gradient(135deg,#1d4a45,#173a37);--pm-st:#97f8e6}
-.pm-box{background:var(--pm-card);border:1px solid var(--pm-line);padding:12px;display:grid;gap:8px;align-content:start}
-.pm-who{display:flex;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--pm-line);animation:fadein .35s ease}
-.pm-who:first-of-type{border-top:0;padding-top:0}
-.pm-who i{flex:none;width:24px;height:24px;display:grid;place-items:center;font-weight:600;font-size:9px;line-height:1;font-style:normal;background:color-mix(in srgb,var(--pm-b5) 16%,var(--pm-card));color:var(--pm-acc)}
-body .pm .pm-who i{border-radius:50%!important}
-.pm-who b{display:block;font-size:10.5px}.pm-who span{font-size:9.5px;color:var(--pm-t3)}
-.pm-rdv{display:flex;gap:8px;align-items:center}
-.pm-rdv i{flex:none;width:30px;height:32px;display:grid;place-items:center;font-weight:600;font-size:13px;line-height:1;font-style:normal;color:var(--pm-acc);background:color-mix(in srgb,var(--pm-b5) 12%,var(--pm-card))}
-body .pm .pm-rdv i{border-radius:6px!important}
-.pm-rdv b{display:block;font-size:10.5px;color:var(--pm-acc)}.pm-rdv span{font-size:9.5px;color:var(--pm-t2)}
-.pm-btn{border:1px solid var(--pm-acc);color:var(--pm-acc);text-align:center;font-size:10.5px;font-weight:600;padding:7px}
-body .pm .pm-btn{border-radius:999px!important}
-@container (max-width:600px){.pm-main{grid-template-columns:1fr}.pm-svcs{grid-template-columns:1fr 1fr}.pm-svc:nth-child(3){display:none}}
-@media (max-width:640px){.pm{grid-template-columns:1fr}.pm-side{display:none}.pm-apps{grid-template-columns:repeat(2,1fr)}}
+/* stage: laptop with the phone in front of it */
+.sim-stage{position:relative;padding:0 9% 6% 0}
+.dev{position:relative}
+.dev .scr{position:relative;overflow:hidden;background:#0a0b0f}
+.dev img{display:block;width:100%;height:auto}
+.dev .scr img+img{position:absolute;inset:0}
+.dev .scr img{opacity:0;transition:opacity .45s ease}
+.dev .scr img.on{opacity:1}
+.dev .scr img:first-child{position:relative}
+.laptop .lid{background:#16171b;padding:1.6% 1.6% 2.2%;border-radius:14px 14px 0 0!important;box-shadow:inset 0 0 0 1px #2c2e35}
+.laptop .lid::before{content:"";position:absolute;top:.75%;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%!important;background:#2c2e35}
+.laptop .scr{border-radius:3px!important}
+.laptop .base{height:14px;margin:0 -6%;background:linear-gradient(#c9cacd,#8d8f94);border-radius:0 0 12px 12px!important;position:relative}
+.laptop .base::before{content:"";position:absolute;left:50%;top:0;width:14%;height:5px;margin-left:-7%;background:#76787d;border-radius:0 0 6px 6px!important}
+.phone{position:absolute;right:0;bottom:0;width:20%;background:#16171b;padding:1.3%;border-radius:34px!important;box-shadow:inset 0 0 0 1px #2c2e35,0 30px 60px -30px rgba(0,0,0,.55)}
+.phone .scr{border-radius:26px!important}
+.phone::after{content:"";position:absolute;top:2.6%;left:50%;width:28%;height:2.6%;margin-left:-14%;background:#000;border-radius:20px!important}
+/* token flow diagram */
+.tokf-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.tokf-col{position:relative;display:grid;gap:8px;align-content:start;padding:14px;border:1px solid var(--card-border);background:var(--card)}
+.tokf-col:not(.last)::after{content:"→";position:absolute;right:-22px;top:50%;transform:translateY(-50%);font:400 16px/1 var(--f-mono);color:var(--muted)}
+.tokf-col.last{border-color:var(--ink)}
+.tokf-n{font:500 11px/1 var(--f-mono);color:var(--muted)}
+.tokf-col b,.tokf-side b{font:500 17px/1.15 var(--f-display);letter-spacing:-.01em}
+.tokf-c{font:400 11.5px/1.3 var(--f-mono);color:var(--muted);background:none;padding:0}
+.tokf-col p,.tokf-side p{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}
+.tokf-m{justify-self:start;font:500 11px/1 var(--f-mono);padding:5px 7px;border:1px solid var(--ink)}
+.tokf-ex{font:400 11.5px/1.35 var(--f-mono);padding-top:8px;border-top:1px dashed var(--dash);background:none}
+.tokf-side{margin-top:12px;display:grid;grid-template-columns:auto auto 1fr;gap:6px 14px;align-items:baseline;padding:12px 14px;border:1px dashed var(--dash)}
+@media (max-width:900px){.tokf-row{grid-template-columns:1fr;gap:22px}.tokf-col:not(.last)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-20px;transform:translateX(-50%)}.tokf-side{grid-template-columns:1fr}}
+/* naming table */
+.ttab{overflow-x:auto;border:1px solid var(--card-border);background:var(--card)}
+.ttab table{width:100%;border-collapse:collapse;min-width:620px}
+.ttab th{text-align:left;font:500 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:12px 14px;border-bottom:1px solid var(--card-border)}
+.ttab td{padding:12px 14px;border-top:1px dashed var(--dash);vertical-align:top}
+.ttab tr:first-child td{border-top:0}
+.ttab code{font:400 12.5px/1.4 var(--f-mono);background:none;padding:0}
+.ttab td:first-child code{color:var(--ink);font-weight:500}
+.ttab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* phones gallery */
+.phones-row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,3vw,32px);padding:8px clamp(0px,4vw,48px)}
+.ph{display:grid;gap:10px;justify-items:center}
+.ph .phone{position:relative;right:auto;bottom:auto;width:100%;padding:3.5%}
+.ph .phone::after{top:2.4%;height:2.4%}
+.ph-tag{font:500 11px/1 var(--f-mono);color:var(--muted)}
+@media (max-width:640px){.phones-row{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 12px}.ph{scroll-snap-align:center}}
+@media (max-width:640px){.sim-stage{padding:0}.sim-stage .phone{position:relative;width:46%;margin:-4% auto 0;right:auto}.laptop .base{height:9px}}
 .bav{display:grid;gap:12px}
 .bav-tabs{position:relative;justify-self:start;display:flex;padding:4px;border-radius:10px;background:var(--chip)}
 .bav-tabs button{position:relative;z-index:1;border:0;background:none;min-height:36px;padding:0 18px;border-radius:7px;font:500 15px/1 var(--f-display);color:var(--muted);cursor:pointer;transition:color .3s}
@@ -1191,11 +1179,11 @@ footer.site{border-top:1px solid var(--dash)}
 .eq i{display:block;width:2px;height:100%;background:currentColor;transform-origin:bottom;animation:eq 1s ease-in-out infinite}
 .eq i:nth-child(2){animation-delay:-.4s}.eq i:nth-child(3){animation-delay:-.7s}
 @keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
-.dk-list{list-style:none;margin:0;padding:0;width:min(400px,calc(100vw - 32px));border:1px solid var(--ink);background:var(--bg);animation:dk-in .18s ease-out}
+.dk-list{list-style:none;margin:0;padding:0;width:min(460px,calc(100vw - 32px));border:1px solid var(--ink);background:var(--bg);animation:dk-in .18s ease-out}
 .dk-list[hidden]{display:none}
 @keyframes dk-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .dk-list li + li{border-top:1px solid var(--dash)}
-.dk-list a{display:grid;grid-template-columns:62px minmax(0,1fr) 14px;gap:12px;align-items:center;padding:12px 14px;min-height:44px;text-decoration:none;color:var(--ink)}
+.dk-list a{display:grid;grid-template-columns:118px minmax(0,1fr) 14px;gap:12px;align-items:center;padding:12px 14px;min-height:44px;text-decoration:none;color:var(--ink)}
 .dk-list a b{font:500 12px/1 var(--f-mono)}
 .dk-list a span{font:400 14px/1.3 var(--f-text);color:var(--text2)}
 .dk-list a:hover{background:var(--chip)}
@@ -1293,7 +1281,7 @@ footer.site{border-top:1px solid var(--dash)}
     </section>
 
     <section class="band" id="projets" aria-labelledby="t-projets">
-      <h2 class="title" id="t-projets">Projets<span class="tmeta" aria-hidden="true">5 études de cas · AS0001 – AS0005</span></h2>
+      <h2 class="title" id="t-projets">Projets<span class="tmeta" aria-hidden="true">5 études de cas</span></h2>
       <div class="cases" id="cases"></div>
     </section>
 
@@ -1418,7 +1406,7 @@ footer.site{border-top:1px solid var(--dash)}
   <ol class="dk-list" id="dk-list" hidden></ol>
   <div class="dk-bar">
     <a class="dk-skip" id="dk-prev" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
-    <button class="dk-now" id="dk-now" type="button" aria-expanded="false" aria-controls="dk-list"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b id="dk-cat"></b><small id="dk-pos"></small></button>
+    <button class="dk-now" id="dk-now" type="button" aria-expanded="false" aria-controls="dk-list"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b id="dk-cat"></b></button>
     <a class="dk-skip" id="dk-next" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
   </div>
 </nav>
@@ -1457,79 +1445,65 @@ const STEPS = [
 const TODO = '<em class="todo">à renseigner</em>';
 const PROJECTS = [
   {id:"projet-1", tint:"#B9C9CB", tintD:"#22302F", vis:"phone", img:"p1", heroImg:"hub_hero",
-   company:"Groupe CF", sector:"Fintech", years:"2026", role:"Founding designer", platform:"Portail desktop & mobile, back-office web",
+   company:"Groupe CF", sector:"Fintech", years:"2026", role:"Founding designer", platform:"Portail desktop & mobile",
    period:"Févr. – nov. 2026", team:"Designer, PO, 10 devs, équipe engineering, experts métiers",
-   tags:["Product design","B2B","Back-office","IA","Design system"],
-   title:"Réunir 7 expertises dans un portail client, et rendre l'équipe interne autonome pour le faire vivre",
-   subtitle:"Le portail des dirigeants clients du Groupe CF, et l'administration qui le pilote : contenus, comptes clients et démonstrations.",
-   enjeu:"Donner aux dirigeants un point d'entrée unique vers le groupe, et à l'équipe interne les outils pour le gérer sans l'IT.",
-   demarche:"Entretiens avec les experts métiers, prototype codé avec Claude Code, puis maquettes de l'administration sur le design system.",
-   livre:"Un prototype client validé par les experts, et une administration maquettée pour 3 rôles internes.",
+   tags:["Product design","B2C","Mobile","IA","Design system"],
+   title:"Réunir 7 expertises dans un seul portail client, sur ordinateur et sur mobile",
+   subtitle:"Le portail des dirigeants clients du Groupe CF : leurs outils, leurs experts et leurs rendez-vous au même endroit.",
+   enjeu:"Donner aux dirigeants un point d'entrée unique vers les sept expertises du groupe.",
+   demarche:"Entretiens avec les experts métiers, prototype codé avec Claude Code, puis maquettes desktop et mobile sur le design system.",
+   livre:"Un portail validé par les experts métiers, prêt à développer.",
    steps:{
     contexte:{lead:"Le Groupe CF ouvre son outil historique, pensé pour la comptabilité, à toutes ses expertises.", blocks:[
       {h:"L'entreprise"},
       {p:"Le Groupe CF réunit sept expertises au service des dirigeants d'entreprise : comptabilité, gestion privée, RSE, RH, juridique, conseil et corporate finance."},
       {p:"Son outil historique était purement comptable. Avec la réforme de la facturation électronique, le groupe a confié la comptabilité à Pennylane et s'est recentré sur les besoins globaux de ses clients. Fin 2025, il décide d'ouvrir son portail à toutes ses expertises."},
       {h:"L'état initial"},
-      {p:"Côté client, seule la comptabilité avait un outil : les autres expertises n'avaient aucun espace. Côté groupe, HubSpot centralisait déjà les données clients, mais publier un contenu ou suivre un compte client passait par l'IT."},
+      {p:"Seule la comptabilité avait un outil : les autres expertises n'offraient aucun espace aux clients. HubSpot centralisait pourtant déjà leurs données."},
       {h:"Mon rôle"},
-      {p:"J'ai conçu les deux faces du produit : le portail des dirigeants, puis l'administration qui le pilote."}
+      {p:"J'ai conçu le portail des dirigeants, sur ordinateur et sur mobile, ainsi que l'administration qui le pilote."}
     ]},
-    probleme:{lead:"Un seul produit pour sept métiers côté client, et une équipe interne qui dépendait de l'IT pour le faire vivre.", blocks:[
+    probleme:{lead:"Un seul produit pour sept métiers, et des clients qui passaient par l'e-mail pour tout le reste.", blocks:[
       {p:"Trois contraintes cadraient le travail :"},
       {list:["Un accès restreint aux clients.","Pas de recherche utilisateur classique possible.","Sept métiers très différents : la comptabilité et le juridique n'ont ni les mêmes données ni les mêmes usages que la RSE ou les RH."]},
-      {p:"<b>Côté client</b>, seule la comptabilité était outillée. Les échanges passaient par e-mail : le fil se perdait, chaque mise en relation se faisait à la main, et les données HubSpot ne servaient pas à orienter le client."},
-      {p:"<b>Côté équipe interne</b>, publier une actualité demandait l'IT, le Support n'avait rien pour suivre un compte client, et montrer le portail sans exposer de données réelles exigeait un environnement dédié."},
+      {p:"Hors comptabilité, tout passait par e-mail : le fil se perdait, chaque mise en relation se faisait à la main, et les données HubSpot ne servaient pas à orienter le client."},
       {flow:{t:"Le parcours d'un client pour solliciter une autre expertise, avant le portail", steps:[["Gestion des opérations","La fonctionnalité principale de l'outil."],["Une question hors compta","Sur la gestion privée, le conseil ou une autre expertise."],["Une demande par e-mail","Des échanges dispersés avec le responsable du dossier.",1],["Un risque de perte d'informations","Un suivi des e-mails fastidieux pour le chef d'entreprise.",1]]}},
       {h:"Objectifs"},
-      {plist:[["Centraliser les expertises","Un portail unique, point d'entrée vers les outils, les interlocuteurs CF et les rendez-vous."],["Orienter vers la bonne expertise","S'appuyer sur HubSpot pour faire découvrir les expertises complémentaires."],["Rendre l'équipe interne autonome","Le Marketing publie, le Support suit les comptes clients, sans passer par l'IT."],["Convaincre vite les parties prenantes","Un prototype capable d'incarner la vision avant tout développement lourd."]]}
+      {plist:[["Centraliser les expertises","Un portail unique, point d'entrée vers les outils, les interlocuteurs CF et les rendez-vous."],["Orienter vers la bonne expertise","S'appuyer sur HubSpot pour faire découvrir les expertises complémentaires."],["Convaincre vite les parties prenantes","Un prototype capable d'incarner la vision avant tout développement lourd."]]}
     ]},
-    utilisateurs:{lead:"Deux publics, deux vues : les dirigeants côté portail, l'équipe interne côté administration.", blocks:[
-      {users:[["Clients dirigeants","Ils accèdent à leurs outils, joignent leurs interlocuteurs CF et consultent leurs rendez-vous.","Portail desktop et mobile"],["Équipe interne","Le Marketing publie les contenus, le Support suit les comptes clients, les administrateurs gèrent les accès et le journal.","Administration, 3 rôles"]]},
+    utilisateurs:{lead:"Des dirigeants d'entreprise, pressés, qui jonglent entre plusieurs experts.", blocks:[
+      {users:[["Sur ordinateur","Ils pilotent leur activité : leurs outils métiers, leurs indicateurs et leurs rendez-vous.","Portail desktop"],["Sur mobile","Ils joignent leur expert entre deux rendez-vous : un appel, un message, un créneau.","App mobile"]]},
       {p:"Les collaborateurs CF, qui voudraient voir leurs clients et leurs échanges en un coup d'œil, restent hors du périmètre de la V1."}
     ]},
-    exploration:{lead:"Comprendre l'avenir des métiers avant de dessiner, puis cadrer chaque vue avec son cahier des charges.", blocks:[
-      {h:"Côté client"},
+    exploration:{lead:"Comprendre l'avenir des métiers avant de dessiner.", blocks:[
       {p:"Faute d'accès direct aux clients, j'ai interviewé les experts métiers avec ma PO. Objectif : comprendre comment ils voient l'avenir de leur métier et de leur rôle auprès des clients."},
       {p:"Le prototype s'articule autour des deux besoins communs à toutes les expertises : piloter son activité et joindre son expert."},
       {img:"hub_board", cap:"Les attentes exprimées par chaque expertise, regroupées pour construire l'architecture du portail."},
-      {h:"Côté administration"},
-      {p:"J'ai traduit l'epic, 9 tickets de l'authentification au simulateur, en brief design : rôles, arborescence, écrans par ticket et questions ouvertes."},
-      {p:"J'ai ensuite confronté chaque maquette aux écrans déjà développés, pour rester au plus près de la réalité technique."},
-      {img:"adm_roles", cap:"La navigation de l'administration selon le rôle : Admin, Marketing, Support."}
     ]},
-    solution:{lead:"Deux vues, un même design system : le portail pour les dirigeants, l'administration pour l'équipe interne.", blocks:[
-      {h:"Côté client : le portail"},
+    solution:{lead:"Piloter son activité sur ordinateur, joindre son expert sur mobile.", blocks:[
       {plist:[["Walkthrough d'accueil","Rassure l'utilisateur et l'accompagne jusqu'à sa première connexion."],["Dashboard","Ses outils métiers, ses interlocuteurs CF et ses rendez-vous au même endroit."],["Prendre RDV avec un expert","Chaque expertise ouvre l'agenda de son métier, pour faire découvrir les offres complémentaires."],["CF Compagnon et messagerie","L'assistant IA et la ligne directe avec les experts, explorés dans le prototype."]]},
       {img:"hub_walk", cap:"Le walkthrough d'accueil sur mobile : un portail multi-expertises, la collaboration avec ses experts, le pilotage de son activité."},
       {img:"hub_mobile", cap:"L'app mobile : connexion, walkthrough, dashboard, comptabilité, messagerie et menu."},
       {img:"hub_dash2", cap:"Le dashboard sur desktop et mobile : modules métiers, contacts favoris et repères clés."},
       {img:"hub_msg2", cap:"La messagerie du prototype : une ligne directe entre le dirigeant et ses experts."},
-      {h:"Côté administration : le back-office"},
-      {plist:[["Une navigation par rôle","Chaque rôle ne voit que ses rubriques : les contenus pour le Marketing, les comptes clients pour le Support."],["Publier et programmer","À la Une, actualités, parcours, expertises et médias, avec une date de publication et le choix de notifier ou non."],["Suivre un compte client","Une recherche par nom, entreprise, e-mail ou identifiant HubSpot, la fiche du compte et les alertes à traiter."],["Faire des démos sans données réelles","Un simulateur reproduit les événements HubSpot sur des données fictives. Une prévisualisation montre le portail à une date future."]]},
-      {img:"adm_alaune", cap:"À la Une : l'ordre d'affichage, la période de publication, le statut et la notification de chaque contenu."},
-      {img:"adm_comptes", cap:"Comptes clients : une recherche par nom, entreprise, e-mail ou identifiant HubSpot, et les alertes à traiter dans un onglet à part."},
-      {img:"adm_simu", cap:"Le simulateur : les rendez-vous et entreprises d'un contact fictif, et le fil des événements HubSpot déclenchés par chaque action."},
-      {p:"Chaque action sensible ouvre une confirmation qui annonce ses effets : dépublier une actualité, suspendre un compte, demander aux clients d'accepter à nouveau les CGU."},
-      {img:"adm_cgu", cap:"Nouvelle version des CGU : quand la réacceptation est demandée, l'alerte explique ce que les clients vont voir."},
+      {h:"Et côté équipe interne"},
+      {p:"Le portail se pilote depuis une administration que j'ai aussi conçue : le Marketing y publie les contenus, le Support y suit les comptes clients, sans passer par l'IT."},
       {h:"Design system et suivi du développement"},
-      {p:"J'ai décliné la marque existante en un langage UI cohérent. Le design system a été construit en amont avec les développeurs front : le portail et l'administration partagent les mêmes composants et les mêmes tokens."},
+      {p:"J'ai décliné la marque existante en un langage UI cohérent. Le design system a été construit en amont avec les développeurs front : le portail desktop, l'app mobile et l'administration partagent les mêmes composants et les mêmes tokens."},
       {link:["Voir l'étude de cas du design system","#projet-2"]}
     ]},
-    decisions:{lead:"Quatre arbitrages ont façonné le produit.", blocks:[
+    decisions:{lead:"Trois arbitrages ont façonné le produit.", blocks:[
       {decisions:[
         ["Le desktop pour piloter, le mobile pour joindre son expert","Chaque support porte l'usage qu'il sert le mieux : suivre son activité sur ordinateur, échanger avec son expert sur téléphone."],
         ["Prototyper CF Compagnon avec Claude Code","J'ai codé une démo moi-même pour avancer sans attendre les développeurs, mobilisés sur d'autres sujets. Elle a convaincu les parties prenantes et permis d'itérer plus vite."],
-        ["Séparer la vision de la V1","Le prototype portait la messagerie et l'assistant IA. La V1 se concentre sur l'essentiel : les accès aux outils, les interlocuteurs et les rendez-vous. Le prototype reste la référence pour la suite."],
-        ["Annoncer les conséquences avant d'agir","Dans l'administration, une erreur touche tous les clients. Chaque confirmation dit qui sera notifié, qui perdra l'accès et ce qui reste en vigueur."]]},
+        ["Séparer la vision de la V1","Le prototype portait la messagerie et l'assistant IA. La V1 se concentre sur l'essentiel : les accès aux outils, les interlocuteurs et les rendez-vous. Le prototype reste la référence pour la suite."]],},
       {img:"hub_cfc", cap:"CF Compagnon s'ouvre depuis le dashboard et oriente vers la bonne expertise."},
-      {img:"adm_cgu_ba", cap:"La même modale, sans puis avec réacceptation : l'alerte passe d'une information à un avertissement sur l'impact client."},
       {video:"media/cf-compagnon.mp4", poster:"cfc_poster", narrow:true, cap:"La démo codée avec Claude Code : questions suggérées, conseil pratique et mise en relation avec un expert."}
     ]},
-    resultats:{lead:"Un prototype client validé par les experts métiers, et une administration prête à développer pour trois rôles.", blocks:[
-      {stats:[["1 → 7","expertises couvertes par le portail"],["9","tickets d'administration maquettés"],["3","rôles internes, chacun avec sa navigation"]]},
-      {p:"La prochaine étape est le développement, puis la mise en production. Il est trop tôt pour présenter des KPI : le résultat concret, c'est un socle prêt à construire des deux côtés."}
-    ], takeaway:"Ce projet m'a appris à décider sous forte incertitude, en transformant la connaissance des experts en hypothèses produit. Concevoir l'administration m'a aussi appris qu'un back-office est un produit à part entière : chaque écran doit dire ce qu'une action change pour les clients. Avec plus de temps, je confronterais ces hypothèses aux clients eux-mêmes, et je suivrais des métriques dès la mise en production."}
+    resultats:{lead:"Un portail validé par les experts métiers, prêt à développer.", blocks:[
+      {stats:[["1 → 7","expertises couvertes par le portail"],["2","supports : ordinateur et mobile"],["1","seul point d'entrée pour le dirigeant"]]},
+      {p:"La prochaine étape est le développement, puis la mise en production. Il est trop tôt pour présenter des KPI : le résultat concret, c'est un portail prêt à construire."}
+    ], takeaway:"Ce projet m'a appris à décider sous forte incertitude, en transformant la connaissance des experts en hypothèses produit. Avec plus de temps, je confronterais ces hypothèses aux clients eux-mêmes, et je suivrais des métriques dès la mise en production."}
    }},
   {id:"projet-2", tint:"#F3F4F7", tintD:"#1F1F27", vis:"system", img:"ds_hero", fit:"contain", heroImg:"ds_cover",
    company:"Groupe CF", sector:"Fintech", years:"2026", role:"Founding designer", platform:"Figma, Storybook, Tailwind",
@@ -1555,24 +1529,33 @@ const PROJECTS = [
     ]},
     fondations:{lead:"D'abord les tokens, ensuite les composants.", blocks:[
       {p:"J'ai remplacé les valeurs en dur par quatre couches de tokens. Chaque couche ne parle qu'à la suivante : un composant ne voit jamais une couleur brute."},
-      {layers:[
-        ["Marques","Une palette de 15 nuances par marque. Changer de marque change la source, pas les composants.","data-brand=\"audit\""],
-        ["Sémantiques","260 rôles d'usage : surface, interactif, feedback… La seule source de couleur des composants.","interactive/bg/primary/default"],
-        ["Clair / sombre","Chaque token sémantique a une valeur par thème. Changer de thème ne touche à aucun composant.","light · dark"]],
-        base:["Primitives","325 couleurs brutes, communes à tout le groupe.","base/blue/500"]},
-      {h:"À vous de jouer"},
-      {p:"Un client qui fait appel à plusieurs expertises voit la marque Compagnie Fiduciaire. S'il n'en a qu'une, le portail prend la couleur de cette expertise. Changez le thème et les expertises : seuls les tokens changent, les composants restent les mêmes."},
-      {sim:true, cap:"Simulation de l'accueil du portail, avec les couleurs de marque et les thèmes du design system."},
-      {img:"ds_archi", cap:"L'architecture dans Figma : primitives, palettes de marque, tokens sémantiques en clair et en sombre."},
+      {tokflow:{
+        cols:[
+          ["Primitives","base-colors-tokens","325 couleurs brutes, communes à tout le groupe.","1 mode","base/blue/500"],
+          ["Marques","Brand-colors","Une palette de 15 nuances par marque, de 50 à 950.","10 marques","data-brand=\"audit\""],
+          ["Sémantiques","CF Theme","260 rôles d'usage : surface, interactif, feedback… La seule source de couleur des composants.","Clair · Sombre","interactive/bg/primary/default"],
+          ["Composants","Librairie","34 composants. Ils ne lisent que des tokens sémantiques, jamais une couleur brute.","1 seule version","Button · primary"]],
+        side:["Dimensions","CF-global-tokens","81 tokens d'espacement, de rayon, de bordure et d'élévation : la seule source pour les tailles."]},
+        cap:"Chaque couche ne lit que la précédente. Changer de marque ou de thème change une source, jamais un composant."},
       {h:"Un nommage qui se lit comme une phrase"},
-      {p:"<code>interactive/bg/primary/hover</code> se lit « fond d'un élément interactif primaire, au survol ». Le même nom devient une variable CSS et une classe Tailwind, sans renommage à la main."},
-      {img:"ds_naming", cap:"Du nom Figma à la variable CSS et à l'utilitaire Tailwind : la même clé partout."},
-      {video:"media/ds-tokens.mp4", poster:"ds_poster", cap:"Les collections de variables dans Figma, de la primitive au thème."}
+      {p:"Chaque nom suit la même grammaire : catégorie / propriété / intention / variante. <code>interactive/bg/primary/hover</code> se lit « fond d'un élément interactif primaire, au survol »."},
+      {p:"Le même nom devient une variable CSS et un utilitaire Tailwind, par une conversion automatique. Personne ne renomme à la main."},
+      {table:{head:["Figma","Variable CSS","Tailwind v4"], rows:[
+        ["surface/text/grey/normal","--surface-text-grey-normal","text-(--surface-text-grey-normal)"],
+        ["interactive/bg/primary/hover","--interactive-bg-primary-hover","hover:bg-(--interactive-bg-primary-hover)"],
+        ["feedback/border/negative/intense","--feedback-border-negative-intense","border-(--feedback-border-negative-intense)"]]}},
+      {video:"media/ds-tokens.mp4", poster:"ds_poster", cap:"Les collections de variables dans Figma, de la primitive au thème."},
+      {h:"À vous de jouer"},
+      {p:"Un client qui travaille avec plusieurs expertises voit la marque Compagnie Fiduciaire. S'il n'en a qu'une, le portail prend les couleurs de cette expertise."},
+      {p:"Choisissez une marque et un mode : seuls les tokens changent, les écrans et les composants restent les mêmes."},
+      {sim:true, cap:"L'accueil du portail sur ordinateur et sur mobile, tel que maquetté dans Figma pour chaque marque et chaque mode."}
     ]},
     composants:{lead:"34 composants, documentés jusqu'au code.", blocks:[
       {img:"ds_index", cap:"L'index des composants, le point d'entrée de la librairie."},
       {p:"Chaque composant a sa page, avec la même trame : anatomie, propriétés, rendu clair et sombre, règles d'usage et d'accessibilité."},
       {img:"ds_composer", cap:"La page du composant Composer : anatomie annotée, puis ses propriétés."},
+      {h:"Les composants en situation"},
+      {phones:[["pt_g_msg_adv_l","Advisory · clair","La liste des messages"],["pt_g_contact_audit_d","Audit · sombre","La fiche contact en bottom sheet"],["pt_g_conv_rh_l","RH · clair","Une conversation"]], cap:"L'app mobile du portail : trois marques, deux modes, les mêmes composants."},
       {p:"Côté code, les variables Figma sont exportées en JSON puis converties en CSS. Les composants, construits sur shadcn/ui et Tailwind, lisent directement ces variables, et Storybook les documente."}
     ]},
     resultats:{lead:"Toutes les marques dans une seule librairie, et un mode sombre natif.", blocks:[
@@ -1758,7 +1741,7 @@ const tags = p => `<ul class="tags">${p.tags.map(t=>`<li>${t}</li>`).join("")}</
 const statsOf = p => (p.steps?.resultats?.blocks||[]).find(b=>b.stats)?.stats || Object.values(p.steps||{}).flatMap(st=>st.blocks||[]).find(b=>b.stats)?.stats || [];
 /* Home cards: the impact is the title. Context in one line, then the figures that prove it. */
 const CARD={
-  "projet-1":{t:"7 expertises réunies dans un seul portail client", sub:"Le portail des dirigeants du Groupe CF, et le back-office qui le fait vivre.", k:[["3","rôles internes autonomes"]]},
+  "projet-1":{t:"7 expertises réunies dans un seul portail client", sub:"Le portail des dirigeants du Groupe CF, sur ordinateur et sur mobile.", k:[["1 → 7","expertises couvertes"]]},
   "projet-2":{t:"−40 % de temps de développement grâce au design system", sub:"Des tokens multi-marques, en clair et en sombre, documentés jusqu'au code.", k:[["34","composants documentés"],["0","valeur codée en dur"]]},
   "projet-3":{t:"−80 % de saisie manuelle sur les opérations bancaires", sub:"Un algorithme propose l'affectation, le client n'a plus qu'à valider.", k:[["86 → 97 %","de précision en 3 mois"],["5","actions pour valider un mois"]]},
   "projet-4":{t:"+23 % de dossiers traités par le support", sub:"La refonte du back-office des primes à la rénovation énergétique.", k:[["88 %","du support satisfait"]]},
@@ -1778,10 +1761,11 @@ const card = p => { const c=CARD[p.id]||{t:p.title,sub:p.subtitle,k:[]};
       </div>
       <div class="vis">${visual(p)}</div>
     </a>`; };
-const CAT={"projet-1":"AS0005","projet-2":"AS0004","projet-3":"AS0003","projet-4":"AS0001","projet-5":"AS0002"};
+const NAME={"projet-1":"HubCF","projet-2":"CFDS","projet-3":"iZzy","projet-4":"Back-office CEE","projet-5":"Pactab"};
+const POS=p=>`${PROJECTS.indexOf(p)+1}/${PROJECTS.length}`;
 { const mi=document.getElementById("mark-img"); if(mi&&ASSETS.me) mi.src=ASSETS.me; }
 function renderHome(){
-  document.getElementById("cases").innerHTML = PROJECTS.map((p,i)=>`<div class="prow"><div class="pyear"><span><b>${CAT[p.id]}</b><i>${p.years.replace(/^(\d{4})–\d{2}(\d{2})$/,"$1–$2")}</i><i>${p.platform}</i></span></div><div class="pcell">${card(p)}</div></div>`).join("");
+  document.getElementById("cases").innerHTML = PROJECTS.map((p,i)=>`<div class="prow"><div class="pyear"><span><b>${POS(p)}</b><i>${p.years.replace(/^(\d{4})–\d{2}(\d{2})$/,"$1–$2")}</i><i>${p.platform}</i></span></div><div class="pcell">${card(p)}</div></div>`).join("");
   document.getElementById("stack").innerHTML = (ASSETS.tools||[]).map((src,i)=>{ const n=["MCP","Claude","Cursor","Figma","Notion","Slack"][i]; return `<span class="tool" data-name="${n}"><img src="${src}" alt="${n}"></span>`; }).join("");
   if (ASSETS.avatar) document.getElementById("avatar").src = ASSETS.avatar;
   { const L=[["logo_cf","Groupe CF","Groupe CF"],["logo_consoneo","Consoneo"],["logo_skezi","Skezi"],["logo_trfcjm","TRFCJM"]];
@@ -1810,62 +1794,45 @@ function block(b){
     const pane=(k,lab,o,on)=>`<div class="bav-pane" id="${id}-${k}" role="tabpanel" aria-label="${lab}" ${on?"":"hidden"}><img src="${ASSETS[o.img]}" alt="Page des opérations, ${lab.toLowerCase()}"><div class="bav-stats ${k}">${o.stats.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("")}</div></div>`;
     return `<div class="bav"><div class="bav-tabs" role="tablist"><span class="bav-pill" aria-hidden="true"></span><button type="button" role="tab" aria-selected="true" aria-controls="${id}-before" data-k="before">Avant</button><button type="button" role="tab" aria-selected="false" aria-controls="${id}-after" data-k="after">Après</button></div>${pane("before","Avant",ba.before,true)}${pane("after","Après",ba.after,false)}</div>`; }
   if(b.flow) return `<figure class="flow"><figcaption>${b.flow.t}</figcaption><ol>${b.flow.steps.map(([t,d,pain])=>`<li class="${pain?"pain":""}"><b>${t}</b><span>${d}</span></li>`).join("")}</ol></figure>`;
+  const wb=t=>t.replace(/(\/|-(?!-))/g,"$1<wbr>");
   if(b.sim) return simBlock(b);
+  if(b.tokflow){ const f=b.tokflow;
+    return `<figure class="fig tokf"><ol class="tokf-row">${f.cols.map(([t,col,d,modes,ex],i)=>`<li class="tokf-col${i===f.cols.length-1?" last":""}"><span class="tokf-n">${String(i+1).padStart(2,"0")}</span><b>${t}</b><code class="tokf-c">${col}</code><p>${d}</p><span class="tokf-m">${modes}</span><code class="tokf-ex">${wb(ex)}</code></li>`).join("")}</ol>${f.side?`<div class="tokf-side"><b>${f.side[0]}</b><code class="tokf-c">${f.side[1]}</code><p>${f.side[2]}</p></div>`:""}${b.cap?`<figcaption>${b.cap}</figcaption>`:""}</figure>`; }
+  if(b.table) return `<div class="ttab" role="region" aria-label="Correspondance des noms" tabindex="0"><table><thead><tr>${b.table.head.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${b.table.rows.map(r=>`<tr>${r.map(c=>`<td><code>${wb(c)}</code></td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  if(b.phones) return `<figure class="fig phones"><div class="phones-row">${b.phones.map(([k,tag,alt])=>`<div class="ph"><div class="dev phone"><div class="scr"><img class="on" src="${ASSETS[k]}" alt="${alt}, marque ${tag.replace(" · ",", mode ")}" loading="lazy"></div></div><span class="ph-tag">${tag}</span></div>`).join("")}</div>${b.cap?`<figcaption>${b.cap}</figcaption>`:""}</figure>`;
   if(b.layers) return `<div class="layers">${b.layers.map(([t,d,c],i)=>`<div class="layer"><i>${i+1}</i><div><b>${t}</b><p>${d}</p><code>${c}</code></div></div>`).join("")}${b.base?`<div class="layer base"><i>·</i><div><b>${b.base[0]}</b><p>${b.base[1]}</p><code>${b.base[2]}</code></div></div>`:""}</div>`;
   return "";
 }
-/* Portail simulation: theme × expertises. One expertise → its brand; several → the CF umbrella brand. */
-const SIM_XP=[
-  {k:"ec",   n:"Expertise comptable", sw:"#0071ce", brand:"Expertise Comptable", who:["SM","Sophie Martin","Expert-comptable"]},
-  {k:"audit",n:"Audit",               sw:"#ffb71e", brand:"Audit",               who:["CD","Claire Dubois","Commissaire aux comptes"]},
-  {k:"advisory",n:"Advisory",         sw:"#00ab68", brand:"Advisory",            who:["HL","Hugo Lefèvre","Conseil en financement"]},
-  {k:"rh",   n:"RH",                  sw:"#7776ff", brand:"RH",                  who:["TB","Thomas Bernard","Responsable social"]}];
+/* Portail simulation: real Figma screens (desktop + mobile) per brand × theme. */
+const SIM_BR=[
+  {k:"cf",n:"Compagnie Fiduciaire",h:"plusieurs expertises",sw:"#2f43ff"},
+  {k:"ec",n:"Expertise comptable",sw:"#0071ce"},
+  {k:"audit",n:"Audit",sw:"#ffb71e"},
+  {k:"advisory",n:"Advisory",sw:"#00ab68"},
+  {k:"rh",n:"RH",sw:"#7776ff"}];
 const simBlock=b=>{
-  const logo=`<svg class="pm-logo" viewBox="0 0 24 24" aria-hidden="true">${[0,45,90,135,180,225,270,315].map(a=>`<line x1="12" y1="${a%90?5.2:3}" x2="12" y2="${a%90?8.6:8.4}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" transform="rotate(${a} 12 12)"/>`).join("")}</svg>`;
-  const nav=["Accueil","Applications","Interlocuteurs","Être accompagné","Rendez-vous","Actualités"].map((t,i)=>`<span class="pm-nav${i?"":" on"}"><i></i>${t}</span>`).join("");
-  const apps=[["Pennylane","Comptabilité","#00a37b"],["Silae","Paie","#ee4b2b"],["O2S","Patrimoine","#33b56b"],["Environnement","Indicateurs RSE","#7fcf3a"]].map(([n,s,c])=>`<span class="pm-app" style="--c:${c}"><em></em>${n}<small>${s}</small></span>`).join("");
-  const svcs=[["Pilotage de votre activité","Tableaux de bord, prévisionnel"],["Patrimoine","Épargne, retraite du dirigeant"],["Transmission","Cession, donation, reprise"]].map(([t,d])=>`<span class="pm-svc"><b>${t}</b><span>${d}</span><u>Prendre rendez-vous</u></span>`).join("");
+  const imgs=dev=>SIM_BR.flatMap(x=>["l","d"].map(t=>`<img src="${ASSETS[`pt_${dev}_${x.k}_${t}`]}" data-k="${x.k}_${t}" alt="" decoding="async"${x.k==="cf"&&t==="l"?' class="on"':""}>`)).join("");
+  const opt=(name,v,label,hint,sw,on)=>`<label class="sim-opt"${sw?` style="--sw:${sw}"`:""}><input type="radio" name="${name}" value="${v}"${on?" checked":""}><i aria-hidden="true"></i>${label}${hint?` <small>(${hint})</small>`:""}</label>`;
   return `<figure class="fig sim" data-sim>
-    <div class="sim-ctl" role="group" aria-label="Paramètres de la simulation">
-      <div class="sim-grp"><span class="sim-lab" id="sim-th">Thème</span><div class="sim-seg" role="group" aria-labelledby="sim-th"><button type="button" data-th="light" aria-pressed="true">Clair</button><button type="button" data-th="dark" aria-pressed="false">Sombre</button></div></div>
-      <div class="sim-grp"><span class="sim-lab" id="sim-xp">Expertises du client</span><div class="sim-xp" role="group" aria-labelledby="sim-xp">${SIM_XP.map((x,i)=>`<button type="button" data-xp="${x.k}" style="--sw:${x.sw}" aria-pressed="${i<2}">${x.n}</button>`).join("")}</div></div>
+    <div class="sim-ctl">
+      <fieldset><legend>Marque</legend><div class="sim-opts">${SIM_BR.map((x,i)=>opt("sim-brand",x.k,x.n,x.h,x.sw,!i)).join("")}</div></fieldset>
+      <fieldset><legend>Mode</legend><div class="sim-opts">${opt("sim-theme","l","Clair","","",1)}${opt("sim-theme","d","Sombre","","",0)}</div></fieldset>
       <p class="sim-out" aria-live="polite"></p>
     </div>
-    <div class="pm" data-brand="cf" data-theme="light" aria-label="Simulation de l'accueil du portail client">
-      <div class="pm-side">${logo}${nav}</div>
-      <div class="pm-main">
-        <p class="pm-hi">Bon retour, Laurent !</p>
-        <div class="pm-col">
-          <div class="pm-ban"><div><small class="pm-brand">Compagnie Fiduciaire</small><strong>Construire ensemble votre avenir</strong></div><span>Des expertises complémentaires pour vous accompagner durablement</span></div>
-          <div><p class="pm-h">Mes applications <a>Voir toutes ›</a></p><div class="pm-apps">${apps}</div></div>
-          <div><p class="pm-h">Besoin d'un spécialiste ? <a>Voir nos services ›</a></p><div class="pm-svcs">${svcs}</div></div>
-        </div>
-        <div class="pm-col">
-          <div class="pm-box"><p class="pm-h">Mes interlocuteurs</p><div class="pm-whos"></div></div>
-          <div class="pm-box"><p class="pm-h">Prochains rendez-vous</p><div class="pm-rdv"><i>12</i><div><b>Point trimestriel</b><span>14h avec Sophie Martin</span></div></div><span class="pm-btn">Prendre un rendez-vous</span></div>
-        </div>
-      </div>
+    <div class="sim-stage" role="img" aria-label="">
+      <div class="dev laptop"><div class="lid"><div class="scr">${imgs("d")}</div></div><div class="base"></div></div>
+      <div class="dev phone"><div class="scr">${imgs("m")}</div></div>
     </div>
     ${b.cap?`<figcaption>${b.cap}</figcaption>`:""}
   </figure>`; };
 function simSync(w){
-  const pm=w.querySelector(".pm"), on=SIM_XP.filter(x=>w.querySelector(`[data-xp="${x.k}"]`).getAttribute("aria-pressed")==="true");
-  const one=on.length===1?on[0]:null, brand=one?one.k:"cf", th=w.querySelector("[data-th][aria-pressed=true]").dataset.th;
-  pm.dataset.brand=brand; pm.dataset.theme=th;
-  pm.querySelector(".pm-brand").textContent=one?"CF "+one.brand:"Compagnie Fiduciaire";
-  pm.querySelector(".pm-whos").innerHTML=on.map(x=>`<div class="pm-who"><i>${x.who[0]}</i><div><b>${x.who[1]}</b><span>${x.who[2]}</span></div></div>`).join("");
-  pm.querySelector(".pm-rdv span").textContent="14h avec "+on[0].who[1];
-  w.querySelector(".sim-out").innerHTML=`${one?"1 expertise → marque <b>"+one.brand+"</b>":on.length+" expertises → marque <b>CF</b>"} · <b>data-brand="${brand}"</b> · <b>${th}</b>`;
+  const br=w.querySelector('[name="sim-brand"]:checked').value, th=w.querySelector('[name="sim-theme"]:checked').value, key=br+"_"+th;
+  w.querySelectorAll(".scr img").forEach(i=>i.classList.toggle("on",i.dataset.k===key));
+  const x=SIM_BR.find(b=>b.k===br), mode=th==="l"?"clair":"sombre";
+  w.querySelector(".sim-stage").setAttribute("aria-label",`L'accueil du portail sur ordinateur et sur mobile, marque ${x.n}, mode ${mode}`);
+  w.querySelector(".sim-out").innerHTML=`<b>data-brand="${br}"</b> · <b>data-theme="${th==="l"?"light":"dark"}"</b> · mêmes composants, autres tokens`;
 }
-document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-sim] [data-th],[data-sim] [data-xp]"); if(!t) return;
-  const w=t.closest("[data-sim]");
-  if(t.dataset.th) w.querySelectorAll("[data-th]").forEach(x=>x.setAttribute("aria-pressed",String(x===t)));
-  else { const on=t.getAttribute("aria-pressed")==="true";
-    if(on && w.querySelectorAll('[data-xp][aria-pressed="true"]').length===1) return; // a client always has at least one expertise
-    t.setAttribute("aria-pressed",String(!on)); }
-  simSync(w);
-});
+document.addEventListener("change",e=>{ const w=e.target.closest("[data-sim]"); if(w) simSync(w); });
 function stepBody(p,s){
   const c=p.steps?.[s.k];
   if(c) return `<p class="lead">${c.lead}</p>${c.blocks.map(block).join("")}${c.takeaway?`<div class="takeaway"><span>À retenir</span><p>${c.takeaway}</p></div>`:""}`;
@@ -1885,7 +1852,7 @@ function renderStudy(p){
     <header class="cs-head">
       <a class="back" href="#projets" aria-label="Retour à l'accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Retour</span></a>
       <div class="intro">
-        <span class="ctx">${CAT[p.id]} · ${p.company} · ${p.sector} · ${p.years}</span>
+        <span class="ctx">${NAME[p.id]} · ${p.company} · ${p.sector} · ${p.years}</span>
         <h1>${p.title}</h1>
         ${p.subtitle?`<p class="cs-sub">${p.subtitle}</p>`:""}
         ${tags(p)}
@@ -1924,13 +1891,12 @@ function renderStudy(p){
       </article>
     </div>`;
   { const N=PROJECTS.length, c=x=>(CARD[x.id]||{t:x.title}).t;
-    document.getElementById("dk-cat").textContent=CAT[p.id];
-    document.getElementById("dk-pos").textContent=`${i+1} / ${N}`;
+    document.getElementById("dk-cat").textContent=`${i+1}/${N}`;
     const dp=document.getElementById("dk-prev"), dn=document.getElementById("dk-next");
     dp.href="#"+prev.id; dp.setAttribute("aria-label","Projet précédent : "+c(prev)); dp.title=c(prev);
     dn.href="#"+next.id; dn.setAttribute("aria-label","Projet suivant : "+c(next)); dn.title=c(next);
-    document.getElementById("dk-now").setAttribute("aria-label",`Projet ${i+1} sur ${N}, ${CAT[p.id]}. Voir la liste des projets`);
-    document.getElementById("dk-list").innerHTML=PROJECTS.map(x=>`<li><a href="#${x.id}"${x===p?' aria-current="page"':""}><b>${CAT[x.id]}</b><span>${c(x)}</span><i class="eq" aria-hidden="true"><i></i><i></i><i></i></i></a></li>`).join(""); }
+    document.getElementById("dk-now").setAttribute("aria-label",`Projet ${i+1} sur ${N}, ${NAME[p.id]}. Voir la liste des projets`);
+    document.getElementById("dk-list").innerHTML=PROJECTS.map(x=>`<li><a href="#${x.id}"${x===p?' aria-current="page"':""}><b>${NAME[x.id]}</b><span>${c(x)}</span><i class="eq" aria-hidden="true"><i></i><i></i><i></i></i></a></li>`).join(""); }
   document.querySelectorAll(".bav").forEach(w=>{ const tabs=[...w.querySelectorAll("[role=tab]")];
     tabs.forEach(t=>t.addEventListener("click",()=>{ tabs.forEach(x=>{ const on=x===t; x.setAttribute("aria-selected",on); document.getElementById(x.getAttribute("aria-controls")).hidden=!on; }); w.classList.toggle("is-after",t.dataset.k==="after"); })); });
   document.querySelectorAll("[data-sim]").forEach(simSync);
